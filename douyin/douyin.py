@@ -34,9 +34,13 @@ def resolve(web_rid, use_cache=False, timeout=10):
     page = fetch("https://live.douyin.com/" + web_rid, timeout)
     m = re.search(r'roomId\D{0,8}?(\d{15,})', page)
     if not m:
-        return []
+        # 真直播间页面（哪怕未开播）也有 roomId；没有多半是验证码/
+        # 拦截页，不能当成确认未开播，按探活失败抛出去重试。
+        raise ValueError("直播间页面无效，可能被网络/VPN拦截")
     room_id = m.group(1)
     reflow = html.unescape(fetch("https://webcast.amemv.com/douyin/webcast/reflow/" + room_id, timeout))
+    if "webcast" not in reflow and room_id not in reflow:
+        raise ValueError("直播数据页面无效，可能被网络/VPN拦截")
     out = []
     for attr, kind in (("hlsResolution", "m3u8"),):
         mm = re.search(attr + r'="(\[.*?\])"', reflow)
