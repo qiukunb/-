@@ -1,54 +1,75 @@
 {
-  "updated_at": 1797530003,
-  "updated_at_text": "2026/12/18 01:53:23",
+  "updated_at": 1797530247,
+  "updated_at_text": "2026/12/18 01:57:27",
   "streamers": [
     {
       "web_rid": "52349692163",
       "name": "王楚淇",
       "live": false,
-      "quality": ""
+      "quality": "",
+      "streams": []
     },
     {
       "web_rid": "504448096643",
       "name": "林树",
       "live": false,
-      "quality": ""
+      "quality": "",
+      "streams": []
     },
     {
       "web_rid": "411617302681",
       "name": "予无",
       "live": false,
-      "quality": ""
+      "quality": "",
+      "streams": []
     },
     {
       "web_rid": "725644733082",
       "name": "成成大王（三角洲行动）",
       "live": false,
-      "quality": ""
+      "quality": "",
+      "streams": []
     },
     {
       "web_rid": "417767430437",
       "name": "可是X无解（打野英雄海）",
       "live": false,
-      "quality": ""
+      "quality": "",
+      "streams": []
     },
     {
       "web_rid": "163732685750",
       "name": "王者荣耀天梯",
       "live": false,
-      "quality": ""
+      "quality": "",
+      "streams": []
     },
     {
       "web_rid": "563679139359",
       "name": "无念（虎天帝集团）",
       "live": false,
-      "quality": ""
+      "quality": "",
+      "streams": []
     },
     {
       "web_rid": "73542036368",
       "name": "王权富贵（巅峰第一蒙恬）",
       "live": true,
-      "quality": "uhd"
+      "quality": "uhd",
+      "streams": [
+        {
+          "quality": "uhd",
+          "url": "https://pull-q3.douyincdn.com/thirdgame/stream-120629049620955966_uhd.m3u8?auth_key=1798133247-0-0-18e3f1c371794a0a3236b88fa3b9b24a&arch_hrchy=h1&exp_hrchy=h2&rtm_expr_tag=reflow_room_info&major_anchor_level=common&t_id=037-20261218015727D477E26C57FA70DAAFD4-02c8xo"
+        },
+        {
+          "quality": "hd",
+          "url": "https://pull-q3.douyincdn.com/thirdgame/stream-120629049620955966_hd.m3u8?auth_key=1798133247-0-0-0a4ab3e31ebe7383e1bd5ffa55a9244a&major_anchor_level=common&arch_hrchy=h1&exp_hrchy=h2&rtm_expr_tag=reflow_room_info&t_id=037-20261218015727D477E26C57FA70DAAFD4-02c8xo"
+        },
+        {
+          "quality": "sd",
+          "url": "https://pull-q3.douyincdn.com/thirdgame/stream-120629049620955966_sd.m3u8?auth_key=1798133247-0-0-45875b431888845ab58b1a15716098f6&arch_hrchy=h1&exp_hrchy=h2&rtm_expr_tag=reflow_room_info&major_anchor_level=common&t_id=037-20261218015727D477E26C57FA70DAAFD4-02c8xo"
+        }
+      ]
     }
   ]
 }
