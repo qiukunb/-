@@ -2,21 +2,10 @@
   "spider": "",
   "sites": [
     {
-      "key": "dy504448096643",
-      "name": "林树直播",
+      "key": "douyin",
+      "name": "抖音直播",
       "type": 3,
-      "api": "https://raw.githubusercontent.com/qiukunb/-/main/douyin/dy504448096643.py",
-      "searchable": 1,
-      "quickSearch": 1,
-      "filterable": 0,
-      "changeable": 1,
-      "ext": ""
-    },
-    {
-      "key": "dy411617302681",
-      "name": "予无直播",
-      "type": 3,
-      "api": "https://raw.githubusercontent.com/qiukunb/-/main/douyin/dy411617302681.py",
+      "api": "https://raw.githubusercontent.com/qiukunb/-/main/douyin/douyin.py",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 0,
