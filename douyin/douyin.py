@@ -10,8 +10,8 @@ except Exception:
 NAME = "抖音直播"
 # 全部直播间：web_rid 是固定房间号，加主播在空间里加完重新发布即可。
 # 列表只显示正在开播的，没开播的不出现，开播后刷新就会出现。
-STREAMERS = [{"web_rid":"52349692163","name":"王楚淇直播间"},{"web_rid":"504448096643","name":"林树直播间"},{"web_rid":"411617302681","name":"予无直播间"},{"web_rid":"725644733082","name":"成成大王（三角洲行动）直播间"},{"web_rid":"417767430437","name":"可是X无解（打野英雄海）直播间"},{"web_rid":"163732685750","name":"王者荣耀天梯直播间"},{"web_rid":"563679139359","name":"无念（虎天帝集团）直播间"},{"web_rid":"73542036368","name":"王权富贵（巅峰第一蒙恬）直播间"}]
-# 服务器每 5 分钟查开播并更新这个名单文件，列表优先读它
+STREAMERS = [{"web_rid":"52349692163","name":"王楚淇直播间"},{"web_rid":"504448096643","name":"林树直播间"},{"web_rid":"411617302681","name":"予无直播间"},{"web_rid":"725644733082","name":"成成大王（三角洲行动）直播间"},{"web_rid":"417767430437","name":"可是X无解（打野英雄海）直播间"},{"web_rid":"163732685750","name":"王者荣耀天梯直播间"},{"web_rid":"563679139359","name":"无念（虎天帝集团）直播间"},{"web_rid":"73542036368","name":"王权富贵（巅峰第一蒙恬）直播间"},{"web_rid":"856719312313","name":"FC新疆AR九直播间"}]
+# 服务器每 1 分钟查开播并更新这个名单文件，列表优先读它
 STATUS_URLS = ["https://gh-proxy.com/https://raw.githubusercontent.com/qiukunb/-/main/douyin/status.json","https://raw.githubusercontent.com/qiukunb/-/main/douyin/status.json"]
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/129.0.0.0 Safari/537.36 Edg/129.0.0.0"
 REFERER = "https://live.douyin.com/"
@@ -100,7 +100,7 @@ def _live_from_status():
     return out
 
 def _status_streams(web_rid):
-    # 服务器解析好的当场线路（每5分钟刷新）：手机实时解析失败时用它播。
+    # 服务器解析好的当场线路（每1分钟刷新）：手机实时解析失败时用它播。
     # 第一条线路可能缓存了没带线路的旧文件，拿不到就换下一条再读。
     for url in STATUS_URLS:
         data = _fetch_status_from(url)
