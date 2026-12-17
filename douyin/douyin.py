@@ -11,6 +11,8 @@ NAME = "抖音直播"
 # 全部直播间：web_rid 是固定房间号，加主播在空间里加完重新发布即可。
 # 列表只显示正在开播的，没开播的不出现，开播后刷新就会出现。
 STREAMERS = [{"web_rid":"52349692163","name":"王楚淇直播间"},{"web_rid":"504448096643","name":"林树直播间"},{"web_rid":"411617302681","name":"予无直播间"},{"web_rid":"725644733082","name":"成成大王（三角洲行动）直播间"},{"web_rid":"417767430437","name":"可是X无解（打野英雄海）直播间"},{"web_rid":"163732685750","name":"王者荣耀天梯直播间"},{"web_rid":"563679139359","name":"无念（虎天帝集团）直播间"},{"web_rid":"73542036368","name":"王权富贵（巅峰第一蒙恬）直播间"}]
+# 服务器每 5 分钟查开播并更新这个名单文件，列表优先读它
+STATUS_URLS = ["https://gh-proxy.com/https://raw.githubusercontent.com/qiukunb/-/main/douyin/status.json","https://raw.githubusercontent.com/qiukunb/-/main/douyin/status.json"]
 UA = "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15"
 _cache = {}  # web_rid -> (时间, 当场线路)，探活结果缓存 90 秒，点开复用
 
@@ -51,17 +53,39 @@ def _probe(s):
     except Exception:
         return s, []
 
+def _live_from_status():
+    # 读服务器写的开播名单，只返回正在开播的；读不到/太旧返回 None
+    for url in STATUS_URLS:
+        try:
+            data = json.loads(fetch(url + "?t=" + str(int(time.time() // 60)), timeout=8))
+            if time.time() - float(data.get("updated_at") or 0) > 1200:
+                continue
+            live = {str(s.get("web_rid")): s for s in data.get("streamers") or [] if s.get("live")}
+            out = []
+            for s in STREAMERS:
+                hit = live.get(s["web_rid"])
+                if hit:
+                    q = str(hit.get("quality") or "")
+                    out.append({"vod_id": s["web_rid"], "vod_name": s["name"], "vod_pic": "",
+                                "vod_remarks": "正在直播" + ((" " + q) if q else "") + " · 点开播放，可暂停延迟"})
+            return out
+        except Exception:
+            continue
+    return None
+
 def room_list():
-    # 并行探活（上限 8 线程，无则顺序），只返回有当场 m3u8 的直播间
-    try:
-        from concurrent.futures import ThreadPoolExecutor
-        with ThreadPoolExecutor(max_workers=8) as ex:
-            results = list(ex.map(_probe, STREAMERS))
-    except Exception:
-        results = [_probe(s) for s in STREAMERS]
-    out = [{"vod_id": s["web_rid"], "vod_name": s["name"], "vod_pic": "",
-            "vod_remarks": "正在直播 " + st[0][0].split("-")[0] + " · 点开播放，可暂停延迟"}
-           for s, st in results if st]
+    # 优先按服务器开播名单列在播的；读不到才在手机上并行探活
+    out = _live_from_status()
+    if out is None:
+        try:
+            from concurrent.futures import ThreadPoolExecutor
+            with ThreadPoolExecutor(max_workers=8) as ex:
+                results = list(ex.map(_probe, STREAMERS))
+        except Exception:
+            results = [_probe(s) for s in STREAMERS]
+        out = [{"vod_id": s["web_rid"], "vod_name": s["name"], "vod_pic": "",
+                "vod_remarks": "正在直播 " + st[0][0].split("-")[0] + " · 点开播放，可暂停延迟"}
+               for s, st in results if st]
     if not out:
         return [{"vod_id": "none", "vod_name": "现在没人开播", "vod_pic": "",
                  "vod_remarks": "有人开播后刷新就会出现"}]
