@@ -42,6 +42,19 @@ def resolve(web_rid, use_cache=False):
                 if u.startswith("//"):
                     u = "https:" + u
                 out.append((it["quality"] + "-m3u8", u))
+    if not out:
+        # 桌面 UA 下 reflow 页没有 hlsResolution，线路在转义 JSON 的
+        # data.<画质>.main.hls 里，直接扫 _uhd/_hd/_sd.m3u8 链接
+        text = reflow.replace("\u0026", "&").replace(chr(92), '"')
+        seen = {}
+        for token in re.split(r'["\s]', text):
+            qm = re.search(r'_(uhd|hd|sd)\.m3u8', token)
+            if qm and token.startswith("http"):
+                u = token
+                if u.startswith("http://"):
+                    u = "https://" + u[7:]
+                seen.setdefault(qm.group(1), u)
+        out = [(q + "-m3u8", u) for q, u in seen.items()]
     order = {"uhd": 0, "hd": 1, "sd": 2}
     out.sort(key=lambda x: order.get(x[0].split("-")[0], 9))
     if out:
