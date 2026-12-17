@@ -5,10 +5,21 @@
       "key": "douyin",
       "name": "抖音直播",
       "type": 3,
-      "api": "https://gh-proxy.com/https://raw.githubusercontent.com/qiukunb/-/8f72334a372fb03fcb46c9428d3f5c5a382a0cb8/douyin/douyin.py",
+      "api": "https://gh-proxy.com/https://raw.githubusercontent.com/qiukunb/-/950c9694cd5ba8f8aaec56fcf336db9b5c7a7368/douyin/douyin.py",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 0,
+      "changeable": 1,
+      "ext": ""
+    },
+    {
+      "key": "gulugulu",
+      "name": "咕噜咕噜",
+      "type": 3,
+      "api": "https://gh-proxy.com/https://raw.githubusercontent.com/qiukunb/-/fb58641983b4cbfbd2f54add0681ae7b24b7c5db/sources/gulugulu.py",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
       "changeable": 1,
       "ext": ""
     }
