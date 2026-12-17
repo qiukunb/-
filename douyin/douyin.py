@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-import re, html, json, time, urllib.request
+import re, html, json, time, gzip, urllib.request
 try:
     from base.spider import Spider as BaseSpider
 except Exception:
@@ -18,11 +18,22 @@ NAME = "抖音直播"
 STREAMERS = [{"web_rid":"52349692163","name":"王楚淇直播间"},{"web_rid":"504448096643","name":"林树直播间"},{"web_rid":"411617302681","name":"予无直播间"},{"web_rid":"725644733082","name":"成成大王（三角洲行动）直播间"},{"web_rid":"417767430437","name":"可是X无解（打野英雄海）直播间"},{"web_rid":"163732685750","name":"王者荣耀天梯直播间"},{"web_rid":"563679139359","name":"无念（虎天帝集团）直播间"}]
 UA = "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15"
 _cache = {}  # web_rid -> (探测时间, 当场线路)，点开时复用刚探到的线路
+_offline_cache = {}  # web_rid -> 确认未开播的时间，60 秒内切回来不重复探
 
 def fetch(url, timeout=10):
-    req = urllib.request.Request(url, headers={"User-Agent": UA})
+    # 与空间服务端查开播同一 UA/接口，再补浏览器常规头并支持 gzip，
+    # 手机网络下更稳、页面也小得多。
+    req = urllib.request.Request(url, headers={
+        "User-Agent": UA,
+        "Accept": "text/html,application/xhtml+xml,*/*;q=0.8",
+        "Accept-Language": "zh-CN,zh;q=0.9",
+        "Accept-Encoding": "gzip",
+    })
     with urllib.request.urlopen(req, timeout=timeout) as r:
-        return r.read().decode("utf-8", "ignore")
+        data = r.read()
+        if r.headers.get("Content-Encoding") == "gzip":
+            data = gzip.decompress(data)
+        return data.decode("utf-8", "ignore")
 
 def resolve(web_rid, use_cache=False, timeout=10):
     # 返回当场线路列表；空列表 = 请求成功但确认未开播。
@@ -59,23 +70,35 @@ def resolve(web_rid, use_cache=False, timeout=10):
     return out
 
 def _probe(s):
-    # 返回 (主播, 线路, 探活是否成功)。失败/超时重试一次并放宽超时；
-    # 两次都失败 = 状态未知（多半网络/VPN 拦截），不能当成没开播。
-    for timeout in (8, 14):
+    # 返回 (主播, 线路, 探活是否成功)。刚探到的结果 60~90 秒内直接
+    # 复用，切到别的站点再切回来不重复打抖音；失败/超时隔 1 秒重试
+    # 一次并放宽超时；两次都失败 = 状态未知，不能当成没开播。
+    rid = s["web_rid"]
+    hit = _cache.get(rid)
+    if hit and time.time() - hit[0] < 90:
+        return s, hit[1], True
+    if time.time() - _offline_cache.get(rid, 0) < 60:
+        return s, [], True
+    for attempt, timeout in enumerate((8, 14)):
         try:
-            return s, resolve(s["web_rid"], timeout=timeout), True
+            streams = resolve(rid, timeout=timeout)
+            if not streams:
+                _offline_cache[rid] = time.time()
+            return s, streams, True
         except Exception:
-            time.sleep(0.5)
+            if attempt == 0:
+                time.sleep(1)
     return s, [], False
 
 def room_list():
-    # 并行查每个主播开播没有：正在播的正常显示；探活失败的状态未知也
-    # 显示出来点开试试（detail 会实时解析）；只有全部探活成功且确认
-    # 无人在线，才显示「现在没人开播」。
+    # 低并发（最多 3 个同时）查每个主播开播没有，避免一口气十几个
+    # 请求触发抖音风控。正常只显示正在播的；实在探不到的才以
+    # 「状态未知，点开试试」兜底显示；全部探活成功且确认无人在线，
+    # 才显示「现在没人开播」。
     if not STREAMERS:
         return []
     if ThreadPoolExecutor:
-        with ThreadPoolExecutor(max_workers=min(8, len(STREAMERS))) as ex:
+        with ThreadPoolExecutor(max_workers=min(3, len(STREAMERS))) as ex:
             results = list(ex.map(_probe, STREAMERS))
     else:
         results = [_probe(s) for s in STREAMERS]
