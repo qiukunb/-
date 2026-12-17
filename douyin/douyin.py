@@ -54,16 +54,21 @@ def _probe(s):
     except Exception:
         return s, []
 
+def _fetch_status_from(url):
+    try:
+        data = json.loads(fetch(url + "?t=" + str(int(time.time() // 60)), timeout=8))
+        if time.time() - float(data.get("updated_at") or 0) > 1200:
+            return None
+        return data
+    except Exception:
+        return None
+
 def _fetch_status():
     # 读服务器写的开播名单文件；读不到/太旧（超20分钟）返回 None
     for url in STATUS_URLS:
-        try:
-            data = json.loads(fetch(url + "?t=" + str(int(time.time() // 60)), timeout=8))
-            if time.time() - float(data.get("updated_at") or 0) > 1200:
-                continue
+        data = _fetch_status_from(url)
+        if data is not None:
             return data
-        except Exception:
-            continue
     return None
 
 def _live_from_status():
@@ -82,22 +87,25 @@ def _live_from_status():
     return out
 
 def _status_streams(web_rid):
-    # 服务器解析好的当场线路（每5分钟刷新）：手机实时解析失败时用它播
-    data = _fetch_status()
-    if data is None:
-        return []
-    for s in data.get("streamers") or []:
-        if str(s.get("web_rid")) == web_rid and s.get("live"):
-            out = []
-            for it in s.get("streams") or []:
-                if it.get("url") and it.get("quality") in ("uhd", "hd", "sd"):
-                    u = it["url"]
-                    if u.startswith("//"):
-                        u = "https:" + u
-                    out.append((it["quality"] + "-m3u8", u))
-            order = {"uhd": 0, "hd": 1, "sd": 2}
-            out.sort(key=lambda x: order.get(x[0].split("-")[0], 9))
-            return out
+    # 服务器解析好的当场线路（每5分钟刷新）：手机实时解析失败时用它播。
+    # 第一条线路可能缓存了没带线路的旧文件，拿不到就换下一条再读。
+    for url in STATUS_URLS:
+        data = _fetch_status_from(url)
+        if data is None:
+            continue
+        for s in data.get("streamers") or []:
+            if str(s.get("web_rid")) == web_rid and s.get("live"):
+                out = []
+                for it in s.get("streams") or []:
+                    if it.get("url") and it.get("quality") in ("uhd", "hd", "sd"):
+                        u = it["url"]
+                        if u.startswith("//"):
+                            u = "https:" + u
+                        out.append((it["quality"] + "-m3u8", u))
+                order = {"uhd": 0, "hd": 1, "sd": 2}
+                out.sort(key=lambda x: order.get(x[0].split("-")[0], 9))
+                if out:
+                    return out
     return []
 
 def room_list():
