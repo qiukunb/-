@@ -1,6 +1,6 @@
 {
-  "updated_at": 1797582943,
-  "updated_at_text": "2026/12/18 16:35:43",
+  "updated_at": 1797583006,
+  "updated_at_text": "2026/12/18 16:36:46",
   "streamers": [
     {
       "web_rid": "52349692163",
@@ -33,9 +33,18 @@
     {
       "web_rid": "417767430437",
       "name": "可是X无解（打野英雄海）",
-      "live": false,
-      "quality": "",
-      "streams": []
+      "live": true,
+      "quality": "hd",
+      "streams": [
+        {
+          "quality": "hd",
+          "url": "https://pull-t3.douyincdn.com/thirdgame/stream-120632951198450491_hd.m3u8?auth_key=1798185987-0-0-5557e046f22d32fb48540a99ab312070&arch_hrchy=h1&exp_hrchy=h1&rtm_expr_tag=reflow_room_info&major_anchor_level=common&t_id=037-20261218163627A826297DF6B4AE008107-na8pE2"
+        },
+        {
+          "quality": "sd",
+          "url": "https://pull-t3.douyincdn.com/thirdgame/stream-120632951198450491_sd.m3u8?auth_key=1798185987-0-0-259746af053634b814f7e3a1e6431e5a&arch_hrchy=h1&exp_hrchy=h1&rtm_expr_tag=reflow_room_info&major_anchor_level=common&t_id=037-20261218163627A826297DF6B4AE008107-na8pE2"
+        }
+      ]
     },
     {
       "web_rid": "163732685750",
@@ -75,22 +84,9 @@
     {
       "web_rid": "902975719509",
       "name": "小东",
-      "live": true,
-      "quality": "uhd",
-      "streams": [
-        {
-          "quality": "uhd",
-          "url": "https://pull-hls-d11.douyincdn.com/thirdgame/stream-120633276211921798_uhd.m3u8?expire=1798187741&sign=345d88fc9ae9ec9ec49d52dc24169b20&rtm_expr_tag=reflow_room_info&arch_hrchy=c2&exp_hrchy=w1&major_anchor_level=common&t_id=037-2026121816354101B00429FAE48A15EEA3-TWhWvm"
-        },
-        {
-          "quality": "hd",
-          "url": "https://pull-hls-d11.douyincdn.com/thirdgame/stream-120633276211921798_hd.m3u8?expire=1798187741&sign=056ba4b9179755b0a5797e0da70eb406&rtm_expr_tag=reflow_room_info&arch_hrchy=c2&exp_hrchy=w1&major_anchor_level=common&t_id=037-2026121816354101B00429FAE48A15EEA3-TWhWvm"
-        },
-        {
-          "quality": "sd",
-          "url": "https://pull-hls-d11.douyincdn.com/thirdgame/stream-120633276211921798_sd.m3u8?expire=1798187741&sign=41132f7f9773bce6e3b3270dcbaf4433&exp_hrchy=w1&rtm_expr_tag=reflow_room_info&arch_hrchy=c2&major_anchor_level=common&t_id=037-2026121816354101B00429FAE48A15EEA3-TWhWvm"
-        }
-      ]
+      "live": false,
+      "quality": "",
+      "streams": []
     },
     {
       "web_rid": "797971992813",
