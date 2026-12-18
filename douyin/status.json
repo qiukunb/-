@@ -1,6 +1,6 @@
 {
-  "updated_at": 1797594040,
-  "updated_at_text": "2026/12/18 19:40:40",
+  "updated_at": 1797594103,
+  "updated_at_text": "2026/12/18 19:41:43",
   "streamers": [
     {
       "web_rid": "52349692163",
@@ -17,15 +17,15 @@
       "streams": [
         {
           "quality": "uhd",
-          "url": "https://pull-hls-f11.douyinliving.com/thirdgame/stream-408863976761852737_uhd.m3u8?expire=1798198814&sign=1db8bdd5893a7f89a9154761641763d6&s_anchor=1&arch_hrchy=s2&rtm_expr_tag=reflow_room_info&exp_hrchy=s1&major_anchor_level=vip&t_id=037-20261218194014BC54B5D3E2690E5779C8-aCn2Vh"
+          "url": "https://pull-hls-f13.douyinliving.com/thirdgame/stream-408863976761852737_uhd.m3u8?expire=1798198877&sign=b400eb7f8b5644c3bcd73e4c7ff8c08f&s_anchor=1&major_anchor_level=vip&arch_hrchy=s2&rtm_expr_tag=reflow_room_info&exp_hrchy=s1&t_id=037-20261218194117D99C9371E06B4025A47B-AKqjDA"
         },
         {
           "quality": "hd",
-          "url": "https://pull-hls-f11.douyinliving.com/thirdgame/stream-408863976761852737_hd.m3u8?expire=1798198814&sign=f8f4210f714d9ba9ac8951ad3d6ec3d5&arch_hrchy=s2&major_anchor_level=vip&rtm_expr_tag=reflow_room_info&exp_hrchy=s1&s_anchor=1&t_id=037-20261218194014BC54B5D3E2690E5779C8-aCn2Vh"
+          "url": "https://pull-hls-f13.douyinliving.com/thirdgame/stream-408863976761852737_hd.m3u8?expire=1798198877&sign=b426a29062f50524831ddeeed56ade42&rtm_expr_tag=reflow_room_info&major_anchor_level=vip&exp_hrchy=s1&s_anchor=1&arch_hrchy=s2&t_id=037-20261218194117D99C9371E06B4025A47B-AKqjDA"
         },
         {
           "quality": "sd",
-          "url": "https://pull-hls-f11.douyinliving.com/thirdgame/stream-408863976761852737_sd.m3u8?expire=1798198814&sign=1c6a9ff91507fa7bc565af45f56cad2a&s_anchor=1&major_anchor_level=vip&arch_hrchy=s2&rtm_expr_tag=reflow_room_info&exp_hrchy=s1&t_id=037-20261218194014BC54B5D3E2690E5779C8-aCn2Vh"
+          "url": "https://pull-hls-f13.douyinliving.com/thirdgame/stream-408863976761852737_sd.m3u8?expire=1798198877&sign=e15c06b159ab39a432633a299a718268&arch_hrchy=s2&rtm_expr_tag=reflow_room_info&exp_hrchy=s1&s_anchor=1&major_anchor_level=vip&t_id=037-20261218194117D99C9371E06B4025A47B-AKqjDA"
         }
       ]
     },
@@ -47,15 +47,19 @@
       "web_rid": "417767430437",
       "name": "可是X无解（打野英雄海）",
       "live": true,
-      "quality": "hd",
+      "quality": "uhd",
       "streams": [
         {
+          "quality": "uhd",
+          "url": "https://pull-hls-q13.douyincdn.com/thirdgame/stream-120634135733863230_uhd.m3u8?expire=1798198887&sign=64a988f19f4d6bda43ab6bcb206d7b8a&exp_hrchy=h1&rtm_expr_tag=reflow_room_info&major_anchor_level=common&arch_hrchy=h1&t_id=037-20261218194127F354BAB367B294237073-qRHHaH"
+        },
+        {
           "quality": "hd",
-          "url": "https://pull-hls-q13.douyincdn.com/thirdgame/stream-120634135733863230_hd.m3u8?expire=1798198826&sign=c3b594b0516dc154e860ce10e9d8235f&arch_hrchy=h1&exp_hrchy=h2&rtm_expr_tag=reflow_room_info&major_anchor_level=common&t_id=037-202612181940269A6CC1069B828E336B9F-zzKPCV"
+          "url": "https://pull-hls-q13.douyincdn.com/thirdgame/stream-120634135733863230_hd.m3u8?expire=1798198887&sign=d7efd048a4aa1c0bbcb961e70501cc98&major_anchor_level=common&exp_hrchy=h1&rtm_expr_tag=reflow_room_info&arch_hrchy=h1&t_id=037-20261218194127F354BAB367B294237073-qRHHaH"
         },
         {
           "quality": "sd",
-          "url": "https://pull-hls-q13.douyincdn.com/thirdgame/stream-120634135733863230_sd.m3u8?expire=1798198826&sign=a3f07160ea0838ac125f1ecf5cc7d468&rtm_expr_tag=reflow_room_info&major_anchor_level=common&arch_hrchy=h1&exp_hrchy=h2&t_id=037-202612181940269A6CC1069B828E336B9F-zzKPCV"
+          "url": "https://pull-hls-q13.douyincdn.com/thirdgame/stream-120634135733863230_sd.m3u8?expire=1798198887&sign=6c97c54219eca4a999a4c26f9f3a5cbe&exp_hrchy=h1&rtm_expr_tag=reflow_room_info&major_anchor_level=common&arch_hrchy=h1&t_id=037-20261218194127F354BAB367B294237073-qRHHaH"
         }
       ]
     },
@@ -63,15 +67,19 @@
       "web_rid": "163732685750",
       "name": "王者荣耀天梯",
       "live": true,
-      "quality": "hd",
+      "quality": "uhd",
       "streams": [
         {
+          "quality": "uhd",
+          "url": "https://pull-x0-t5-hls.douyincdn.com/thirdgame/stream-697094815092572987_uhd/index.m3u8?expire=1798198889&sign=f3fe6d5dfa5f0035763c0919118e8c68&volcSecret=f3fe6d5dfa5f0035763c0919118e8c68&volcTime=1798198889&exp_hrchy=h1&rtm_expr_tag=reflow_room_info&arch_hrchy=h1&major_anchor_level=common&t_id=037-202612181941295490D2BEFC7D332F9456-WXJErI"
+        },
+        {
           "quality": "hd",
-          "url": "https://pull-x0-t5-hls.douyincdn.com/thirdgame/stream-697094815092572987_hd/index.m3u8?expire=1798198828&sign=48c09a0ebcd3a0807c50aff2b6a33daa&volcSecret=48c09a0ebcd3a0807c50aff2b6a33daa&volcTime=1798198828&arch_hrchy=h1&exp_hrchy=h2&rtm_expr_tag=reflow_room_info&major_anchor_level=common&t_id=037-20261218194027DE7AAD881CD59D727028-teioJ8"
+          "url": "https://pull-x0-t5-hls.douyincdn.com/thirdgame/stream-697094815092572987_hd/index.m3u8?expire=1798198889&sign=4ba1277dea6fcdac4da10373b281d507&volcSecret=4ba1277dea6fcdac4da10373b281d507&volcTime=1798198889&exp_hrchy=h1&rtm_expr_tag=reflow_room_info&major_anchor_level=common&arch_hrchy=h1&t_id=037-202612181941295490D2BEFC7D332F9456-WXJErI"
         },
         {
           "quality": "sd",
-          "url": "https://pull-x0-t5-hls.douyincdn.com/thirdgame/stream-697094815092572987_sd/index.m3u8?expire=1798198828&sign=ec190c58286b7c40d475c443d2dc2b07&volcSecret=ec190c58286b7c40d475c443d2dc2b07&volcTime=1798198828&rtm_expr_tag=reflow_room_info&major_anchor_level=common&arch_hrchy=h1&exp_hrchy=h2&t_id=037-20261218194027DE7AAD881CD59D727028-teioJ8"
+          "url": "https://pull-x0-t5-hls.douyincdn.com/thirdgame/stream-697094815092572987_sd/index.m3u8?expire=1798198889&sign=2258addb5bfcd24d925d98d521503029&volcSecret=2258addb5bfcd24d925d98d521503029&volcTime=1798198889&major_anchor_level=common&arch_hrchy=h1&exp_hrchy=h1&rtm_expr_tag=reflow_room_info&t_id=037-202612181941295490D2BEFC7D332F9456-WXJErI"
         }
       ]
     },
