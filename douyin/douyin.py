@@ -44,18 +44,20 @@ def resolve(web_rid, use_cache=False):
                 out.append((it["quality"] + "-m3u8", u))
     if not out:
         # 桌面 UA 下 reflow 页没有 hlsResolution，线路在转义 JSON 的
-        # data.<画质>.main.hls 里，直接扫 _uhd/_hd/_sd.m3u8 链接
+        # data.<画质>.main.hls 里，直接扫 _<画质>.m3u8 链接；游戏直播
+        # （thirdgame）是 _uhd/index.m3u8 形式，也要扫到
         text = reflow.replace("\u0026", "&").replace(chr(92), '"')
         seen = {}
         for token in re.split(r'["\s]', text):
-            qm = re.search(r'_(uhd|hd|sd)\.m3u8', token)
+            qm = re.search(r'_(uhd|hd|sd|md|ld)(/index)?\.m3u8', token)
             if qm and token.startswith("http"):
                 u = token
                 if u.startswith("http://"):
                     u = "https://" + u[7:]
                 seen.setdefault(qm.group(1), u)
-        out = [(q + "-m3u8", u) for q, u in seen.items()]
-    order = {"uhd": 0, "hd": 1, "sd": 2}
+        picked = {q: u for q, u in seen.items() if q in ("uhd", "hd", "sd")}
+        out = [(q + "-m3u8", u) for q, u in (picked or seen).items()]
+    order = {"uhd": 0, "hd": 1, "sd": 2, "md": 3, "ld": 4}
     out.sort(key=lambda x: order.get(x[0].split("-")[0], 9))
     if out:
         _cache[web_rid] = (time.time(), out)
@@ -110,12 +112,12 @@ def _status_streams(web_rid):
             if str(s.get("web_rid")) == web_rid and s.get("live"):
                 out = []
                 for it in s.get("streams") or []:
-                    if it.get("url") and it.get("quality") in ("uhd", "hd", "sd"):
+                    if it.get("url") and it.get("quality") in ("uhd", "hd", "sd", "md", "ld"):
                         u = it["url"]
                         if u.startswith("//"):
                             u = "https:" + u
                         out.append((it["quality"] + "-m3u8", u))
-                order = {"uhd": 0, "hd": 1, "sd": 2}
+                order = {"uhd": 0, "hd": 1, "sd": 2, "md": 3, "ld": 4}
                 out.sort(key=lambda x: order.get(x[0].split("-")[0], 9))
                 if out:
                     return out
