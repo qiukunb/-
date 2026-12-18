@@ -1,6 +1,6 @@
 {
-  "updated_at": 1797580951,
-  "updated_at_text": "2026/12/18 16:02:31",
+  "updated_at": 1797581011,
+  "updated_at_text": "2026/12/18 16:03:31",
   "streamers": [
     {
       "web_rid": "52349692163",
@@ -33,22 +33,9 @@
     {
       "web_rid": "417767430437",
       "name": "可是X无解（打野英雄海）",
-      "live": true,
-      "quality": "uhd",
-      "streams": [
-        {
-          "quality": "uhd",
-          "url": "https://pull-t3.douyincdn.com/thirdgame/stream-120632951198450491_uhd.m3u8?auth_key=1798183941-0-0-ef3d450967420f539630082ab68ec458&arch_hrchy=h1&exp_hrchy=h2&rtm_expr_tag=reflow_room_info&major_anchor_level=common&t_id=037-202612181602203D0EB4ED50EA09116CC6-wByWKO"
-        },
-        {
-          "quality": "hd",
-          "url": "https://pull-t3.douyincdn.com/thirdgame/stream-120632951198450491_hd.m3u8?auth_key=1798183941-0-0-73d8bccb445c9bf0a0b3c62aa164a5b0&rtm_expr_tag=reflow_room_info&arch_hrchy=h1&exp_hrchy=h2&major_anchor_level=common&t_id=037-202612181602203D0EB4ED50EA09116CC6-wByWKO"
-        },
-        {
-          "quality": "sd",
-          "url": "https://pull-t3.douyincdn.com/thirdgame/stream-120632951198450491_sd.m3u8?auth_key=1798183941-0-0-93340363a6a64a94a62b244ceafa7aad&rtm_expr_tag=reflow_room_info&arch_hrchy=h1&exp_hrchy=h2&major_anchor_level=common&t_id=037-202612181602203D0EB4ED50EA09116CC6-wByWKO"
-        }
-      ]
+      "live": false,
+      "quality": "",
+      "streams": []
     },
     {
       "web_rid": "163732685750",
