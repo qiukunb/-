@@ -1,6 +1,6 @@
 {
-  "updated_at": 1797582297,
-  "updated_at_text": "2026/12/18 16:24:57",
+  "updated_at": 1797582332,
+  "updated_at_text": "2026/12/18 16:25:32",
   "streamers": [
     {
       "web_rid": "52349692163",
@@ -12,22 +12,9 @@
     {
       "web_rid": "504448096643",
       "name": "林树",
-      "live": true,
-      "quality": "uhd",
-      "streams": [
-        {
-          "quality": "uhd",
-          "url": "https://pull-f3.douyinliving.com/thirdgame/stream-408863976761852737_uhd.m3u8?auth_key=1798185258-0-0-43e280de0bcdd32ebf28551002f9dd3a&rtm_expr_tag=reflow_room_info&exp_hrchy=s1&s_anchor=1&arch_hrchy=s2&major_anchor_level=vip&t_id=037-202612181624184DD44961EB979F23877B-hnAPWv"
-        },
-        {
-          "quality": "hd",
-          "url": "https://pull-f3.douyinliving.com/thirdgame/stream-408863976761852737_hd.m3u8?auth_key=1798185258-0-0-69e26ea51f809e0dfe481d8ddbdf01f3&s_anchor=1&arch_hrchy=s2&rtm_expr_tag=reflow_room_info&exp_hrchy=s1&major_anchor_level=vip&t_id=037-202612181624184DD44961EB979F23877B-hnAPWv"
-        },
-        {
-          "quality": "sd",
-          "url": "https://pull-f3.douyinliving.com/thirdgame/stream-408863976761852737_sd.m3u8?auth_key=1798185258-0-0-555b1c938faea37562193c1b4b05c36d&exp_hrchy=s1&major_anchor_level=vip&s_anchor=1&arch_hrchy=s2&rtm_expr_tag=reflow_room_info&t_id=037-202612181624184DD44961EB979F23877B-hnAPWv"
-        }
-      ]
+      "live": false,
+      "quality": "",
+      "streams": []
     },
     {
       "web_rid": "411617302681",
@@ -46,22 +33,9 @@
     {
       "web_rid": "417767430437",
       "name": "可是X无解（打野英雄海）",
-      "live": true,
-      "quality": "uhd",
-      "streams": [
-        {
-          "quality": "uhd",
-          "url": "https://pull-t3.douyincdn.com/thirdgame/stream-120632951198450491_uhd.m3u8?auth_key=1798185274-0-0-40f33ba7833eda17115125ea57b93960&exp_hrchy=h1&rtm_expr_tag=reflow_room_info&arch_hrchy=h1&major_anchor_level=common&t_id=037-20261218162434C0860241E9A6760DC8C4-7TG4RV"
-        },
-        {
-          "quality": "hd",
-          "url": "https://pull-t3.douyincdn.com/thirdgame/stream-120632951198450491_hd.m3u8?auth_key=1798185274-0-0-2cd8c1fcb67781171165bbcc410b0e8c&rtm_expr_tag=reflow_room_info&arch_hrchy=h1&exp_hrchy=h1&major_anchor_level=common&t_id=037-20261218162434C0860241E9A6760DC8C4-7TG4RV"
-        },
-        {
-          "quality": "sd",
-          "url": "https://pull-t3.douyincdn.com/thirdgame/stream-120632951198450491_sd.m3u8?auth_key=1798185274-0-0-f9e3f3662dbfbb391e309b38707cdba9&exp_hrchy=h1&rtm_expr_tag=reflow_room_info&arch_hrchy=h1&major_anchor_level=common&t_id=037-20261218162434C0860241E9A6760DC8C4-7TG4RV"
-        }
-      ]
+      "live": false,
+      "quality": "",
+      "streams": []
     },
     {
       "web_rid": "163732685750",
