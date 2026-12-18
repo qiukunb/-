@@ -1,6 +1,6 @@
 {
-  "updated_at": 1797588697,
-  "updated_at_text": "2026/12/18 18:11:37",
+  "updated_at": 1797588760,
+  "updated_at_text": "2026/12/18 18:12:40",
   "streamers": [
     {
       "web_rid": "52349692163",
@@ -40,9 +40,22 @@
     {
       "web_rid": "163732685750",
       "name": "王者荣耀天梯",
-      "live": false,
-      "quality": "",
-      "streams": []
+      "live": true,
+      "quality": "uhd",
+      "streams": [
+        {
+          "quality": "uhd",
+          "url": "https://pull-x0-t5-hls.douyincdn.com/thirdgame/stream-697094815092572987_uhd/index.m3u8?expire=1798193545&sign=e1254683d28d29aa381bbed98e4517e7&volcSecret=e1254683d28d29aa381bbed98e4517e7&volcTime=1798193545&rtm_expr_tag=reflow_room_info&arch_hrchy=h1&exp_hrchy=h1&major_anchor_level=common&t_id=037-2026121818122521A9DBFBD499501F0863-yKLV0c"
+        },
+        {
+          "quality": "hd",
+          "url": "https://pull-x0-t5-hls.douyincdn.com/thirdgame/stream-697094815092572987_hd/index.m3u8?expire=1798193545&sign=a370c9f68f1cd519ec084279f5381fd9&volcSecret=a370c9f68f1cd519ec084279f5381fd9&volcTime=1798193545&arch_hrchy=h1&exp_hrchy=h1&rtm_expr_tag=reflow_room_info&major_anchor_level=common&t_id=037-2026121818122521A9DBFBD499501F0863-yKLV0c"
+        },
+        {
+          "quality": "sd",
+          "url": "https://pull-x0-t5-hls.douyincdn.com/thirdgame/stream-697094815092572987_sd/index.m3u8?expire=1798193545&sign=9842bab77391733b826c72e9a25e7efe&volcSecret=9842bab77391733b826c72e9a25e7efe&volcTime=1798193545&arch_hrchy=h1&exp_hrchy=h1&rtm_expr_tag=reflow_room_info&major_anchor_level=common&t_id=037-2026121818122521A9DBFBD499501F0863-yKLV0c"
+        }
+      ]
     },
     {
       "web_rid": "563679139359",
