@@ -1,6 +1,6 @@
 {
-  "updated_at": 1797579509,
-  "updated_at_text": "2026/12/18 15:38:29",
+  "updated_at": 1797579873,
+  "updated_at_text": "2026/12/18 15:44:33",
   "streamers": [
     {
       "web_rid": "52349692163",
@@ -75,9 +75,18 @@
     {
       "web_rid": "902975719509",
       "name": "小东",
-      "live": false,
-      "quality": "",
-      "streams": []
+      "live": true,
+      "quality": "hd",
+      "streams": [
+        {
+          "quality": "hd",
+          "url": "https://pull-hls-d11.douyincdn.com/thirdgame/stream-120633276211921798_hd.m3u8?expire=1798184672&sign=d0dc66637b07e10e2b471a65bf5260ec&arch_hrchy=c2&exp_hrchy=w1&rtm_expr_tag=reflow_room_info&major_anchor_level=common&t_id=037-20261218154432A86241C7A63566FCA0B8-uuE2yV"
+        },
+        {
+          "quality": "sd",
+          "url": "https://pull-hls-d11.douyincdn.com/thirdgame/stream-120633276211921798_sd.m3u8?expire=1798184672&sign=2b8359b41e7c5b05f0eb66a09948392e&rtm_expr_tag=reflow_room_info&arch_hrchy=c2&major_anchor_level=common&exp_hrchy=w1&t_id=037-20261218154432A86241C7A63566FCA0B8-uuE2yV"
+        }
+      ]
     },
     {
       "web_rid": "797971992813",
