@@ -1,6 +1,6 @@
 {
-  "updated_at": 1797585415,
-  "updated_at_text": "2026/12/18 17:16:55",
+  "updated_at": 1797585529,
+  "updated_at_text": "2026/12/18 17:18:49",
   "streamers": [
     {
       "web_rid": "52349692163",
@@ -12,9 +12,22 @@
     {
       "web_rid": "504448096643",
       "name": "林树",
-      "live": false,
-      "quality": "",
-      "streams": []
+      "live": true,
+      "quality": "uhd",
+      "streams": [
+        {
+          "quality": "uhd",
+          "url": "https://pull-hls-f11.douyinliving.com/thirdgame/stream-408863976761852737_uhd.m3u8?expire=1798190300&sign=fb9d2c4d155c5719b74690d386fa9958&major_anchor_level=vip&exp_hrchy=s1&s_anchor=1&arch_hrchy=s2&rtm_expr_tag=reflow_room_info&t_id=037-20261218171820F0700EDECF79441E7D7B-uRCkKv"
+        },
+        {
+          "quality": "hd",
+          "url": "https://pull-hls-f11.douyinliving.com/thirdgame/stream-408863976761852737_hd.m3u8?expire=1798190300&sign=71450dd469bc959273f4ff94be5718fb&arch_hrchy=s2&rtm_expr_tag=reflow_room_info&major_anchor_level=vip&exp_hrchy=s1&s_anchor=1&t_id=037-20261218171820F0700EDECF79441E7D7B-uRCkKv"
+        },
+        {
+          "quality": "sd",
+          "url": "https://pull-hls-f11.douyinliving.com/thirdgame/stream-408863976761852737_sd.m3u8?expire=1798190300&sign=7ae5d66a13ecbeefa970517e498996ee&s_anchor=1&arch_hrchy=s2&rtm_expr_tag=reflow_room_info&exp_hrchy=s1&major_anchor_level=vip&t_id=037-20261218171820F0700EDECF79441E7D7B-uRCkKv"
+        }
+      ]
     },
     {
       "web_rid": "411617302681",
