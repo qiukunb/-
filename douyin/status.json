@@ -1,6 +1,6 @@
 {
-  "updated_at": 1797662928,
-  "updated_at_text": "2026/12/19 14:48:48",
+  "updated_at": 1797662985,
+  "updated_at_text": "2026/12/19 14:49:45",
   "streamers": [
     {
       "web_rid": "52349692163",
@@ -82,22 +82,9 @@
     {
       "web_rid": "797971992813",
       "name": "王者荣耀孔乙己（游走万花筒）",
-      "live": true,
-      "quality": "uhd",
-      "streams": [
-        {
-          "quality": "uhd",
-          "url": "https://pull-x3-q5-hls.douyincdn.com/thirdgame/stream-697099282663867198_uhd/index.m3u8?expire=1798267727&sign=79a3cae8d33b5fc84a5c2d1312e26e0d&volcSecret=79a3cae8d33b5fc84a5c2d1312e26e0d&volcTime=1798267727&exp_hrchy=h1&major_anchor_level=common&rtm_expr_tag=reflow_room_info&arch_hrchy=h1&t_id=037-20261219144847834589F4A7C3178A968D-oIIgMw"
-        },
-        {
-          "quality": "hd",
-          "url": "https://pull-x3-q5-hls.douyincdn.com/thirdgame/stream-697099282663867198_hd/index.m3u8?expire=1798267727&sign=357718dc084d395d448aa1f5e1bfc25a&volcSecret=357718dc084d395d448aa1f5e1bfc25a&volcTime=1798267727&exp_hrchy=h1&rtm_expr_tag=reflow_room_info&arch_hrchy=h1&major_anchor_level=common&t_id=037-20261219144847834589F4A7C3178A968D-oIIgMw"
-        },
-        {
-          "quality": "sd",
-          "url": "https://pull-x3-q5-hls.douyincdn.com/thirdgame/stream-697099282663867198_sd/index.m3u8?expire=1798267727&sign=b445154a3dd3e6c57cc00a2ecc1427ab&volcSecret=b445154a3dd3e6c57cc00a2ecc1427ab&volcTime=1798267727&rtm_expr_tag=reflow_room_info&arch_hrchy=h1&exp_hrchy=h1&major_anchor_level=common&t_id=037-20261219144847834589F4A7C3178A968D-oIIgMw"
-        }
-      ]
+      "live": false,
+      "quality": "",
+      "streams": []
     }
   ]
 }
