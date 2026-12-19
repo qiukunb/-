@@ -1,6 +1,6 @@
 {
-  "updated_at": 1797670249,
-  "updated_at_text": "2026/12/19 16:50:49",
+  "updated_at": 1797670328,
+  "updated_at_text": "2026/12/19 16:52:08",
   "streamers": [
     {
       "web_rid": "52349692163",
@@ -17,15 +17,15 @@
       "streams": [
         {
           "quality": "uhd",
-          "url": "https://pull-hls-q11.douyincdn.com/thirdgame/stream-120639398006752062_uhd.m3u8?expire=1798275014&sign=5395dc1bba06b8d9658cae0c48ca050a&rtm_expr_tag=reflow_room_info&exp_hrchy=s1&major_anchor_level=vip&s_anchor=1&arch_hrchy=s2&t_id=037-2026121916501428F74C619B67F6A5AC23-no3K2m"
+          "url": "https://pull-hls-q26.douyincdn.com/thirdgame/stream-120639398006752062_uhd.m3u8?expire=6b2f8002&sign=9ac90da7be77c966f24502b49f201fbd&exp_hrchy=s1&major_anchor_level=vip&s_anchor=1&arch_hrchy=s2&rtm_expr_tag=reflow_room_info&t_id=037-20261219165114BD95A1AD9FF71994EB06-uv8HHe"
         },
         {
           "quality": "hd",
-          "url": "https://pull-hls-q11.douyincdn.com/thirdgame/stream-120639398006752062_hd.m3u8?expire=1798275014&sign=3815d2e2d953252547a0d94229cee5d1&s_anchor=1&arch_hrchy=s2&rtm_expr_tag=reflow_room_info&exp_hrchy=s1&major_anchor_level=vip&t_id=037-2026121916501428F74C619B67F6A5AC23-no3K2m"
+          "url": "https://pull-hls-q26.douyincdn.com/thirdgame/stream-120639398006752062_hd.m3u8?expire=6b2f8002&sign=1ebc73ea8e21555a8fb6fdf9c413126f&arch_hrchy=s2&rtm_expr_tag=reflow_room_info&exp_hrchy=s1&major_anchor_level=vip&s_anchor=1&t_id=037-20261219165114BD95A1AD9FF71994EB06-uv8HHe"
         },
         {
           "quality": "sd",
-          "url": "https://pull-hls-q11.douyincdn.com/thirdgame/stream-120639398006752062_sd.m3u8?expire=1798275014&sign=ba51cdede7628fd9216481b4fa9be3b7&exp_hrchy=s1&major_anchor_level=vip&s_anchor=1&arch_hrchy=s2&rtm_expr_tag=reflow_room_info&t_id=037-2026121916501428F74C619B67F6A5AC23-no3K2m"
+          "url": "https://pull-hls-q26.douyincdn.com/thirdgame/stream-120639398006752062_sd.m3u8?expire=6b2f8002&sign=2a26d20621f22fafcc288c9292b97a87&rtm_expr_tag=reflow_room_info&exp_hrchy=s1&major_anchor_level=vip&s_anchor=1&arch_hrchy=s2&t_id=037-20261219165114BD95A1AD9FF71994EB06-uv8HHe"
         }
       ]
     },
@@ -39,9 +39,22 @@
     {
       "web_rid": "725644733082",
       "name": "成成大王（三角洲行动）",
-      "live": false,
-      "quality": "",
-      "streams": []
+      "live": true,
+      "quality": "uhd",
+      "streams": [
+        {
+          "quality": "uhd",
+          "url": "https://pull-hls-q26.douyincdn.com/thirdgame/stream-120639609270174526_uhd.m3u8?expire=6b2f8014&sign=9315824326f1e0c56f5393e65ebe20b7&s_anchor=1&arch_hrchy=s2&rtm_expr_tag=reflow_room_info&exp_hrchy=s1&major_anchor_level=vip&t_id=037-202612191651328D81193D4AFD009D8EC6-rPa0Mz"
+        },
+        {
+          "quality": "hd",
+          "url": "https://pull-hls-q26.douyincdn.com/thirdgame/stream-120639609270174526_hd.m3u8?expire=6b2f8014&sign=41adab624a56ad3992919f5bec022061&exp_hrchy=s1&major_anchor_level=vip&s_anchor=1&arch_hrchy=s2&rtm_expr_tag=reflow_room_info&t_id=037-202612191651328D81193D4AFD009D8EC6-rPa0Mz"
+        },
+        {
+          "quality": "sd",
+          "url": "https://pull-hls-q26.douyincdn.com/thirdgame/stream-120639609270174526_sd.m3u8?expire=6b2f8014&sign=8e5e38a09b8904e863329feb9e96d20e&exp_hrchy=s1&major_anchor_level=vip&s_anchor=1&arch_hrchy=s2&rtm_expr_tag=reflow_room_info&t_id=037-202612191651328D81193D4AFD009D8EC6-rPa0Mz"
+        }
+      ]
     },
     {
       "web_rid": "417767430437",
