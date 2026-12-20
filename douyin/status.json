@@ -1,23 +1,14 @@
 {
-  "updated_at": 1797791929,
-  "updated_at_text": "2026/12/21 02:38:49",
+  "updated_at": 1797792112,
+  "updated_at_text": "2026/12/21 02:41:52",
   "streamers": [
     {
       "web_rid": "52349692163",
       "name": "王楚淇",
-      "live": true,
-      "quality": "hd",
-      "streams": [
-        {
-          "quality": "hd",
-          "url": "https://pull-hls-q1.douyincdn.com/stage/stream-120647162501792572_Stage0T000hd/playlist.m3u8?keeptime=00093a80&wsSecret=0ac560812778f6f13c924d62b2f14708&wsTime=6b282007&arch_hrchy=h1&major_anchor_level=common&exp_hrchy=h1&rtm_expr_tag=reflow_room_info&t_id=037-20261221023551E5DC25ACEB706B985CA8-p3AiNT"
-        },
-        {
-          "quality": "sd",
-          "url": "https://pull-hls-q1.douyincdn.com/stage/stream-120647162501792572_sd/playlist.m3u8?keeptime=00093a80&wsSecret=72489c3d71935b8e166556ee9e928a7c&wsTime=6b282007&arch_hrchy=h1&exp_hrchy=h1&rtm_expr_tag=reflow_room_info&major_anchor_level=common&t_id=037-20261221023551E5DC25ACEB706B985CA8-p3AiNT"
-        }
-      ],
-      "room_id": "7721418354356833033"
+      "live": false,
+      "quality": "",
+      "streams": [],
+      "room_id": ""
     },
     {
       "web_rid": "504448096643",
@@ -59,15 +50,15 @@
       "streams": [
         {
           "quality": "uhd",
-          "url": "https://pull-hls-q26.douyincdn.com/thirdgame/stream-697108492478579518_uhd.m3u8?expire=6b315aab&sign=921e972f9561353480742945718d71c9&exp_hrchy=h1&rtm_expr_tag=reflow_room_info&arch_hrchy=h1&major_anchor_level=common&t_id=037-202612210236271745C4E0FCF21456F58A-cQeO0r"
+          "url": "https://pull-hls-q26.douyincdn.com/thirdgame/stream-697108492478579518_uhd.m3u8?expire=6b315b5a&sign=c053304972e78b1117ec388fa03e6b23&exp_hrchy=h2&rtm_expr_tag=reflow_room_info&arch_hrchy=h1&major_anchor_level=common&t_id=037-2026122102392271BF43751F04F1578E07-s261rK"
         },
         {
           "quality": "hd",
-          "url": "https://pull-hls-q26.douyincdn.com/thirdgame/stream-697108492478579518_hd.m3u8?expire=6b315aab&sign=4e8577773bf23b8de597af924e472005&rtm_expr_tag=reflow_room_info&arch_hrchy=h1&exp_hrchy=h1&major_anchor_level=common&t_id=037-202612210236271745C4E0FCF21456F58A-cQeO0r"
+          "url": "https://pull-hls-q26.douyincdn.com/thirdgame/stream-697108492478579518_hd.m3u8?expire=6b315b5a&sign=ffec54da33f1e37831417554159d83e1&arch_hrchy=h1&exp_hrchy=h2&major_anchor_level=common&rtm_expr_tag=reflow_room_info&t_id=037-2026122102392271BF43751F04F1578E07-s261rK"
         },
         {
           "quality": "sd",
-          "url": "https://pull-hls-q26.douyincdn.com/thirdgame/stream-697108492478579518_sd.m3u8?expire=6b315aab&sign=1be293a008f8a56021e17c61fc248af2&major_anchor_level=common&arch_hrchy=h1&exp_hrchy=h1&rtm_expr_tag=reflow_room_info&t_id=037-202612210236271745C4E0FCF21456F58A-cQeO0r"
+          "url": "https://pull-hls-q26.douyincdn.com/thirdgame/stream-697108492478579518_sd.m3u8?expire=6b315b5a&sign=52d64ca0064e6b7bb59e970fb28ec16c&exp_hrchy=h2&rtm_expr_tag=reflow_room_info&major_anchor_level=common&arch_hrchy=h1&t_id=037-2026122102392271BF43751F04F1578E07-s261rK"
         }
       ],
       "room_id": "7721455234177960738"
@@ -83,10 +74,23 @@
     {
       "web_rid": "73542036368",
       "name": "王权富贵（巅峰第一蒙恬）",
-      "live": false,
-      "quality": "",
-      "streams": [],
-      "room_id": ""
+      "live": true,
+      "quality": "uhd",
+      "streams": [
+        {
+          "quality": "uhd",
+          "url": "https://pull-hls-t26.douyincdn.com/thirdgame/stream-120646613757330235_uhd.m3u8?expire=6b315b6a&sign=951df03d7c680fd23ef2f5a18edce3b2&rtm_expr_tag=reflow_room_info&arch_hrchy=h1&exp_hrchy=h1&major_anchor_level=common&t_id=037-202612210239389EA965FE9461AE5909BD-llFRnG"
+        },
+        {
+          "quality": "hd",
+          "url": "https://pull-hls-t26.douyincdn.com/thirdgame/stream-120646613757330235_hd.m3u8?expire=6b315b6a&sign=23c52d067dfc4124618c6748081af782&rtm_expr_tag=reflow_room_info&arch_hrchy=h1&exp_hrchy=h1&major_anchor_level=common&t_id=037-202612210239389EA965FE9461AE5909BD-llFRnG"
+        },
+        {
+          "quality": "sd",
+          "url": "https://pull-hls-t26.douyincdn.com/thirdgame/stream-120646613757330235_sd.m3u8?expire=6b315b6a&sign=321408aa01029e34dfa973ed8513ef08&exp_hrchy=h1&rtm_expr_tag=reflow_room_info&arch_hrchy=h1&major_anchor_level=common&t_id=037-202612210239389EA965FE9461AE5909BD-llFRnG"
+        }
+      ],
+      "room_id": "7721383244586863387"
     },
     {
       "web_rid": "856719312313",
