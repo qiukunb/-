@@ -1,922 +1,1750 @@
-# 海角社区 FongMi 爬虫 v1.1.5（Rocky，2026-12-15；修复线缆压缩未解压致全空）
-import base64
 import gzip
 import hashlib
-import html as html_lib
 import json
-import re
+import threading
 import time
-import zlib
-from urllib.parse import quote, urljoin, urlsplit
-
-from base.spider import Spider as BaseSpider
-
-DEFAULT_HOST = "https://hjsqn.com"
-RAW_PROXY = "https://huangguo-parser.yishengheqiu7679.workers.dev/raw?url="
-UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36"
-PAGE_SIZE = 15
-SEARCH_PAGE_SIZE = 20
-PIC_RATIO = 0.75
-MAX_PROXY_BYTES = 20 * 1024 * 1024
-RETRIES = 2
-IMAGE_KEY = b"f5d965df75336270"
-IMAGE_IV = b"97b60394abc2fbe1"
-RECOMMEND_KEY = b"2acf7e91e9864673"
-RECOMMEND_IV = b"1c29882d3ddfcfd6"
-BLOCK_MSG = "海角社区暂时无法访问，请稍后再试"
-NOT_FOUND_MSG = "未找到该帖子"
-NO_VIDEO_MSG = "该帖暂无可播放视频"
-CLASSES = [
-    ("/", "全部更新"),
-    ("/category/hjyc/", "海角原创"),
-    ("/category/hjll/", "海角乱伦"),
-    ("/category/hjcg/", "海角吃瓜"),
-    ("/category/hjth/", "海角探花"),
-    ("/category/hjwh/", "海角网黄"),
-]
-_AES_SBOX = (
-    0x63,0x7c,0x77,0x7b,0xf2,0x6b,0x6f,0xc5,0x30,0x01,0x67,0x2b,0xfe,0xd7,0xab,0x76,
-    0xca,0x82,0xc9,0x7d,0xfa,0x59,0x47,0xf0,0xad,0xd4,0xa2,0xaf,0x9c,0xa4,0x72,0xc0,
-    0xb7,0xfd,0x93,0x26,0x36,0x3f,0xf7,0xcc,0x34,0xa5,0xe5,0xf1,0x71,0xd8,0x31,0x15,
-    0x04,0xc7,0x23,0xc3,0x18,0x96,0x05,0x9a,0x07,0x12,0x80,0xe2,0xeb,0x27,0xb2,0x75,
-    0x09,0x83,0x2c,0x1a,0x1b,0x6e,0x5a,0xa0,0x52,0x3b,0xd6,0xb3,0x29,0xe3,0x2f,0x84,
-    0x53,0xd1,0x00,0xed,0x20,0xfc,0xb1,0x5b,0x6a,0xcb,0xbe,0x39,0x4a,0x4c,0x58,0xcf,
-    0xd0,0xef,0xaa,0xfb,0x43,0x4d,0x33,0x85,0x45,0xf9,0x02,0x7f,0x50,0x3c,0x9f,0xa8,
-    0x51,0xa3,0x40,0x8f,0x92,0x9d,0x38,0xf5,0xbc,0xb6,0xda,0x21,0x10,0xff,0xf3,0xd2,
-    0xcd,0x0c,0x13,0xec,0x5f,0x97,0x44,0x17,0xc4,0xa7,0x7e,0x3d,0x64,0x5d,0x19,0x73,
-    0x60,0x81,0x4f,0xdc,0x22,0x2a,0x90,0x88,0x46,0xee,0xb8,0x14,0xde,0x5e,0x0b,0xdb,
-    0xe0,0x32,0x3a,0x0a,0x49,0x06,0x24,0x5c,0xc2,0xd3,0xac,0x62,0x91,0x95,0xe4,0x79,
-    0xe7,0xc8,0x37,0x6d,0x8d,0xd5,0x4e,0xa9,0x6c,0x56,0xf4,0xea,0x65,0x7a,0xae,0x08,
-    0xba,0x78,0x25,0x2e,0x1c,0xa6,0xb4,0xc6,0xe8,0xdd,0x74,0x1f,0x4b,0xbd,0x8b,0x8a,
-    0x70,0x3e,0xb5,0x66,0x48,0x03,0xf6,0x0e,0x61,0x35,0x57,0xb9,0x86,0xc1,0x1d,0x9e,
-    0xe1,0xf8,0x98,0x11,0x69,0xd9,0x8e,0x94,0x9b,0x1e,0x87,0xe9,0xce,0x55,0x28,0xdf,
-    0x8c,0xa1,0x89,0x0d,0xbf,0xe6,0x42,0x68,0x41,0x99,0x2d,0x0f,0xb0,0x54,0xbb,0x16
-)
-_AES_INV_SBOX = [0] * 256
-for _i, _v in enumerate(_AES_SBOX):
-    _AES_INV_SBOX[_v] = _i
-_AES_INV_SBOX = tuple(_AES_INV_SBOX)
-_AES_RCON = (0x01,0x02,0x04,0x08,0x10,0x20,0x40,0x80,0x1b,0x36)
-
-
-def _wire_decompress(body, headers=None):
-    # AVBox buffer=3 返回线缆原始字节，Content-Encoding 没自动解；按头/魔数解 gzip/deflate/br
-    if not body:
-        return body
-    enc = ""
-    if headers:
-        try:
-            for _k, _v in headers.items():
-                if str(_k).lower() == "content-encoding":
-                    enc = str(_v or "").lower()
-                    break
-        except Exception:
-            enc = ""
-    tokens = set(x.strip() for x in enc.replace(";", ",").split(",") if x.strip())
-    if "gzip" in tokens or body[:2] == b"\x1f\x8b":
-        try:
-            return gzip.decompress(body)
-        except Exception:
-            pass
-    if "deflate" in tokens:
-        try:
-            return zlib.decompress(body)
-        except Exception:
-            try:
-                return zlib.decompress(body, -zlib.MAX_WBITS)
-            except Exception:
+import urllib.parse
+import urllib.request
+try:
+    import base.spider
+except Exception:
+    class _B:
+        class spider:
+            class Spider:
                 pass
-    if "br" in tokens:
-        try:
-            import brotli
-            return brotli.decompress(body)
-        except Exception:
-            pass
-    return body
-
-
-def _aes_xtime(a):
-    return (((a << 1) ^ 0x1b) & 0xff) if (a & 0x80) else ((a << 1) & 0xff)
-
-
-def _aes_gmul(a, b):
-    p = 0
-    while b:
-        if b & 1:
-            p ^= a
-        a = _aes_xtime(a)
-        b >>= 1
-    return p
-
-
-_AES_M09 = tuple(_aes_gmul(i, 0x09) for i in range(256))
-_AES_M0B = tuple(_aes_gmul(i, 0x0b) for i in range(256))
-_AES_M0D = tuple(_aes_gmul(i, 0x0d) for i in range(256))
-_AES_M0E = tuple(_aes_gmul(i, 0x0e) for i in range(256))
-
-
-def _aes_expand_key(key):
-    ek = list(key)
-    for i in range(10):
-        t = ek[-4:]
-        t = t[1:] + t[:1]
-        t = [_AES_SBOX[b] for b in t]
-        t[0] ^= _AES_RCON[i]
-        for _j in range(4):
-            t = [t[k] ^ ek[-16+k] for k in range(4)]
-            ek += t
-    return [ek[i:i+16] for i in range(0, 176, 16)]
-
-
-def _aes_decrypt_block(blk, rk):
-    s = [a ^ b for a, b in zip(blk, rk[10])]
-    for r in range(9, 0, -1):
-        s = [s[0],s[13],s[10],s[7],s[4],s[1],s[14],s[11],s[8],s[5],s[2],s[15],s[12],s[9],s[6],s[3]]
-        s = [_AES_INV_SBOX[b] for b in s]
-        s = [a ^ b for a, b in zip(s, rk[r])]
-        o = [0] * 16
+    base = _B()
+API = "https://api.ikz66r8.xyz"
+SITE = "https://www.mwx43zd.xyz"
+STREAM = "https://xkm.m3.arvfiss.top"
+def _fast_host(u):
+    return str(u or "").replace("://xkmts.djycmc.com/", "://xkm.m3.arvfiss.top/")
+_KEY = b"x;j/6olSp})&{ZJD"
+_IV = b"znbV%$JN5olCpt<c"
+_SALT = 'ohI}-bFpD*z8)W7~REusVa]U`YKQ=[C1&XZ."n5:dl<{?@J6NkO+f%c^"$tevxB>j2M_9;G#y3Tw|gL/HS,Pqr0!Ami(49Y_.~Tan#z{5ZLO,_E(7!vJ^HC5_{Xq5$z*'
+_CATS = [("2", "最新"), ("9", "付费"), ("vip", "VIP专享"), ("1", "精选"), ("11", "原创"), ("3", "热门")]
+_VIP_TAGS = [(31, 22), (16, 10), (30, 12), (1, 466), (2, 390), (3, 1753), (5, 1779), (6, 2568), (7, 1045), (8, 222), (9, 4690), (10, 705), (11, 7), (14, 1000), (15, 32), (17, 106)]
+_VIP_TOTAL = 14807
+_PAID_BASE = 10726
+_PAID_TOTAL = 417205
+_NEXT_START = {}
+_CACHE = {}
+_ITEMS = {}
+_INFO = {}
+_INFO_AT = {}
+_PAGES = {}
+_PAGE_SIZE = 120
+_RELAY = {}
+_RELAY_PORT = [0]
+_PLAYLIST = {}
+_EXPAND = {}
+_PREFETCH = set()
+_PREFETCH_EV = {}
+_SEG_CACHE = {}
+_MP4_CACHE = {}
+_MP4_TOTAL = {}
+_MP4_ACTIVE = [0]
+_MP4_TOTAL_LOCK = threading.Lock()
+_MP4_PREFETCHED = set()
+_RELAY_VID = {}
+_PREFETCH_SEM = threading.Semaphore(2)
+_VID_TOKEN = {}
+_INFO_LOCKS = {}
+_REC_WARM = [False]
+_PROBE = {}
+_REC_LOCK = threading.Lock()
+_PAGE_LOCKS = {}
+_LIST_LOCKS = {}
+_WARM_AT = [0]
+_REC_REFRESH = [False]
+_REC_EV = [None]
+_REC_FAIL = [0]
+_COVER_WARM = set()
+_COVER_SEM = threading.Semaphore(3)
+_LIST_FAIL = {}
+_FAST_AES = [None]
+_LOCK = threading.Lock()
+_SBOX = []
+_ISBOX = []
+_MUL = {}
+def _aes_init():
+    if _SBOX:
+        return
+    exp = [0] * 256
+    lg = [0] * 256
+    x = 1
+    for i in range(255):
+        exp[i] = x
+        lg[x] = i
+        x ^= ((x << 1) ^ (0x11b if x & 0x80 else 0)) & 0xff
+        x &= 0xff
+    def rotl(b, n):
+        return ((b << n) | (b >> (8 - n))) & 0xff
+    for a in range(256):
+        inv = 0 if a == 0 else exp[(255 - lg[a]) % 255]
+        s = inv ^ rotl(inv, 1) ^ rotl(inv, 2) ^ rotl(inv, 3) ^ rotl(inv, 4) ^ 0x63
+        _SBOX.append(s)
+        _ISBOX.append(0)
+    for i, s in enumerate(_SBOX):
+        _ISBOX[s] = i
+    def gmul(a, b):
+        return exp[(lg[a] + lg[b]) % 255] if a and b else 0
+    for n in (2, 3, 9, 11, 13, 14):
+        _MUL[n] = [gmul(a, n) for a in range(256)]
+def _expand(key):
+    hit = _EXPAND.get(key)
+    if hit:
+        return hit
+    _aes_init()
+    nk = len(key) // 4
+    nr = nk + 6
+    w = [list(key[i * 4:(i + 1) * 4]) for i in range(nk)]
+    rcon = 1
+    for i in range(nk, 4 * (nr + 1)):
+        t = list(w[i - 1])
+        if i % nk == 0:
+            t = [_SBOX[t[1]] ^ rcon, _SBOX[t[2]], _SBOX[t[3]], _SBOX[t[0]]]
+            rcon = _MUL[2][rcon]
+        elif nk > 6 and i % nk == 4:
+            t = [_SBOX[c] for c in t]
+        w.append([w[i - nk][j] ^ t[j] for j in range(4)])
+    _EXPAND[key] = (w, nr)
+    return w, nr
+def _aes_block(data, key, decrypt):
+    w, nr = _expand(key)
+    s = [[data[r + 4 * c] for c in range(4)] for r in range(4)]
+    def add_rk(r):
         for c in range(4):
-            a0, a1, a2, a3 = s[c*4], s[c*4+1], s[c*4+2], s[c*4+3]
-            o[c*4]   = _AES_M0E[a0] ^ _AES_M0B[a1] ^ _AES_M0D[a2] ^ _AES_M09[a3]
-            o[c*4+1] = _AES_M09[a0] ^ _AES_M0E[a1] ^ _AES_M0B[a2] ^ _AES_M0D[a3]
-            o[c*4+2] = _AES_M0D[a0] ^ _AES_M09[a1] ^ _AES_M0E[a2] ^ _AES_M0B[a3]
-            o[c*4+3] = _AES_M0B[a0] ^ _AES_M0D[a1] ^ _AES_M09[a2] ^ _AES_M0E[a3]
-        s = o
-    s = [s[0],s[13],s[10],s[7],s[4],s[1],s[14],s[11],s[8],s[5],s[2],s[15],s[12],s[9],s[6],s[3]]
-    s = [_AES_INV_SBOX[b] for b in s]
-    return bytes(a ^ b for a, b in zip(s, rk[0]))
-
-
-class FastAesCbc(object):
-    def __init__(self, key, iv):
-        self.rk = _aes_expand_key(key)
-        self.iv = bytes(iv)
-
-    def decrypt(self, data):
-        out = bytearray()
-        prev = self.iv
-        for i in range(0, len(data) - 15, 16):
-            blk = _aes_decrypt_block(data[i:i+16], self.rk)
-            out += bytes(a ^ b for a, b in zip(blk, prev))
-            prev = data[i:i+16]
-        if not out:
-            return b""
-        pad = out[-1]
-        if 1 <= pad <= 16 and bytes(out[-pad:]) == bytes([pad]) * pad:
-            del out[-pad:]
-        return bytes(out)
-
-
-_crypto = None
-
-
-def _get_crypto():
-    global _crypto
-    if _crypto is not None:
-        return _crypto
-    try:
-        from java import jclass
-        _crypto = jclass("com.github.catvod.utils.Crypto")
-    except Exception:
-        _crypto = False
-    return _crypto
-
-
-def _aes_cbc_decrypt(data, key, iv):
-    crypto = _get_crypto()
-    if crypto:
+            for row in range(4):
+                s[row][c] ^= w[r * 4 + c][row]
+    if not decrypt:
+        add_rk(0)
+        for r in range(1, nr + 1):
+            s = [[_SBOX[s[row][c]] for c in range(4)] for row in range(4)]
+            s = [[s[row][(c + row) % 4] for c in range(4)] for row in range(4)]
+            if r < nr:
+                out = [[0] * 4 for _ in range(4)]
+                for c in range(4):
+                    a = [s[row][c] for row in range(4)]
+                    out[0][c] = _MUL[2][a[0]] ^ _MUL[3][a[1]] ^ a[2] ^ a[3]
+                    out[1][c] = a[0] ^ _MUL[2][a[1]] ^ _MUL[3][a[2]] ^ a[3]
+                    out[2][c] = a[0] ^ a[1] ^ _MUL[2][a[2]] ^ _MUL[3][a[3]]
+                    out[3][c] = _MUL[3][a[0]] ^ a[1] ^ a[2] ^ _MUL[2][a[3]]
+                s = out
+            add_rk(r)
+    else:
+        add_rk(nr)
+        for r in range(nr - 1, -1, -1):
+            s = [[s[row][(c - row) % 4] for c in range(4)] for row in range(4)]
+            s = [[_ISBOX[s[row][c]] for c in range(4)] for row in range(4)]
+            add_rk(r)
+            if r > 0:
+                out = [[0] * 4 for _ in range(4)]
+                for c in range(4):
+                    a = [s[row][c] for row in range(4)]
+                    out[0][c] = _MUL[14][a[0]] ^ _MUL[11][a[1]] ^ _MUL[13][a[2]] ^ _MUL[9][a[3]]
+                    out[1][c] = _MUL[9][a[0]] ^ _MUL[14][a[1]] ^ _MUL[11][a[2]] ^ _MUL[13][a[3]]
+                    out[2][c] = _MUL[13][a[0]] ^ _MUL[9][a[1]] ^ _MUL[14][a[2]] ^ _MUL[11][a[3]]
+                    out[3][c] = _MUL[11][a[0]] ^ _MUL[13][a[1]] ^ _MUL[9][a[2]] ^ _MUL[14][a[3]]
+                s = out
+    return bytes(s[r][c] for c in range(4) for r in range(4))
+def _aes_cbc_fast(data, key, iv, decrypt):
+    mode = _FAST_AES[0]
+    if mode is None:
+        mode = "pure"
         try:
-            key_text = key.decode("ascii") if isinstance(key, (bytes, bytearray)) else str(key)
-            iv_text = iv.decode("ascii") if isinstance(iv, (bytes, bytearray)) else str(iv)
-            res = crypto.aes("AES/CBC", False, base64.b64encode(data).decode("ascii"), True, key_text, iv_text, True)
-            res_text = str(res or "")
-            if res_text and not res_text.startswith("String:"):
-                return base64.b64decode(res_text)
+            from java import jclass
+            _FAST_AES.append((jclass("javax.crypto.Cipher"), jclass("javax.crypto.spec.SecretKeySpec"), jclass("javax.crypto.spec.IvParameterSpec")))
+            mode = "javax"
         except Exception:
-            pass
-    return FastAesCbc(key, iv).decrypt(data)
+            try:
+                import ctypes
+                import ctypes.util
+                lib = None
+                for name in ("libcrypto.so", ctypes.util.find_library("crypto")):
+                    if name:
+                        try:
+                            lib = ctypes.CDLL(name)
+                            break
+                        except Exception:
+                            pass
+                if lib is not None and hasattr(lib, "AES_cbc_encrypt"):
+                    lib.AES_set_encrypt_key.argtypes = [ctypes.c_void_p, ctypes.c_int, ctypes.c_void_p]
+                    lib.AES_set_decrypt_key.argtypes = [ctypes.c_void_p, ctypes.c_int, ctypes.c_void_p]
+                    lib.AES_cbc_encrypt.argtypes = [ctypes.c_void_p, ctypes.c_void_p, ctypes.c_size_t, ctypes.c_void_p, ctypes.c_void_p, ctypes.c_int]
+                    _FAST_AES.append((ctypes, lib))
+                    mode = "ctypes"
+            except Exception:
+                pass
+        _FAST_AES[0] = mode
+    if mode == "javax":
+        try:
+            Cipher, SecretKeySpec, IvParameterSpec = _FAST_AES[1]
+            cipher = Cipher.getInstance("AES/CBC/NoPadding")
+            cipher.init(2 if decrypt else 1, SecretKeySpec(bytes(key), "AES"), IvParameterSpec(bytes(iv)))
+            return bytes(cipher.doFinal(bytes(data)))
+        except Exception:
+            _FAST_AES[0] = "pure"
+            return None
+    if mode == "ctypes":
+        try:
+            ctypes, lib = _FAST_AES[1]
+            ks = ctypes.create_string_buffer(244)
+            key_buf = ctypes.create_string_buffer(bytes(key), len(key))
+            setter = lib.AES_set_decrypt_key if decrypt else lib.AES_set_encrypt_key
+            if setter(key_buf, len(key) * 8, ks) != 0:
+                raise ValueError("key")
+            data_buf = ctypes.create_string_buffer(bytes(data), len(data))
+            iv_buf = ctypes.create_string_buffer(bytes(iv), len(iv))
+            out = ctypes.create_string_buffer(len(data))
+            lib.AES_cbc_encrypt(data_buf, out, len(data), ks, iv_buf, 0 if decrypt else 1)
+            return out.raw
+        except Exception:
+            _FAST_AES[0] = "pure"
+            return None
+    return None
+def _aes_cbc(data, key, iv, decrypt):
+    if data and len(data) % 16 == 0:
+        fast = _aes_cbc_fast(data, key, iv, decrypt)
+        if fast is not None and len(fast) == len(data):
+            return fast
+    out = b""
+    prev = iv
+    for i in range(0, len(data), 16):
+        blk = data[i:i + 16]
+        if decrypt:
+            dec = _aes_block(blk, key, True)
+            out += bytes(dec[j] ^ prev[j] for j in range(16))
+            prev = blk
+        else:
+            x = bytes(blk[j] ^ prev[j] for j in range(16))
+            prev = _aes_block(x, key, False)
+            out += prev
+    return out
 
-
-_COUNT_RE = re.compile(r"共\s*\d+\s*(集|首|部|个|条|话|片段)")
-
-
-def _banned(line):
-    return "导演" in line or "已为您解析汇聚" in line or bool(_COUNT_RE.search(line))
-
-
-def _fold(text):
-    return re.sub(r"\s+", " ", str(text or "")).strip()
-
-
-def _summary_field(text):
-    value = _fold(text).replace("导演", "")
-    if _banned(value):
-        value = ""
-    return _fold(value)
-
-
-def _clean_desc(text):
-    kept = []
-    for line in str(text or "").splitlines():
-        folded = _fold(line)
-        if not folded or _banned(folded):
-            continue
-        kept.append(folded)
-    joined = _fold(" ".join(kept))
-    if _banned(joined):
+def _enc_text(text):
+    data = text.encode()
+    pad = 16 - len(data) % 16
+    data += bytes([pad]) * pad
+    return _aes_cbc(data, _KEY, _IV, False).hex().upper()
+def _dec_text(hexs):
+    data = _aes_cbc(bytes.fromhex(hexs.strip()), _KEY, _IV, True)
+    return data[:-data[-1]].decode("utf-8", "ignore")
+def _api(path, params, timeout=10):
+    params = dict(params)
+    q = "&".join(urllib.parse.quote(str(k), safe="") + "=" + urllib.parse.quote(str(params[k]), safe="") for k in sorted(params))
+    params["signature"] = hashlib.md5((q + _SALT).encode()).hexdigest().upper()
+    body = urllib.parse.urlencode({"data": _enc_text(json.dumps(params, separators=(",", ":"))), "device_version": "h5", "device_type": "", "version_code": "1.0", "device": "h5", "api_token": "", "c_name": "developer-default"}).encode()
+    req = urllib.request.Request(API + path, data=body, headers={"Content-Type": "application/x-www-form-urlencoded; charset=UTF-8", "User-Agent": "Mozilla/5.0", "Origin": SITE, "Referer": SITE + "/"})
+    raw = urllib.request.urlopen(req, timeout=timeout).read()
+    if raw[:1] == b"\x1f":
+        raw = gzip.decompress(raw)
+    return json.loads(_dec_text(raw.decode()))
+def _cover_stream(cover):
+    if cover and "/cover/" in cover:
+        path = cover.split("/cover/", 1)[1].rsplit(".", 1)[0]
+        return STREAM + "/uploads/video/" + path + "_wm.mp4/index.m3u8"
+    if cover and "vip.cover" in cover:
+        return cover.rsplit(".", 1)[0] + ".mp4"
+    return ""
+def _warm_covers(items):
+    todo = []
+    for it in items[:12]:
+        u = it.get("vod_pic") or ""
+        if u.startswith("http") and u not in _COVER_WARM:
+            _COVER_WARM.add(u)
+            todo.append(u)
+    if len(_COVER_WARM) > 2000:
+        _COVER_WARM.clear()
+        _COVER_WARM.update(todo)
+    def run(u):
+        with _COVER_SEM:
+            try:
+                req = urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0", "Range": "bytes=0-511"})
+                with urllib.request.urlopen(req, timeout=1.8) as r:
+                    r.read(512)
+            except Exception:
+                pass
+    for u in todo:
+        threading.Thread(target=run, args=(u,), daemon=True).start()
+def _item(x):
+    vid = str(x.get("id") or "")
+    cover = x.get("cover") or ""
+    if not vid or not cover:
+        return None
+    if any(k in str(x.get("title") or "") for k in ("萝莉", "幼女", "未成年", "小学生", "初中生", "小女孩", "儿童", "幼童")):
+        return None
+    _ITEMS[vid] = x
+    remarks = []
+    if x.get("gold"):
+        remarks.append(str(x["gold"]) + "金币")
+    if x.get("play_time"):
+        remarks.append(str(x["play_time"]))
+    if x.get("nickname"):
+        remarks.append(str(x["nickname"]))
+    return {"vod_id": vid, "vod_name": x.get("title") or vid, "vod_pic": cover, "vod_remarks": " ".join(remarks)}
+def _cover_date(cover):
+    parts = str(cover or "").split("/cover/")
+    if len(parts) < 2:
         return ""
-    return joined
-
-
-def _structured_body(title, cat, source, code, related):
-    parts = []
-    for label, value in (("标题：", title), ("分类：", cat), ("片源：", source), ("编号：", code)):
-        clean = _summary_field(value)
-        if clean:
-            parts.append(label + clean)
-    names = []
-    for name in related or []:
-        clean = _summary_field(name)
-        if clean and clean not in names:
-            names.append(clean)
-        if len(names) >= 6:
-            break
-    if names:
-        parts.append("相关推荐：" + "、".join(names))
-    line = " · ".join(parts)
-    if _banned(line):
-        return ""
-    return line
-
-
-def _summary_body(desc, title, cat, source, code, related):
-    body = _clean_desc(desc)
-    if body:
-        return body
-    return _structured_body(title, cat, source, code, related)
-
-
-def _brand_block(host):
-    return "\n".join([
-        "🦋 蝴蝶影视交流群: @tvshare23",
-        "当前主站: " + host,
-        "━" * 28,
-    ])
-
-
-def format_remarks(meta=""):
-    clean = _fold(meta)
-    if clean:
-        return "蝴蝶影视 | " + clean
-    return "蝴蝶影视"
-
-
-def _text_of(raw):
-    text = re.sub(r"<[^>]+>", " ", str(raw or ""))
-    text = html_lib.unescape(text)
-    return re.sub(r"\s+", " ", text).strip()
-
-
-def _is_standard_image(data):
-    if not data:
-        return False
-    if data.startswith(b"\x89PNG\r\n\x1a\n") or data.startswith(b"GIF8") or data.startswith(b"\xff\xd8\xff"):
+    return parts[1].split("/", 1)[0]
+def _playable(x):
+    if not x.get("gold"):
         return True
-    return data.startswith(b"RIFF") and len(data) >= 12 and data[8:12] == b"WEBP"
-
-
-def _image_mime(data):
-    if data.startswith(b"\x89PNG\r\n\x1a\n"):
-        return "image/png"
-    if data.startswith(b"GIF8"):
-        return "image/gif"
-    if data.startswith(b"RIFF") and len(data) >= 12 and data[8:12] == b"WEBP":
-        return "image/webp"
-    return "image/jpeg"
-
-
-def _page_result(items, page, pagecount, limit, total, msg=""):
-    if not items:
-        result = {"list": [], "page": page, "pagecount": 1, "limit": limit, "total": 0}
-        if msg:
-            result["msg"] = msg
-        return result
-    return {"list": items, "page": page, "pagecount": max(1, pagecount), "limit": limit, "total": total}
-
-
-class Spider(BaseSpider):
-    def __init__(self):
+    return _cover_date(x.get("cover")) <= "20261019"
+def _cover_ok(x):
+    cover = str(x.get("cover") or "")
+    if not cover.startswith("http"):
+        return False
+    try:
+        req = urllib.request.Request(cover, headers={"User-Agent": "Mozilla/5.0", "Range": "bytes=0-15"})
+        with urllib.request.urlopen(req, timeout=1.8) as r:
+            if r.status not in (200, 206):
+                return None
+            data = r.read(16)
+        if data[:3] == b"\xff\xd8\xff" or data[:8] == b"\x89PNG\r\n\x1a\n" or data[:4] in (b"GIF8", b"RIFF") or data[:2] == b"BM":
+            return True
+        return False
+    except urllib.error.HTTPError as e:
+        if e.code in (404, 410):
+            return False
+        return None
+    except Exception:
+        return None
+def _cache_clear_keep_rec():
+    rec = _CACHE.get(("rec", 1))
+    _CACHE.clear()
+    if rec and rec[1]:
+        _CACHE[("rec", 1)] = rec
+def _probe_ok(x):
+    vid = str(x.get("id") or "")
+    hit = _PROBE.get(vid)
+    if hit and time.time() - hit[0] < 900:
+        return hit[1]
+    if not vid:
+        return None
+    cover_state = _cover_ok(x)
+    if cover_state is False:
+        _PROBE[vid] = (time.time(), False)
+        _cache_clear_keep_rec()
+        return False
+    date = _cover_date(x.get("cover"))
+    url = ""
+    if "vip.cover" in str(x.get("cover") or ""):
+        url = _cover_stream(x.get("cover") or "")
+    elif date and date <= "20261019":
+        url = _cover_stream(x.get("cover") or "")
+    else:
         try:
-            super().__init__()
+            r = _api("/api/video/info", {"video_id": int(vid)}, timeout=1.8)
+        except Exception:
+            return None
+        vi = ((r.get("data") or {}).get("video_info") or {}) if isinstance(r, dict) else {}
+        if vi:
+            _INFO[vid] = vi
+            _INFO_AT[vid] = time.time()
+            url = vi.get("m3u8_url") or vi.get("vip_m3u8_url") or ""
+            if not url:
+                _PROBE[vid] = (time.time(), False)
+                _cache_clear_keep_rec()
+                return False
+        else:
+            msg = str((r or {}).get("msg") or (r or {}).get("message") or "")
+            if "付费" in msg or "VIP" in msg:
+                _PROBE[vid] = (time.time(), False)
+                _cache_clear_keep_rec()
+                return False
+            return None
+    if not url:
+        return None
+    try:
+        if url.endswith(".mp4"):
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0", "Range": "bytes=0-15"})
+            with urllib.request.urlopen(req, timeout=1.8) as r:
+                ok = r.status in (200, 206)
+                crange = r.headers.get("Content-Range") or ""
+                if "/" in crange and crange.rsplit("/", 1)[-1].isdigit():
+                    _MP4_TOTAL[url] = int(crange.rsplit("/", 1)[-1])
+                data = r.read(16) if ok else b""
+            if ok and (len(data) < 8 or data[4:8] not in (b"ftyp", b"styp", b"moov", b"free", b"skip", b"mdat", b"wide", b"pnot")):
+                ok = False
+        else:
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0", "Range": "bytes=0-16383"})
+            with urllib.request.urlopen(req, timeout=1.8) as r:
+                if r.status not in (200, 206):
+                    return None
+                text = r.read(16384).decode("utf-8", "ignore")
+            ok = "#EXTM3U" in text and "#EXTINF" in text
+            if ok:
+                key_url = ""
+                seg_url = ""
+                for line in text.splitlines():
+                    line = line.strip()
+                    if 'URI="' in line and not key_url:
+                        key_url = urllib.parse.urljoin(url, line.split('URI="', 1)[1].split('"', 1)[0])
+                    elif line and not line.startswith("#") and not seg_url:
+                        seg_url = urllib.parse.urljoin(url, line)
+                if not seg_url:
+                    ok = False
+                else:
+                    deep = {}
+                    def fetch_deep(name, u, rng, want):
+                        try:
+                            rq = urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0", "Range": rng})
+                            with urllib.request.urlopen(rq, timeout=1.8) as rr:
+                                if rr.status not in (200, 206):
+                                    deep[name] = None
+                                    return
+                                deep[name] = len(rr.read(want)) >= (16 if name == "key" else 188)
+                        except urllib.error.HTTPError as e:
+                            deep[name] = False if e.code in (404, 410) else None
+                        except Exception:
+                            deep[name] = None
+                    ths = [threading.Thread(target=fetch_deep, args=("seg", _fast_host(seg_url), "bytes=0-4095", 4096), daemon=True)]
+                    if key_url:
+                        ths.append(threading.Thread(target=fetch_deep, args=("key", _fast_host(key_url), "bytes=0-15", 16), daemon=True))
+                    for th in ths:
+                        th.start()
+                    deadline = time.time() + 1.9
+                    for th in ths:
+                        left = deadline - time.time()
+                        if left <= 0:
+                            break
+                        th.join(left)
+                    if deep.get("seg") is False or deep.get("key") is False:
+                        ok = False
+                    elif deep.get("seg") is not True or (key_url and deep.get("key") is not True):
+                        return None
+        if ok and cover_state is not True:
+            return None
+        _PROBE[vid] = (time.time(), ok)
+        if not ok:
+            _cache_clear_keep_rec()
+        return ok
+    except urllib.error.HTTPError as e:
+        if e.code in (404, 410):
+            _PROBE[vid] = (time.time(), False)
+            _cache_clear_keep_rec()
+            return False
+        return None
+    except Exception:
+        return None
+def _filter_dead(pairs, wait=4, strict_fill=0, stats=None):
+    if not pairs:
+        if stats is not None:
+            stats["confirmed"] = 0
+            stats["unknown"] = 0
+        return pairs
+    pairs = [(x, it) for x, it in pairs if not (_PROBE.get(str(x.get("id") or "")) and not _PROBE[str(x.get("id") or "")][1] and time.time() - _PROBE[str(x.get("id") or "")][0] < 900)]
+    results = {}
+    def run(x):
+        try:
+            results[str(x.get("id") or "")] = _probe_ok(x)
+        except Exception:
+            results[str(x.get("id") or "")] = None
+    threads = []
+    sem = threading.Semaphore(48)
+    def guarded(x):
+        with sem:
+            run(x)
+    for x, it in pairs:
+        hit = _PROBE.get(str(x.get("id") or ""))
+        if hit and time.time() - hit[0] < 900:
+            results[str(x.get("id") or "")] = hit[1]
+            continue
+        th = threading.Thread(target=guarded, args=(x,), daemon=True)
+        th.start()
+        threads.append(th)
+    deadline = time.time() + wait
+    while time.time() < deadline:
+        if strict_fill and sum(1 for v in results.values() if v is True) >= strict_fill:
+            break
+        if len(results) >= len(pairs):
+            break
+        time.sleep(0.03)
+    confirmed = [(x, it) for x, it in pairs if results.get(str(x.get("id") or "")) is True]
+    unknown = [(x, it) for x, it in pairs if results.get(str(x.get("id") or "")) is None]
+    if stats is not None:
+        stats["confirmed"] = len(confirmed)
+        stats["unknown"] = len(unknown)
+    if strict_fill and len(confirmed) >= strict_fill:
+        return confirmed
+    return [(x, it) for x, it in pairs if results.get(str(x.get("id") or "")) is not False]
+def _raw_page(typ, page, timeout=10, per_page=200):
+    key = (typ, page, per_page)
+    hit = _PAGES.get(key)
+    if hit and time.time() - hit[0] < 600:
+        return hit[1]
+    lock = _PAGE_LOCKS.setdefault(key, threading.Lock())
+    with lock:
+        hit = _PAGES.get(key)
+        if hit and time.time() - hit[0] < 600:
+            return hit[1]
+        return _raw_page_load(typ, page, timeout, per_page, key)
+def _raw_page_load(typ, page, timeout, per_page, key):
+    r = None
+    last = None
+    cap = 2.2 if per_page <= 40 else min(12, max(4, per_page / 80))
+    for _ in range(1 if per_page >= 500 else 2):
+        try:
+            if str(typ).startswith("vip"):
+                params = {"type": 10, "page": page, "perPage": per_page, "tag_id": int(str(typ)[3:])}
+            else:
+                params = {"type": int(typ), "page": page, "perPage": per_page}
+            r = _api("/api/video/index", params, timeout=min(timeout, cap))
+            break
+        except Exception as e:
+            last = e
+    if r is None:
+        if per_page > 40 and str(typ) != "1":
+            ratio = per_page // 40
+            subs = {}
+            def load_sub(n):
+                try:
+                    subs[n] = _raw_page(typ, n, timeout=timeout, per_page=40)
+                except Exception:
+                    subs[n] = []
+            ths = [threading.Thread(target=load_sub, args=(n,), daemon=True) for n in range((page - 1) * ratio + 1, page * ratio + 1)]
+            for th in ths:
+                th.start()
+            for th in ths:
+                th.join(2.8)
+            real = []
+            for n in sorted(subs):
+                real.extend(subs[n])
+            if real:
+                _PAGES[key] = (time.time(), real)
+                return real
+        raise last
+    lst = ((r.get("data") or {}).get("video_list") or []) if isinstance(r, dict) else []
+    real = [x for x in lst if x.get("type") == 1]
+    _PAGES[key] = (time.time(), real)
+    return real
+def _list_type(typ, pg):
+    key = (typ, pg)
+    hit = _CACHE.get(key)
+    if hit and hit[1]:
+        if time.time() - hit[0] < 600:
+            _warm_covers(hit[1])
+            return hit[1]
+        def refresh():
+            lock = _LIST_LOCKS.setdefault(key, threading.Lock())
+            if lock.acquire(blocking=False):
+                try:
+                    _list_type_load(typ, pg)
+                except Exception:
+                    pass
+                finally:
+                    lock.release()
+        threading.Thread(target=refresh, daemon=True).start()
+        _warm_covers(hit[1])
+        return hit[1]
+    if time.time() - _LIST_FAIL.get(key, 0) < 15:
+        return []
+    lock = _LIST_LOCKS.setdefault(key, threading.Lock())
+    with lock:
+        hit = _CACHE.get(key)
+        if hit and hit[1] and time.time() - hit[0] < 600:
+            return hit[1]
+        if time.time() - _LIST_FAIL.get(key, 0) < 15:
+            return []
+        out = _list_type_load(typ, pg)
+        _warm_covers(out)
+        if not out:
+            _LIST_FAIL[key] = time.time()
+        return out
+def _finish_window(typ, pg, cand, started, exhausted):
+    window = cand[:220]
+    pos = {}
+    for x, it, pp in window:
+        pos[it["vod_id"]] = pp
+    stats = {}
+    wait = max(0.6, min(1.5, 5 - (time.time() - started)))
+    pairs = _filter_dead([(x, it) for x, it, pp in window], wait=wait, strict_fill=_PAGE_SIZE, stats=stats)
+    items = [it for x, it in pairs][:_PAGE_SIZE]
+    if items:
+        _NEXT_START[(typ, pg + 1)] = pos.get(items[-1]["vod_id"], 0) + 1
+        if stats.get("confirmed", 0) >= _PAGE_SIZE or stats.get("unknown", 0) == 0 or exhausted:
+            _CACHE[(typ, pg)] = (time.time(), items)
+    return items
+def _list_vip_load(pg):
+    if pg > (_VIP_TOTAL + _PAGE_SIZE - 1) // _PAGE_SIZE:
+        return []
+    started = time.time()
+    start = _NEXT_START.get(("vip", pg), (pg - 1) * _PAGE_SIZE)
+    segs = []
+    acc = 0
+    for tag, cnt in _VIP_TAGS:
+        segs.append((tag, acc, acc + cnt))
+        acc += cnt
+    jobs = {}
+    pos = start
+    want_end = min(_VIP_TOTAL, start + 420)
+    while pos < want_end:
+        seg = None
+        for tag, a, b in segs:
+            if a <= pos < b:
+                seg = (tag, a, b)
+                break
+        if not seg:
+            break
+        tag, a, b = seg
+        local = pos - a
+        chunk = local // 40 + 1
+        jobs.setdefault(("vip" + str(tag), chunk), None)
+        pos = min(want_end, b, a + chunk * 40)
+    got = {}
+    def load(job):
+        try:
+            got[job] = _raw_page(job[0], job[1], timeout=6, per_page=40)
+        except Exception:
+            got[job] = []
+    threads = [threading.Thread(target=load, args=(job,), daemon=True) for job in jobs]
+    for th in threads:
+        th.start()
+    for th in threads:
+        left = started + 6 - time.time()
+        if left <= 0:
+            break
+        th.join(left)
+    cand = []
+    seen = set()
+    pos = start
+    while pos < want_end and len(cand) < 240:
+        seg = None
+        for tag, a, b in segs:
+            if a <= pos < b:
+                seg = (tag, a, b)
+                break
+        if not seg:
+            break
+        tag, a, b = seg
+        local = pos - a
+        chunk = local // 40 + 1
+        raw = got.get(("vip" + str(tag), chunk)) or []
+        off = local - (chunk - 1) * 40
+        take = min(len(raw) - off, b - pos, want_end - pos)
+        if take <= 0:
+            pos = min(want_end, b, a + chunk * 40)
+            continue
+        for i in range(take):
+            x = raw[off + i]
+            hit = _PROBE.get(str(x.get("id") or ""))
+            if hit and not hit[1] and time.time() - hit[0] < 900:
+                continue
+            it = _item(x)
+            if it and it["vod_id"] not in seen:
+                seen.add(it["vod_id"])
+                cand.append((x, it, pos + i))
+        pos += take
+    return _finish_window("vip", pg, cand, started, pos >= _VIP_TOTAL)
+def _list_paid_load(pg):
+    if pg > (_PAID_TOTAL + _PAGE_SIZE - 1) // _PAGE_SIZE:
+        return []
+    started = time.time()
+    start = _NEXT_START.get(("9", pg), _PAID_BASE + (pg - 1) * _PAGE_SIZE)
+    cand = []
+    seen = set()
+    raw_pos = start
+    exhausted = False
+    for _round in range(3):
+        first_page = raw_pos // 200 + 1
+        pages = list(range(first_page, first_page + 4))
+        got = {}
+        def load(pgno):
+            try:
+                got[pgno] = _raw_page("9", pgno, timeout=8, per_page=200)
+            except Exception:
+                got[pgno] = []
+        threads = [threading.Thread(target=load, args=(n,), daemon=True) for n in pages]
+        for th in threads:
+            th.start()
+        for th in threads:
+            left = started + 6 - time.time()
+            if left <= 0:
+                break
+            th.join(left)
+        progressed = False
+        for n in pages:
+            raw = got.get(n) or []
+            base = (n - 1) * 200
+            if base + len(raw) <= raw_pos:
+                continue
+            if len(raw) < 200:
+                exhausted = True
+            for i, x in enumerate(raw):
+                pp = base + i
+                if pp < raw_pos:
+                    continue
+                progressed = True
+                if not _playable(x):
+                    continue
+                hit = _PROBE.get(str(x.get("id") or ""))
+                if hit and not hit[1] and time.time() - hit[0] < 900:
+                    continue
+                it = _item(x)
+                if it and it["vod_id"] not in seen:
+                    seen.add(it["vod_id"])
+                    cand.append((x, it, pp))
+            raw_pos = max(raw_pos, base + len(raw))
+        if len(cand) >= 220 or exhausted or not progressed or time.time() > started + 6:
+            break
+    return _finish_window("9", pg, cand, started, exhausted)
+def _list_big_load(typ, pg):
+    key = (typ, pg)
+    need = _PAGE_SIZE * pg
+    target = need + 50
+    started = time.time()
+    jobs = []
+    if typ == "1":
+        per = min(3500, max(425, int(target * 2.5)))
+        cached = [(k[2], v[1]) for k, v in list(_PAGES.items()) if k[0] == "1" and k[1] == 1 and k[2] >= per and time.time() - v[0] < 600]
+        if cached:
+            jobs = [(1, max(cached)[0])]
+        else:
+            jobs = [(1, per)]
+    else:
+        jobs = [(p, 200) for p in range(1, 5)]
+    got = {}
+    def load(job):
+        page, per = job
+        try:
+            got[job] = _raw_page(typ, page, timeout=12, per_page=per)
+        except Exception:
+            got[job] = []
+    threads = [threading.Thread(target=load, args=(job,), daemon=True) for job in jobs]
+    for th in threads:
+        th.start()
+    deadline = started + 8
+    for th in threads:
+        left = deadline - time.time()
+        if left <= 0:
+            break
+        th.join(left)
+    if typ == "1" and not any(got.values()):
+        try:
+            got[(1, 200)] = _raw_page("1", 1, timeout=8, per_page=200)
+            jobs = [(1, 200)]
         except Exception:
             pass
-        self.host = DEFAULT_HOST
-        self.cover_cache = {}
-        self.recommend_cache = {}
-        self.recommend_cache_at = 0.0
-        self._aes_image = None
-        self._aes_recommend = None
-
-    def init(self, extend=""):
-        self.host = DEFAULT_HOST
-        self.cover_cache = {}
-        self.recommend_cache = {}
-        self.recommend_cache_at = 0.0
-        self._aes_image = None
-        self._aes_recommend = None
-        data = {}
-        if isinstance(extend, dict):
-            data = extend
-        elif isinstance(extend, str) and extend.strip().startswith("{"):
-            try:
-                parsed = json.loads(extend)
-                if isinstance(parsed, dict):
-                    data = parsed
-            except Exception:
-                data = {}
-        host = str(data.get("host") or "").strip()
-        if host.startswith("http"):
-            self.host = host.rstrip("/")
-        return None
-
-    def _headers(self, referer=""):
-        return {
-            "User-Agent": UA,
-            "Referer": referer or (self.host + "/"),
-            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8",
-            "Accept-Language": "zh-CN,zh;q=0.9,en;q=0.8",
-            "Accept-Encoding": "identity",
-        }
-
-    def _req(self, url, method="GET", headers=None, data=None, via_raw=None):
-        same_host = urlsplit(url).netloc == urlsplit(self.host).netloc
-        if via_raw is None:
-            via_raw = method == "GET" and same_host
-        use_raw = bool(via_raw) and method == "GET" and same_host
-        current = RAW_PROXY + quote(url, safe="") if use_raw else url
-        for hop in range(6):
-            result = self.net.req(current, {
-                "method": method,
-                "headers": headers or self._headers(),
-                "data": data,
-                "timeout": 12000,
-                "buffer": 3,
-                "redirect": 0,
-            })
-            if not isinstance(result, dict) or result.get("error"):
-                raise RuntimeError("请求失败: " + current)
-            code = int(result.get("code") or 0)
-            resp_headers = result.get("headers") or {}
-            location = ""
-            for key in resp_headers:
-                if str(key).lower() == "location":
-                    location = str(resp_headers[key] or "")
-                    break
-            if not use_raw and code in (301, 302, 303, 307, 308) and location:
-                current = urljoin(current, location)
-                if code == 303:
-                    method = "GET"
-                    data = None
+    pairs = []
+    seen = set()
+    for job in jobs:
+        for x in got.get(job) or []:
+            if not _playable(x):
                 continue
-            body = result.get("content") or b""
-            if isinstance(body, str):
-                body = body.encode("utf-8", "ignore")
-            body = _wire_decompress(body, resp_headers)
-            return code, body, url if use_raw else current
-        raise RuntimeError("请求失败（重定向过多）: " + url)
-
-    def _fetch(self, url, referer="", method="GET", data=None, extra_headers=None, via_raw=None):
-        headers = self._headers(referer)
-        if extra_headers:
-            headers.update(extra_headers)
-        same_host_get = method == "GET" and urlsplit(url).netloc == urlsplit(self.host).netloc
-        if via_raw is not None:
-            routes = [bool(via_raw)]
-        elif same_host_get:
-            # 先走原来的反代；反代在某些网络上会超时/报错/返回空，再直连兜底，最后回反代
-            routes = [True, False, True][: RETRIES + 1]
-        else:
-            routes = [False] * (RETRIES + 1)
-        last_error = None
-        for attempt, route_raw in enumerate(routes):
+            hit = _PROBE.get(str(x.get("id") or ""))
+            if hit and not hit[1] and time.time() - hit[0] < 900:
+                continue
+            it = _item(x)
+            if it and it["vod_id"] not in seen:
+                seen.add(it["vod_id"])
+                pairs.append((x, it))
+    stats = {}
+    wait = max(0.6, min(1.5, 9.5 - (time.time() - started)))
+    pairs = _filter_dead(pairs, wait=wait, strict_fill=need, stats=stats)
+    items = [it for x, it in pairs][(pg - 1) * _PAGE_SIZE:pg * _PAGE_SIZE]
+    exhausted = typ == "3" and len(got) >= len(jobs)
+    if items and (stats.get("confirmed", 0) >= need or stats.get("unknown", 0) == 0 or exhausted):
+        _CACHE[key] = (time.time(), items)
+    return items
+def _list_type_load(typ, pg):
+    if typ == "vip":
+        return _list_vip_load(pg)
+    if typ == "9":
+        return _list_paid_load(pg)
+    if typ in ("1", "3"):
+        return _list_big_load(typ, pg)
+    key = (typ, pg)
+    need = _PAGE_SIZE * pg
+    page = 270 if typ == "9" else 1
+    pairs = []
+    seen = set()
+    batches = 0
+    max_batches = pg * 10 + 12
+    started = time.time()
+    deadline = started + 3.5
+    target = need + 50
+    while len(pairs) < target and batches < max_batches:
+        batch = list(range(page, page + 8))
+        got = {}
+        def load(pgno):
             try:
-                code, body, final_url = self._req(url, method=method, headers=headers, data=data, via_raw=route_raw)
-                if code in (429, 451) and attempt < len(routes) - 1:
+                got[pgno] = _raw_page(typ, pgno, per_page=40)
+            except Exception:
+                got[pgno] = []
+        threads = [threading.Thread(target=load, args=(n,), daemon=True) for n in batch]
+        for th in threads:
+            th.start()
+        for th in threads:
+            left = deadline - time.time()
+            if left <= 0:
+                break
+            th.join(left)
+        if not any(got.values()):
+            extra = time.time() + 1
+            for th in threads:
+                left = extra - time.time()
+                if left <= 0:
+                    break
+                th.join(left)
+        empty = True
+        for n in batch:
+            raw = got.get(n) or []
+            if raw:
+                empty = False
+            for x in raw:
+                if not _playable(x):
                     continue
-                return code, body, final_url
-            except Exception as exc:
-                last_error = exc
-        raise RuntimeError(str(last_error) if last_error else "请求失败: " + url)
-
-    def _get_text(self, url, referer="", via_raw=None):
-        code, body, final_url = self._fetch(url, referer=referer, via_raw=via_raw)
-        if via_raw is None and (code < 200 or code >= 300 or not body):
-            # 反代返回错误码或空响应时直连再试一次
-            try:
-                code2, body2, final2 = self._fetch(url, referer=referer, via_raw=False)
-                if 200 <= code2 < 300 and body2:
-                    code, body, final_url = code2, body2, final2
-            except Exception:
-                pass
-        if code < 200 or code >= 300:
-            return code, "", final_url
-        return code, body.decode("utf-8", "ignore"), final_url
-
-    def _get_bytes(self, url, referer=""):
-        code, body, _final = self._fetch(url, referer=referer)
-        if code < 200 or code >= 300:
-            return None
-        return body
-
-    def _page_url(self, base_path, page):
-        base = base_path if base_path.startswith("http") else self.host + base_path
-        if page <= 1:
-            return base
-        if base.endswith("/"):
-            return base + "page/" + str(page) + "/"
-        return base + "/page/" + str(page) + "/"
-
-    def _parse_cards(self, page_text):
-        cards = []
-        chunks = page_text.split('<div class="xqbj-list-rows">')
-        for chunk in chunks[1:]:
-            anchor = re.search(r'href="(/archives/\d+/)"[^>]*>(.*?)</a>', chunk, re.S)
-            if not anchor:
-                continue
-            path = anchor.group(1)
-            title = _text_of(anchor.group(2))
-            if not title:
-                title = "海角帖子"
-            post_id = re.search(r"/archives/(\d+)/", path)
-            pid = post_id.group(1) if post_id else ""
-            category = ""
-            date = ""
-            count = ""
-            meta_match = re.search(r'<div class="xqbj-list-title">(.*?)</div>', chunk, re.S)
-            if meta_match:
-                metas = re.findall(r"<span>(.*?)</span>", meta_match.group(1), re.S)
-                values = [_text_of(m) for m in metas if _text_of(m)]
-                if values:
-                    category = values[0]
-                if len(values) > 1:
-                    date = values[1]
-                if len(values) > 2:
-                    count = values[2]
-            meta = " · ".join([v for v in [category, date, count] if v])
-            cards.append({
-                "vod_id": self.host + path,
-                "vod_name": title,
-                "vod_pic": self.proxyUrl({"type": "himg", "id": pid}),
-                "vod_remarks": format_remarks(meta),
-                "style": {"type": "rect", "ratio": PIC_RATIO},
-            })
-        return cards
-
-    def _pagecount_of(self, page_text):
-        pages = [int(n) for n in re.findall(r"/page/(\d+)/", page_text)]
-        return max(pages) if pages else 1
-
-    def _category(self, tid, page):
-        url = self._page_url(tid, page)
-        code, text, _final = self._get_text(url)
-        if code == 404:
-            return _page_result([], page, 1, PAGE_SIZE, 0)
-        cards = self._parse_cards(text) if 200 <= code < 300 and text else []
-        complete = bool(text) and "</html>" in text.lower()
-        if cards and complete and len(cards) >= PAGE_SIZE:
-            return _page_result(cards, page, self._pagecount_of(text), PAGE_SIZE, 0)
-        # 反代回了错误页/空页/截断页（缺尾或条数不对）时直连再试一次，取更完整的那份；解析不到帖子也不能直接当成“暂无内容”
+                hit = _PROBE.get(str(x.get("id") or ""))
+                if hit and not hit[1] and time.time() - hit[0] < 900:
+                    continue
+                it = _item(x)
+                if it and it["vod_id"] not in seen:
+                    seen.add(it["vod_id"])
+                    pairs.append((x, it))
+        page += len(batch)
+        batches += 1
+        if empty or time.time() > deadline:
+            break
+    stats = {}
+    wait = max(0.6, min(1.5, 5 - (time.time() - started)))
+    pairs = _filter_dead(pairs, wait=wait, strict_fill=need, stats=stats)
+    items = [it for x, it in pairs][(pg - 1) * _PAGE_SIZE:pg * _PAGE_SIZE]
+    if items and (stats.get("confirmed", 0) >= need or stats.get("unknown", 0) == 0):
+        _CACHE[key] = (time.time(), items)
+    return items
+def _info(vid):
+    vid = str(vid)
+    if vid in _INFO and time.time() - _INFO_AT.get(vid, 0) < 600:
+        return _INFO[vid]
+    lock = _INFO_LOCKS.setdefault(vid, threading.Lock())
+    with lock:
+        if vid in _INFO and time.time() - _INFO_AT.get(vid, 0) < 600:
+            return _INFO[vid]
+        return _info_fetch(vid)
+def _info_fetch(vid):
+    result = {}
+    done = threading.Event()
+    def attempt():
         try:
-            code2, text2, _final2 = self._get_text(url, via_raw=False)
+            r = _api("/api/video/info", {"video_id": int(vid)}, timeout=3)
+            vi = ((r.get("data") or {}).get("video_info") or {}) if isinstance(r, dict) else {}
+            if vi and not done.is_set():
+                result["vi"] = vi
+                done.set()
+                return
+            msg = str((r or {}).get("msg") or (r or {}).get("message") or "")
+            if ("付费" in msg or "VIP" in msg) and not done.is_set():
+                result["vi"] = {}
+                done.set()
         except Exception:
-            code2, text2 = 0, ""
-        if code2 == 404:
-            return _page_result([], page, 1, PAGE_SIZE, 0)
-        if 200 <= code2 < 300 and text2:
-            cards2 = self._parse_cards(text2)
-            if cards2 and len(cards2) >= len(cards):
-                return _page_result(cards2, page, self._pagecount_of(text2), PAGE_SIZE, 0)
-        if cards:
-            return _page_result(cards, page, self._pagecount_of(text), PAGE_SIZE, 0)
-        if code < 200 or code >= 300 or not text:
-            raise RuntimeError(BLOCK_MSG)
-        return _page_result([], page, 1, PAGE_SIZE, 0)
-
-    def _recommendations(self):
-        now = time.time()
-        if self.recommend_cache and now - self.recommend_cache_at < 300:
-            return self.recommend_cache
-        url = self.host + "/wapi.php/contents/rand_archives"
-        try:
-            code, body, _final = self._fetch(url, method="POST", data="", extra_headers={
-                "Content-Type": "application/x-www-form-urlencoded",
-            })
-            if code < 200 or code >= 300:
-                return {}
-            payload = json.loads(body.decode("utf-8", "ignore"))
-            data = payload.get("data") if isinstance(payload, dict) else None
-            if not isinstance(data, str) or not data:
-                return {}
-            plain = _aes_cbc_decrypt(base64.b64decode(data), RECOMMEND_KEY, RECOMMEND_IV)
-            inner = json.loads(plain.decode("utf-8", "ignore"))
-            items = None
-            if isinstance(inner, dict):
-                inner_data = inner.get("data")
-                if isinstance(inner_data, dict):
-                    items = inner_data.get("list")
-                if items is None:
-                    items = inner.get("list")
-            elif isinstance(inner, list):
-                items = inner
-            if not isinstance(items, list):
-                return {}
-        except Exception:
-            return {}
-        result = {}
-        for item in items:
-            if not isinstance(item, dict):
-                continue
-            pid = item.get("cid") or item.get("id")
-            title = _text_of(item.get("title") or "")
-            if pid is None or not title:
-                continue
-            result[str(pid)] = {
-                "vod_id": self.host + "/archives/" + str(pid) + "/",
-                "vod_name": title,
-            }
-        self.recommend_cache = result
-        self.recommend_cache_at = now
-        return result
-
-    def _content_scope(self, page_text):
-        marker = 'class="text text-content"'
-        start = page_text.find(marker)
-        if start < 0:
-            return page_text
-        div_start = page_text.rfind("<div", 0, start)
-        if div_start < 0:
-            return page_text
-        pos = div_start
-        depth = 0
-        pattern = re.compile(r"<div\b|</div>", re.I)
-        for match in pattern.finditer(page_text, div_start):
-            if match.group(0).lower().startswith("</"):
-                depth -= 1
-                if depth == 0:
-                    pos = match.end()
-                    break
-            else:
-                depth += 1
-        return page_text[div_start:pos] if pos > div_start else page_text[div_start:]
-
-    def _extract_images(self, scope):
-        images = []
-        for match in re.finditer(r'z-image-loader-url="`?(https?://[^"`]+)`?"', scope):
-            url = match.group(1).strip("`")
-            if url and url not in images:
-                images.append(url)
-        if images:
-            return images
-        for match in re.finditer(r'<img[^>]+src="(https?://[^"]+)"', scope, re.I):
-            url = match.group(1)
-            if url and url not in images:
-                images.append(url)
-        return images
-
-    def _extract_videos(self, page_text, page_url):
-        videos = []
-        configs = re.findall(r"data-config='(.*?)'\s*>", page_text, re.S)
-        for raw in configs:
-            try:
-                data = json.loads(html_lib.unescape(raw))
-            except Exception:
-                continue
-            video = data.get("video") if isinstance(data, dict) else None
-            if not isinstance(video, dict):
-                continue
-            h264 = str(video.get("url") or "").strip()
-            h265 = str(video.get("h_265") or video.get("h265") or "").strip()
-            if h264:
-                videos.append(urljoin(page_url, h264))
-            if h265:
-                videos.append(urljoin(page_url, h265))
-        return videos
-
-    def _episodes(self, videos):
-        episodes = []
-        multi = len(videos) > 2
-        for index, url in enumerate(videos):
-            if multi:
-                name = "视频" + str(index // 2 + 1) + (" H264" if index % 2 == 0 else " H265")
-            else:
-                name = "H264原画" if index == 0 else "H265原画"
-            episodes.append(name.replace("$", "").replace("#", "") + "$" + url)
-        return episodes
-
-    def _detail(self, vod_id):
-        target = str(vod_id or "").strip()
-        if not target:
-            raise ValueError(NOT_FOUND_MSG)
-        if target.startswith("/"):
-            target = self.host + target
-        code, text, final_url = self._get_text(target)
-        if code == 404:
-            raise ValueError(NOT_FOUND_MSG)
-        if code < 200 or code >= 300 or not text:
-            raise RuntimeError("详情请求失败（HTTP " + str(code) + "）")
-        page_url = final_url or target
-        post_match = re.search(r"/archives/(\d+)/", page_url)
-        pid = post_match.group(1) if post_match else ""
-        title_match = re.search(r'<h1[^>]+class="novel-title"[^>]*>(.*?)</h1>', text, re.S)
-        title = _text_of(title_match.group(1)) if title_match else "海角帖子"
-        scope = self._content_scope(text)
-        intro = _text_of(scope)[:1000]
-        images = self._extract_images(scope)
-        videos = self._extract_videos(text, page_url)
-        if not videos:
-            raise ValueError(NO_VIDEO_MSG)
-        if pid and images:
-            self.cover_cache[pid] = images[0]
-        category_match = re.search(r"/(?:archives/)?category/([a-z0-9]+)", text)
-        category = ""
-        if category_match:
-            slug = category_match.group(1)
-            for _tid, name in CLASSES:
-                if _tid.rstrip("/").endswith("/" + slug):
-                    category = name
-                    break
-        poster = self.proxyUrl({"type": "himg", "id": pid}) if pid else ""
-        lines = ["蝴蝶专线"]
-        play_urls = ["#".join(self._episodes(videos))]
-        recs = self._recommendations()
-        rec_names = []
-        rec_eps = []
-        for rec_pid, rec in list(recs.items())[:4]:
-            if rec_pid == pid:
-                continue
-            rec_names.append(rec["vod_name"])
-            rec_eps.append(rec["vod_name"].replace("$", "").replace("#", "") + "$rel:" + rec["vod_id"])
-        if rec_eps:
-            lines.append("🦋 相关推荐")
-            play_urls.append("#".join(rec_eps))
-        body = _summary_body(intro, title, category, "海角视频", pid, rec_names)
-        content = _brand_block(self.host)
-        if body:
-            content = content + "\n" + body
-        return {
-            "vod_id": page_url,
-            "vod_name": title,
-            "vod_pic": poster,
-            "vod_bg": poster,
-            "vod_background": poster,
-            "vod_banner": poster,
-            "vod_actor": "🦋 TG群: @tvshare23",
-            "vod_director": "🦋 蝴蝶影视",
-            "type_name": category,
-            "vod_remarks": format_remarks(category),
-            "vod_content": content,
-            "vod_play_from": "$$$".join(lines),
-            "vod_play_url": "$$$".join(play_urls),
-        }
-
-    def _search(self, keyword, page):
-        query = "keyword=" + quote(keyword, safe="") + "&type=posts&page=" + str(page) + "&limit=" + str(SEARCH_PAGE_SIZE)
-        url = self.host + "/Searchs/searchpagination/?" + query
-        referer = self.host + "/search/" + quote(keyword, safe="") + "/"
-        code, body, _final = self._fetch(url, referer=referer)
-        if code < 200 or code >= 300:
-            try:
-                code, body, _final = self._fetch(url, referer=referer, via_raw=False)
-            except Exception:
-                pass
-        if code < 200 or code >= 300:
-            raise RuntimeError(BLOCK_MSG)
-        try:
-            payload = json.loads(body.decode("utf-8", "ignore"))
-        except Exception:
-            raise RuntimeError(BLOCK_MSG)
-        items = payload.get("list") if isinstance(payload, dict) else None
-        if not isinstance(items, list):
-            raise RuntimeError(BLOCK_MSG)
-        total = payload.get("total")
-        total = int(total) if isinstance(total, (int, float)) else 0
-        cards = []
-        for item in items:
-            if not isinstance(item, dict):
-                continue
-            pid = item.get("cid") or item.get("id")
-            title = _text_of(item.get("title") or "")
-            if pid is None or not title:
-                continue
-            category = _text_of(item.get("category_name") or item.get("category") or "")
-            cards.append({
-                "vod_id": self.host + "/archives/" + str(pid) + "/",
-                "vod_name": title,
-                "vod_pic": self.proxyUrl({"type": "himg", "id": str(pid)}),
-                "vod_remarks": format_remarks(category),
-                "style": {"type": "rect", "ratio": PIC_RATIO},
-            })
-        if not cards:
-            return _page_result([], page, 1, SEARCH_PAGE_SIZE, 0)
-        if total > 0:
-            pagecount = (total + SEARCH_PAGE_SIZE - 1) // SEARCH_PAGE_SIZE
-        else:
-            pagecount = page + 1 if len(items) >= SEARCH_PAGE_SIZE else page
-        return _page_result(cards, page, pagecount, SEARCH_PAGE_SIZE, total)
-
-    def _play_result(self, url):
-        headers = {
-            "User-Agent": UA,
-            "Referer": self.host + "/",
-            "Origin": self.host,
-        }
-        path = urlsplit(url).path.lower()
-        if path.endswith(".m3u8"):
-            proxy_url = self.proxyUrl({"type": "hjsqn_m3u8", "url": url})
-            return {"parse": 0, "url": proxy_url, "header": headers, "format": "hls"}
-        result = {"parse": 0, "url": url, "header": headers}
-        if not path.endswith((".mp4", ".flv", ".ts")):
-            result["format"] = "hls"
-        return result
-
-    def _decrypt_image(self, data):
-        if _is_standard_image(data):
-            return data
-        if not data or len(data) % 16:
-            return None
-        try:
-            plain = _aes_cbc_decrypt(data, IMAGE_KEY, IMAGE_IV)
-        except Exception:
-            return None
-        return plain if _is_standard_image(plain) else None
-
-    def _proxy_image_url(self, image_url):
-        data = self._get_bytes(image_url, referer=self.host + "/")
-        if not data:
-            return [502, "text/plain; charset=utf-8", ""]
-        plain = self._decrypt_image(data)
-        if plain is None:
-            return [502, "text/plain; charset=utf-8", ""]
-        return [200, _image_mime(plain), plain]
-
-    def _proxy_himg(self, pid):
-        image_url = self.cover_cache.get(pid, "")
-        if not image_url:
-            code, text, final_url = self._get_text(self.host + "/archives/" + pid + "/")
-            if code < 200 or code >= 300 or not text:
-                return [502, "text/plain; charset=utf-8", ""]
-            scope = self._content_scope(text)
-            images = self._extract_images(scope)
-            if not images:
-                return [502, "text/plain; charset=utf-8", ""]
-            image_url = images[0]
-            self.cover_cache[pid] = image_url
-        return self._proxy_image_url(image_url)
-
-    def _decode_manifest(self, data):
-        try:
-            text = data.decode("utf-8")
-        except Exception:
-            return ""
-        for _round in range(3):
-            stripped = text.strip()
-            if stripped.startswith("#EXTM3U"):
-                return stripped
-            try:
-                decoded = base64.b64decode(stripped, validate=True).decode("utf-8")
-            except Exception:
-                return ""
-            text = decoded
-        return text.strip() if text.strip().startswith("#EXTM3U") else ""
-
-    def _proxy_m3u8(self, url):
-        code, body, final_url = self._fetch(url)
-        if code < 200 or code >= 300:
-            return [502, "text/plain; charset=utf-8", ""]
-        text = self._decode_manifest(body)
-        if not text:
-            return [502, "text/plain; charset=utf-8", ""]
-        lines = []
+            pass
+    threads = [threading.Thread(target=attempt, daemon=True) for _ in range(2)]
+    for th in threads:
+        th.start()
+    done.wait(2)
+    vi = result.get("vi") or {}
+    if vi:
+        _INFO[vid] = vi
+        _INFO_AT[vid] = time.time()
+        x = _ITEMS.get(vid) or {}
+        _ITEMS[vid] = dict(x, **vi)
+    return vi
+def _stream_url(vid, force_info=False):
+    x0 = _ITEMS.get(str(vid)) or {}
+    if "vip.cover" in str(x0.get("cover") or ""):
+        u = _cover_stream(x0.get("cover") or "")
+        if u:
+            return u
+    probe = _PROBE.get(str(vid))
+    if not force_info and not (probe and not probe[1]) and _cover_date(x0.get("cover")) and _cover_date(x0.get("cover")) <= "20261019":
+        u = _cover_stream(x0.get("cover") or "")
+        if u:
+            return u
+    vi = _info(vid)
+    url = vi.get("m3u8_url") or vi.get("vip_m3u8_url") or ""
+    if url:
+        return url
+    x = _ITEMS.get(str(vid)) or {}
+    return _cover_stream(x.get("cover") or "") or _cover_stream(vi.get("cover") or "")
+def _verify_stream(url, timeout=1.4):
+    try:
+        if url.endswith(".mp4"):
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0", "Range": "bytes=0-4095"})
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                crange = r.headers.get("Content-Range") or ""
+                if "/" in crange and crange.rsplit("/", 1)[-1].isdigit():
+                    _MP4_TOTAL[url] = int(crange.rsplit("/", 1)[-1])
+                return r.status in (200, 206) and len(r.read(4096)) >= 16
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0", "Range": "bytes=0-16383"})
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            if r.status not in (200, 206):
+                return False
+            text = r.read(16384).decode("utf-8", "ignore")
+        if "#EXTM3U" not in text or "#EXTINF" not in text:
+            return False
+        key_url = ""
+        seg_url = ""
         for line in text.splitlines():
-            stripped = line.strip()
-            if stripped.startswith("#"):
-                def _uri(match):
-                    return 'URI="' + urljoin(final_url, match.group(1)) + '"'
-                lines.append(re.sub(r'URI="([^"]+)"', _uri, line))
-            elif stripped:
-                lines.append(urljoin(final_url, stripped))
-            else:
-                lines.append(line)
-        return [200, "application/vnd.apple.mpegurl", "\n".join(lines)]
-
-    def _proxy_media(self, url):
-        data = self._get_bytes(url)
-        if not data or len(data) > MAX_PROXY_BYTES:
-            return [502, "text/plain; charset=utf-8", ""]
-        mime = "video/mp2t" if data[:1] == b"\x47" else "application/octet-stream"
-        return [200, mime, data]
-
-    def homeContent(self, filter):
-        return {"class": [{"type_id": tid, "type_name": name} for tid, name in CLASSES]}
-
-    def homeVideoContent(self):
-        try:
-            return {"list": self._category("/", 1)["list"]}
-        except Exception:
-            return {"list": [], "msg": "分类请求失败，请稍后重试"}
-
-    def categoryContent(self, tid, pg, filter, extend):
-        try:
-            page = int(pg)
-        except Exception:
-            page = 1
-        if page < 1:
-            page = 1
-        target = str(tid or "/")
-        try:
-            return self._category(target, page)
-        except Exception:
-            return _page_result([], page, 1, PAGE_SIZE, 0, "分类请求失败，请稍后重试")
-
-    def searchContent(self, key, quick, pg="1"):
-        try:
-            page = int(pg)
-        except Exception:
-            page = 1
-        if page < 1:
-            page = 1
-        keyword = str(key or "").strip()
-        if not keyword:
-            return _page_result([], page, 1, SEARCH_PAGE_SIZE, 0)
-        try:
-            return self._search(keyword, page)
-        except Exception:
-            return _page_result([], page, 1, SEARCH_PAGE_SIZE, 0, "搜索请求失败，请稍后重试")
-
-    def detailContent(self, ids):
-        vod_ids = [str(item) for item in (ids or [])]
-        if not vod_ids:
-            return {"list": []}
-        vods = []
-        try:
-            for vod_id in vod_ids:
-                vods.append(self._detail(vod_id))
-        except Exception as exc:
-            return {"list": [], "msg": str(exc)}
-        return {"list": vods}
-
-    def playerContent(self, flag, id, vipFlags):
-        value = str(id or "").strip()
-        if value.startswith("rel:"):
-            target = value[4:]
+            line = line.strip()
+            if 'URI="' in line and not key_url:
+                key_url = urllib.parse.urljoin(url, line.split('URI="', 1)[1].split('"', 1)[0])
+            elif line and not line.startswith("#") and not seg_url:
+                seg_url = urllib.parse.urljoin(url, line)
+        if not seg_url:
+            return False
+        got = {}
+        def fetch_one(name, u, rng, want):
             try:
-                code, text, final_url = self._get_text(target)
+                rq = urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0", "Range": rng})
+                with urllib.request.urlopen(rq, timeout=timeout) as rr:
+                    got[name] = rr.status in (200, 206) and len(rr.read(want)) >= (16 if name == "key" else 188)
             except Exception:
-                return {"parse": 0, "url": "", "msg": "相关帖子请求失败，请稍后重试"}
-            if code == 404:
-                return {"parse": 0, "url": "", "msg": NOT_FOUND_MSG}
-            if code < 200 or code >= 300 or not text:
-                return {"parse": 0, "url": "", "msg": "相关帖子请求失败（HTTP " + str(code) + "）"}
-            videos = self._extract_videos(text, final_url or target)
-            if not videos:
-                return {"parse": 0, "url": "", "msg": NO_VIDEO_MSG}
-            return self._play_result(videos[0])
-        if value.startswith("http"):
-            return self._play_result(value)
-        return {"parse": 0, "url": "", "msg": "播放地址无效"}
-
-    def isVideoFormat(self, url):
-        text = str(url or "")
-        if "type=hjsqn_m3u8" in text or "type=hjsqn_media" in text:
-            return True
-        suffix = urlsplit(text).path.lower()
-        return suffix.endswith((".m3u8", ".mp4", ".flv", ".ts"))
-
-    def manualVideoCheck(self):
+                got[name] = False
+        ths = [threading.Thread(target=fetch_one, args=("seg", _fast_host(seg_url), "bytes=0-4095", 4096), daemon=True)]
+        if key_url:
+            ths.append(threading.Thread(target=fetch_one, args=("key", _fast_host(key_url), "bytes=0-15", 16), daemon=True))
+        for th in ths:
+            th.start()
+        deadline = time.time() + timeout
+        for th in ths:
+            left = deadline - time.time()
+            if left <= 0:
+                break
+            th.join(left)
+        return got.get("seg") is True and (not key_url or got.get("key") is True)
+    except Exception:
         return False
-
-    def liveContent(self, url=""):
-        return ""
-
-    def action(self, action):
-        return {"code": 0, "msg": "ok"}
-
-    def destroy(self):
-        self.cover_cache = {}
-        self.recommend_cache = {}
-        return None
-
-    def proxy(self, params):
+def _best_stream(vid):
+    started = time.time()
+    primary = _stream_url(vid)
+    if not primary:
+        return primary
+    hit = _PROBE.get(str(vid))
+    if hit and hit[1] is True and time.time() - hit[0] < 900:
+        return primary
+    x = _ITEMS.get(str(vid)) or {}
+    alt = _cover_stream(x.get("cover") or "")
+    cands = [primary]
+    if alt and alt != primary:
+        cands.append(alt)
+    results = {}
+    def run(u):
+        results[u] = _verify_stream(u)
+    ths = [threading.Thread(target=run, args=(u,), daemon=True) for u in cands]
+    for th in ths:
+        th.start()
+    deadline = time.time() + 1.5
+    while time.time() < deadline:
+        if results.get(primary):
+            return primary
+        for u in cands[1:]:
+            if results.get(u):
+                return u
+        if len(results) >= len(cands):
+            break
+        time.sleep(0.05)
+    if results.get(primary):
+        return primary
+    for u in cands[1:]:
+        if results.get(u):
+            return u
+    if time.time() - started > 2.5:
+        return primary
+    try:
+        fresh = _stream_url(vid, force_info=True)
+    except Exception:
+        fresh = ""
+    if fresh and fresh not in cands:
+        if time.time() - started < 3 and _verify_stream(fresh, timeout=1):
+            return fresh
+        return fresh
+    return primary
+def _warm_stream(vid):
+    try:
+        url = _stream_url(vid)
+        if url and url.endswith(".mp4"):
+            _start_relay()
+            _mp4_prefetch(url)
+        elif url:
+            _verify_stream(url, timeout=1.2)
+    except Exception:
+        pass
+def _fetch(url):
+    urls = []
+    for u in (_fast_host(url), url):
+        if u and u not in urls:
+            urls.append(u)
+    result = {}
+    def run(u):
+        for _ in range(2):
+            try:
+                req = urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"})
+                with urllib.request.urlopen(req, timeout=8) as r:
+                    data = r.read()
+                if data and "data" not in result:
+                    result["data"] = (data, r.headers.get("Content-Type") or "application/octet-stream")
+                return
+            except Exception as e:
+                result.setdefault("err", e)
+    ths = [threading.Thread(target=run, args=(u,), daemon=True) for u in urls]
+    for th in ths:
+        th.start()
+    deadline = time.time() + 9
+    while time.time() < deadline:
+        if "data" in result:
+            return result["data"]
+        if not any(th.is_alive() for th in ths):
+            break
+        time.sleep(0.03)
+    if "data" in result:
+        return result["data"]
+    raise result.get("err") or Exception("fetch failed")
+def _proxy_base(spider):
+    for name in ("getProxyUrl", "proxyUrl", "getProxyURL"):
         try:
-            kind = str(params.get("type") or "")
-            if kind == "himg":
-                return self._proxy_himg(str(params.get("id") or ""))
-            if kind == "img":
-                return self._proxy_image_url(str(params.get("url") or ""))
-            if kind == "hjsqn_m3u8":
-                return self._proxy_m3u8(str(params.get("url") or ""))
-            if kind == "hjsqn_media":
-                return self._proxy_media(str(params.get("url") or ""))
-            return [404, "text/plain; charset=utf-8", ""]
+            fn = getattr(spider, name, None)
+            if fn:
+                base = str(fn() or "").strip()
+                if base.startswith("http"):
+                    if "do=" not in base:
+                        base += ("&" if "?" in base else "?") + "do=py"
+                    return base
         except Exception:
-            return [502, "text/plain; charset=utf-8", ""]
+            pass
+    return "http://127.0.0.1:9978/proxy?do=py"
+def _proxy_url(spider, typ, url):
+    base = _proxy_base(spider)
+    sep = "&" if "?" in base else "?"
+    ext = ".m3u8" if typ == "m3u8" else ".ts" if typ == "ts" else ".mp4" if typ == "mp4" else ".key"
+    return base + sep + "type=" + typ + "&url=" + urllib.parse.quote(url, safe="") + "&ext=" + ext
+def _relay_fetch(url, range_header="", race=False):
+    last = None
+    for _ in range(2):
+        try:
+            headers = {"User-Agent": "Mozilla/5.0", "Referer": SITE + "/", "Origin": SITE}
+            if range_header:
+                headers["Range"] = range_header
+            req = urllib.request.Request(url, headers=headers)
+            with urllib.request.urlopen(req, timeout=4) as r:
+                return r.status, r.headers.get("Content-Type") or "application/octet-stream", r.headers.get("Content-Range") or "", r.read()
+        except urllib.error.HTTPError:
+            raise
+        except Exception as e:
+            last = e
+            time.sleep(0.15)
+    raise last
+def _rewrite_playlist(url, text, token):
+    out = []
+    first_ts = ""
+    key_url = ""
+    for line in text.splitlines():
+        line = line.strip()
+        if 'URI="' in line:
+            a, rest = line.split('URI="', 1)
+            uri, b = rest.split('"', 1)
+            full = urllib.parse.urljoin(url, uri)
+            key_url = full
+            tok = hashlib.md5(full.encode()).hexdigest()[:16]
+            _RELAY[tok] = full
+            line = a + 'URI="http://127.0.0.1:' + str(_RELAY_PORT[0]) + '/km.key?u=' + tok + '"' + b
+        elif line and not line.startswith("#"):
+            full = urllib.parse.urljoin(url, line)
+            if not first_ts:
+                first_ts = full
+            tok = hashlib.md5(full.encode()).hexdigest()[:16]
+            _RELAY[tok] = full
+            line = "http://127.0.0.1:" + str(_RELAY_PORT[0]) + "/km.ts?u=" + tok
+        out.append(line)
+    data = "\n".join(out).encode()
+    _PLAYLIST[token] = (time.time(), data)
+    return data, key_url, first_ts
+def _cache_seg(url):
+    tok = hashlib.md5(url.encode()).hexdigest()[:16]
+    _RELAY[tok] = url
+    if tok in _SEG_CACHE:
+        return
+    try:
+        status, ctype, crange, data = _relay_fetch(url, race=True)
+        if status == 200 and data:
+            if len(_SEG_CACHE) >= 16:
+                _SEG_CACHE.pop(next(iter(_SEG_CACHE)), None)
+            _SEG_CACHE[tok] = (ctype, data)
+    except Exception:
+        pass
+def _cache_key_seg(key_url, first_ts):
+    if key_url:
+        _cache_seg(key_url)
+    if first_ts:
+        _cache_seg(first_ts)
+def _mp4_range(url, rng, timeout=15):
+    key = (url, rng)
+    hit = _MP4_CACHE.get(key)
+    if hit:
+        return hit
+    start = None
+    end = None
+    suffix = None
+    if rng.startswith("bytes="):
+        a, _, b = rng[6:].partition("-")
+        if a.isdigit():
+            start = int(a)
+            end = int(b) if b.isdigit() else None
+        elif b.isdigit():
+            suffix = int(b)
+    buf = b""
+    status = 206 if rng else 200
+    ctype = "video/mp4"
+    crange = ""
+    total = None
+    want = None
+    last = None
+    for _ in range(24):
+        try:
+            cur = rng
+            if buf and total is not None:
+                base = start if start is not None else total - suffix
+                cur = "bytes=" + str(base + len(buf)) + ("-" + str(end) if end is not None else "")
+            headers = {"User-Agent": "Mozilla/5.0"}
+            if cur:
+                headers["Range"] = cur
+            req = urllib.request.Request(url, headers=headers)
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                if not buf:
+                    status = r.status
+                    ctype = r.headers.get("Content-Type") or ctype
+                    crange = r.headers.get("Content-Range") or ""
+                    clen = r.headers.get("Content-Length") or ""
+                    want = int(clen) if clen.isdigit() else None
+                    if "/" in crange and crange.rsplit("/", 1)[-1].isdigit():
+                        total = int(crange.rsplit("/", 1)[-1])
+                        _MP4_TOTAL[url] = total
+                    elif want is not None and not rng:
+                        total = want
+                        _MP4_TOTAL[url] = total
+                while True:
+                    try:
+                        chunk = r.read1(65536) if hasattr(r, "read1") else r.read(65536)
+                    except Exception:
+                        chunk = b""
+                    if not chunk:
+                        break
+                    buf += chunk
+            if want is None or len(buf) >= want:
+                break
+        except urllib.error.HTTPError:
+            raise
+        except Exception as e:
+            last = e
+            if want is not None and len(buf) >= want:
+                break
+            time.sleep(0.2)
+    if want is not None and len(buf) < want:
+        raise last or Exception("mp4 incomplete")
+    out = (status, ctype, crange, buf[:want] if want is not None else buf)
+    if rng and len(out[3]) <= 2097152:
+        if len(_MP4_CACHE) >= 24:
+            _MP4_CACHE.pop(next(iter(_MP4_CACHE)), None)
+        _MP4_CACHE[key] = out
+    return out
+def _mp4_prefetch(url):
+    if url in _MP4_PREFETCHED:
+        return
+    _MP4_PREFETCHED.add(url)
+    for rng in ("bytes=-1048576", "bytes=0-262143"):
+        if _MP4_ACTIVE[0]:
+            return
+        try:
+            _mp4_range(url, rng, timeout=10)
+        except Exception:
+            pass
+def _mp4_total(url):
+    total = _MP4_TOTAL.get(url)
+    if total:
+        return total
+    with _MP4_TOTAL_LOCK:
+        total = _MP4_TOTAL.get(url)
+        if total:
+            return total
+        return _mp4_total_fetch(url)
+def _mp4_total_fetch(url):
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0", "Range": "bytes=0-0"})
+        with urllib.request.urlopen(req, timeout=6) as r:
+            crange = r.headers.get("Content-Range") or ""
+            r.read(1)
+        if "/" in crange and crange.rsplit("/", 1)[-1].isdigit():
+            total = int(crange.rsplit("/", 1)[-1])
+            _MP4_TOTAL[url] = total
+            return total
+    except Exception:
+        pass
+    return 0
+def _start_relay():
+    if _RELAY_PORT[0]:
+        return _RELAY_PORT[0]
+    try:
+        import http.server
+        class Handler(http.server.BaseHTTPRequestHandler):
+            protocol_version = "HTTP/1.1"
+            def log_message(self, *args):
+                pass
+            def do_HEAD(self):
+                self._handle(True)
+            def do_GET(self):
+                self._handle(False)
+            def _handle(self, head_only):
+                try:
+                    parsed = urllib.parse.urlsplit(self.path)
+                    token = (urllib.parse.parse_qs(parsed.query).get("u") or [""])[0]
+                    url = token if token.startswith("http") else (_RELAY.get(token) or "")
+                    if not url:
+                        self.send_response(404)
+                        self.end_headers()
+                        return
+                    if parsed.path.endswith(".key") and token not in _SEG_CACHE:
+                        for _ in range(40):
+                            if token in _SEG_CACHE:
+                                break
+                            time.sleep(0.1)
+                    if (parsed.path.endswith(".ts") or parsed.path.endswith(".key")) and token in _SEG_CACHE:
+                        ctype, data = _SEG_CACHE[token]
+                        rng = self.headers.get("Range") or ""
+                        if rng.startswith("bytes=") and parsed.path.endswith(".ts"):
+                            try:
+                                a, b = rng[6:].split("-", 1)
+                                start = int(a) if a else 0
+                                end = int(b) if b else len(data) - 1
+                                end = min(end, len(data) - 1)
+                                chunk = data[start:end + 1]
+                                self.send_response(206)
+                                self.send_header("Content-Type", ctype)
+                                self.send_header("Content-Length", str(len(chunk)))
+                                self.send_header("Content-Range", "bytes " + str(start) + "-" + str(end) + "/" + str(len(data)))
+                                self.send_header("Accept-Ranges", "bytes")
+                                self.end_headers()
+                                if not head_only:
+                                    self.wfile.write(chunk)
+                                return
+                            except Exception:
+                                pass
+                        if not rng:
+                            self.send_response(200)
+                            self.send_header("Content-Type", ctype)
+                            self.send_header("Content-Length", str(len(data)))
+                            self.send_header("Accept-Ranges", "bytes")
+                            self.end_headers()
+                            if not head_only:
+                                self.wfile.write(data)
+                            return
+                    if parsed.path.endswith(".mp4"):
+                        rng = self.headers.get("Range") or ""
+                        total = _MP4_TOTAL.get(url) or 0
+                        if not total:
+                            total = _mp4_total(url)
+                        start = 0
+                        end = total - 1 if total else None
+                        if rng.startswith("bytes=") and total:
+                            a, _, b = rng[6:].partition("-")
+                            if a.isdigit():
+                                start = min(int(a), total - 1)
+                                end = min(int(b), total - 1) if b.isdigit() else total - 1
+                            elif b.isdigit():
+                                start = max(0, total - int(b))
+                                end = total - 1
+                        if head_only:
+                            self.send_response(200)
+                            self.send_header("Content-Type", "video/mp4")
+                            if total:
+                                self.send_header("Content-Length", str(total))
+                            self.send_header("Accept-Ranges", "bytes")
+                            self.send_header("Access-Control-Allow-Origin", "*")
+                            self.send_header("Connection", "close")
+                            self.end_headers()
+                            self.close_connection = True
+                            return
+                        if total and end is not None and end >= start:
+                            want = end - start + 1
+                            self.send_response(206 if rng else 200)
+                            self.send_header("Content-Type", "video/mp4")
+                            self.send_header("Content-Length", str(want))
+                            if rng:
+                                self.send_header("Content-Range", "bytes " + str(start) + "-" + str(end) + "/" + str(total))
+                            self.send_header("Accept-Ranges", "bytes")
+                            self.send_header("Access-Control-Allow-Origin", "*")
+                            self.send_header("Access-Control-Expose-Headers", "Content-Range, Content-Length, Accept-Ranges, Content-Type")
+                            self.send_header("Connection", "close")
+                            self.end_headers()
+                            self.close_connection = True
+                            _MP4_ACTIVE[0] += 1
+                            try:
+                                written = 0
+                                cached = b""
+                                for crng in ("bytes=0-262143", "bytes=-1048576"):
+                                    hit = _MP4_CACHE.get((url, crng))
+                                    if not hit:
+                                        continue
+                                    cdata = hit[3]
+                                    cstart = 0 if crng.startswith("bytes=0") else total - len(cdata)
+                                    if start >= cstart and start < cstart + len(cdata):
+                                        cached = cdata[start - cstart:start - cstart + want]
+                                        break
+                                if cached:
+                                    self.wfile.write(cached)
+                                    self.wfile.flush()
+                                    written = len(cached)
+                                deadline = time.time() + 90
+                                while written < want and time.time() < deadline:
+                                    try:
+                                        cur = "bytes=" + str(start + written) + "-" + str(end)
+                                        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0", "Range": cur})
+                                        with urllib.request.urlopen(req, timeout=15) as r:
+                                            while written < want:
+                                                try:
+                                                    chunk = r.read1(65536) if hasattr(r, "read1") else r.read(65536)
+                                                except Exception:
+                                                    chunk = b""
+                                                if not chunk:
+                                                    break
+                                                chunk = chunk[:want - written]
+                                                self.wfile.write(chunk)
+                                                self.wfile.flush()
+                                                written += len(chunk)
+                                    except (BrokenPipeError, ConnectionResetError):
+                                        raise
+                                    except Exception:
+                                        time.sleep(0.3)
+                            except (BrokenPipeError, ConnectionResetError):
+                                pass
+                            finally:
+                                _MP4_ACTIVE[0] -= 1
+                            return
+                        status, ctype, crange, data = _mp4_range(url, rng or "bytes=0-1048575")
+                        self.send_response(status)
+                        self.send_header("Content-Type", ctype)
+                        self.send_header("Content-Length", str(len(data)))
+                        if crange:
+                            self.send_header("Content-Range", crange)
+                        self.send_header("Accept-Ranges", "bytes")
+                        self.send_header("Connection", "close")
+                        self.end_headers()
+                        self.close_connection = True
+                        self.wfile.write(data)
+                        return
+                    if parsed.path.endswith(".ts") and not head_only:
+                        headers = {"User-Agent": "Mozilla/5.0", "Referer": SITE + "/", "Origin": SITE}
+                        if self.headers.get("Range"):
+                            headers["Range"] = self.headers.get("Range")
+                        req = urllib.request.Request(url, headers=headers)
+                        with urllib.request.urlopen(req, timeout=8) as r:
+                            self.send_response(r.status)
+                            self.send_header("Content-Type", r.headers.get("Content-Type") or "video/MP2T")
+                            if r.headers.get("Content-Length"):
+                                self.send_header("Content-Length", r.headers.get("Content-Length"))
+                            if r.headers.get("Content-Range"):
+                                self.send_header("Content-Range", r.headers.get("Content-Range"))
+                            self.send_header("Accept-Ranges", "bytes")
+                            self.end_headers()
+                            while True:
+                                chunk = r.read1(32768) if hasattr(r, 'read1') else r.read(32768)
+                                if not chunk:
+                                    break
+                                self.wfile.write(chunk)
+                        return
+                    hit = _PLAYLIST.get(token)
+                    if parsed.path.endswith(".m3u8") and hit and time.time() - hit[0] < 180:
+                        data = hit[1]
+                        self.send_response(200)
+                        self.send_header("Content-Type", "application/vnd.apple.mpegurl")
+                        self.send_header("Content-Length", str(len(data)))
+                        self.end_headers()
+                        if not head_only:
+                            self.wfile.write(data)
+                        return
+                    try:
+                        status, ctype, crange, data = _relay_fetch(url, self.headers.get("Range") or "", race=parsed.path.endswith((".m3u8", ".key")))
+                    except Exception:
+                        vid = _RELAY_VID.get(token) or ""
+                        if not (parsed.path.endswith(".m3u8") and vid):
+                            raise
+                        _INFO.pop(vid, None)
+                        url2 = _stream_url(vid, force_info=True)
+                        if not url2 or url2 == url:
+                            raise
+                        url = url2
+                        _RELAY[token] = url
+                        status, ctype, crange, data = _relay_fetch(url, race=True)
+                    if parsed.path.endswith(".m3u8"):
+                        text = data.decode("utf-8", "ignore")
+                        if "#EXTM3U" not in text:
+                            self.send_response(404)
+                            self.end_headers()
+                            return
+                        data, key_url, first_ts = _rewrite_playlist(url, text, token)
+                        ctype = "application/vnd.apple.mpegurl"
+                        status = 200
+                        crange = ""
+                        threading.Thread(target=_cache_key_seg, args=(key_url, first_ts), daemon=True).start() if key_url or first_ts else None
+                    self.send_response(status)
+                    self.send_header("Content-Type", ctype)
+                    self.send_header("Content-Length", str(len(data)))
+                    self.send_header("Accept-Ranges", "bytes")
+                    if crange:
+                        self.send_header("Content-Range", crange)
+                    self.end_headers()
+                    if not head_only:
+                        self.wfile.write(data)
+                except Exception:
+                    try:
+                        self.send_response(404)
+                        self.end_headers()
+                    except Exception:
+                        pass
+        for port in (10041, 10042, 10043, 10044, 10045):
+            try:
+                http.server.ThreadingHTTPServer.allow_reuse_address = True
+                server = http.server.ThreadingHTTPServer(("127.0.0.1", port), Handler)
+                server.daemon_threads = True
+                _RELAY_PORT[0] = port
+                threading.Thread(target=server.serve_forever, daemon=True).start()
+                return port
+            except Exception:
+                continue
+    except Exception:
+        pass
+    return 0
+def _prefetch(vid, wait=0):
+    vid = str(vid)
+    ev = _PREFETCH_EV.get(vid)
+    if vid in _PREFETCH and ev is not None:
+        if wait:
+            ev.wait(wait)
+        return ev
+    _PREFETCH.add(vid)
+    ev = threading.Event()
+    _PREFETCH_EV[vid] = ev
+    def run():
+        ok = False
+        try:
+            sem = _PREFETCH_SEM.acquire(timeout=0 if wait else 30)
+            try:
+                url = _stream_url(vid)
+                if url:
+                    tok = hashlib.md5(url.encode()).hexdigest()[:16]
+                    _RELAY[tok] = url
+                    _RELAY_VID[tok] = vid
+                    _start_relay()
+                    hit = _PLAYLIST.get(tok)
+                    if hit and time.time() - hit[0] < 180:
+                        _VID_TOKEN[vid] = tok
+                        ok = True
+                    else:
+                        try:
+                            status, ctype, crange, data = _relay_fetch(url, race=True)
+                        except Exception:
+                            _INFO.pop(vid, None)
+                            url2 = _stream_url(vid, force_info=True)
+                            if not url2 or url2 == url:
+                                raise
+                            url = url2
+                            tok = hashlib.md5(url.encode()).hexdigest()[:16]
+                            _RELAY[tok] = url
+                            _RELAY_VID[tok] = vid
+                            status, ctype, crange, data = _relay_fetch(url, race=True)
+                        text = data.decode("utf-8", "ignore")
+                        if "#EXTM3U" in text:
+                            data, key_url, first_ts = _rewrite_playlist(url, text, tok)
+                            ok = True
+                            _VID_TOKEN[vid] = tok
+                            if key_url or first_ts:
+                                threading.Thread(target=_cache_key_seg, args=(key_url, first_ts), daemon=True).start()
+            except Exception:
+                ok = False
+            finally:
+                if sem:
+                    _PREFETCH_SEM.release()
+        except Exception:
+            ok = False
+        finally:
+            if not ok:
+                _PREFETCH.discard(vid)
+            ev.set()
+    threading.Thread(target=run, daemon=True).start()
+    if wait:
+        ev.wait(wait)
+    return ev
+def _recommend(force=False):
+    hit = _CACHE.get(("rec", 1))
+    if hit and hit[1] and not force and time.time() - hit[0] < 600:
+        return hit[1]
+    ev = _REC_EV[0]
+    waited = False
+    if ev is not None and not force and not (hit and hit[1]):
+        waited = True
+        ev.wait(4.5)
+        hit = _CACHE.get(("rec", 1))
+        if hit and hit[1]:
+            return hit[1]
+    if not _REC_LOCK.acquire(timeout=2 if waited else 5):
+        hit = _CACHE.get(("rec", 1))
+        return hit[1] if hit else []
+    try:
+        hit = _CACHE.get(("rec", 1))
+        if hit and hit[1] and not force and time.time() - hit[0] < 600:
+            return hit[1]
+        ev = threading.Event()
+        _REC_EV[0] = ev
+        try:
+            out = _recommend_inner(force)
+            if not out:
+                _REC_FAIL[0] = time.time()
+            return out
+        finally:
+            _REC_EV[0] = None
+            ev.set()
+    finally:
+        _REC_LOCK.release()
+def _recommend_inner(force=False):
+    hit = _CACHE.get(("rec", 1))
+    if hit and hit[1] and not force:
+        if time.time() - hit[0] < 600:
+            return hit[1]
+        if not _REC_REFRESH[0]:
+            _REC_REFRESH[0] = True
+            def refresh():
+                try:
+                    _recommend(True)
+                except Exception:
+                    pass
+                finally:
+                    _REC_REFRESH[0] = False
+            threading.Thread(target=refresh, daemon=True).start()
+        return hit[1]
+    got = {}
+    def load(typ, page, per=40):
+        try:
+            got[(typ, page)] = _raw_page(typ, page, timeout=12, per_page=per)
+        except Exception:
+            got[(typ, page)] = []
+    threads = [threading.Thread(target=load, args=(t, pg), daemon=True) for t in ("3", "2", "11") for pg in (1, 2)]
+    threads.append(threading.Thread(target=load, args=("1", 1, 425), daemon=True))
+    for th in threads:
+        th.start()
+    deadline = time.time() + 2.2
+    for th in threads:
+        left = deadline - time.time()
+        if left <= 0:
+            break
+        th.join(left)
+    def rows(typ):
+        out_rows = []
+        for pg in ((1,) if typ == "1" else (1, 2)):
+            out_rows.extend(got.get((typ, pg)) or [])
+        return out_rows
+    skip = set(str(x.get("id") or "") for x in rows("1"))
+    pools = []
+    for typ in ("3", "2", "11"):
+        pool = []
+        for x in rows(typ):
+            if not _playable(x):
+                continue
+            it = _item(x)
+            if it and it["vod_id"] not in skip:
+                pool.append((x, it))
+        pools.append(pool)
+    cand = []
+    seen = set()
+    i = 0
+    while i < 300:
+        added = False
+        for pool in pools:
+            if i < len(pool):
+                added = True
+                x, it = pool[i]
+                if it["vod_id"] not in seen:
+                    seen.add(it["vod_id"])
+                    cand.append((x, it))
+        if not added:
+            break
+        i += 1
+    rec_stats = {}
+    filtered = _filter_dead(cand[:180], wait=1, strict_fill=120, stats=rec_stats)
+    out = [it for x, it in filtered][:120]
+    if len(out) < 120:
+        have = set(it["vod_id"] for it in out)
+        for x, it in cand[180:]:
+            hit = _PROBE.get(it["vod_id"])
+            if hit and not hit[1] and time.time() - hit[0] < 900:
+                continue
+            if it["vod_id"] not in have:
+                have.add(it["vod_id"])
+                out.append(it)
+                if len(out) >= 120:
+                    break
+    if out:
+        if len(out) >= 120:
+            _CACHE[("rec", 1)] = (time.time(), out)
+        else:
+            _CACHE[("rec", 1)] = (time.time() - 480, out)
+        _warm_covers(out)
+    elif hit:
+        return hit[1]
+    return out
+def _warm_recommend():
+    if time.time() - _WARM_AT[0] < 600:
+        return
+    _WARM_AT[0] = time.time()
+    def run():
+        try:
+            if not _recommend():
+                return
+        except Exception:
+            return
+        ths = []
+        for typ, name in _CATS[:3]:
+            th = threading.Thread(target=lambda t=typ: _list_type(t, 1), daemon=True)
+            th.start()
+            ths.append(th)
+        for th in ths:
+            th.join(5)
+    threading.Thread(target=run, daemon=True).start()
+class Spider(base.spider.Spider):
+    def getName(self, *args, **kwargs):
+        return "快猫视频"
+    def init(self, extend="", *args, **kwargs):
+        _warm_recommend()
+    def homeContent(self, filter=False, *args, **kwargs):
+        _warm_recommend()
+        return {"class": [{"type_id": t, "type_name": n} for t, n in _CATS], "filters": {}}
+    def homeVideoContent(self, *args, **kwargs):
+        try:
+            out = _recommend()
+            return {"list": out}
+        except Exception:
+            return {"list": []}
+    def categoryContent(self, tid, pg=1, filter=False, extend=None, *args, **kwargs):
+        try:
+            pg = int(pg)
+        except Exception:
+            pg = 1
+        if pg < 1:
+            pg = 1
+        try:
+            items = _list_type(str(tid), pg)
+        except Exception:
+            items = []
+        total = _PAID_TOTAL if str(tid) == "9" else _VIP_TOTAL if str(tid) == "vip" else 9999
+        pagecount = (total + _PAGE_SIZE - 1) // _PAGE_SIZE if str(tid) in ("9", "vip") else pg + 1 if items else pg
+        return {"list": items, "page": pg, "pagecount": pagecount, "limit": len(items) or _PAGE_SIZE, "total": total}
+    def detailContent(self, ids, *args, **kwargs):
+        if isinstance(ids, (list, tuple)):
+            vid = str(ids[0]) if ids else ""
+        else:
+            vid = str(ids or "").split(",")[0]
+        x = _ITEMS.get(vid) or {}
+        name = x.get("title") or vid
+        pic = x.get("cover") or ""
+        if not pic:
+            try:
+                vi = _info(vid)
+                if vi:
+                    name = vi.get("title") or name
+                    pic = vi.get("cover") or ""
+            except Exception:
+                pass
+        elif "vip.cover" not in pic and not (_cover_date(pic) and _cover_date(pic) <= "20261019") and vid not in _INFO:
+            threading.Thread(target=lambda: _info(vid), daemon=True).start()
+        threading.Thread(target=_warm_stream, args=(vid,), daemon=True).start()
+        return {"list": [{"vod_id": vid, "vod_name": name, "vod_pic": pic, "vod_remarks": str(x.get("nickname") or ""), "vod_content": str(x.get("description") or ""), "vod_play_from": "完整", "vod_play_url": "完整$" + vid}]}
+    def searchContent(self, key, quick=False, pg=1, *args, **kwargs):
+        key = str(key or "").strip()
+        out = []
+        seen = set()
+        for typ in ("1", "2", "11", "9"):
+            try:
+                for it in _list_type(typ, 1):
+                    if key and key in it["vod_name"] and it["vod_id"] not in seen:
+                        seen.add(it["vod_id"])
+                        out.append(it)
+            except Exception:
+                pass
+        return {"list": out, "page": 1, "pagecount": 1, "limit": len(out) or 200, "total": len(out)}
+    def playerContent(self, flag, id, vipFlags=None, *args, **kwargs):
+        url = ""
+        try:
+            url = _best_stream(str(id))
+        except Exception:
+            url = ""
+        if url and ".mp4" in url:
+            try:
+                if not _MP4_TOTAL.get(url):
+                    threading.Thread(target=_mp4_total, args=(url,), daemon=True).start()
+                port = _start_relay()
+                if port:
+                    return {"parse": 0, "jx": 0, "url": "http://127.0.0.1:" + str(port) + "/km.mp4?u=" + urllib.parse.quote(url, safe=""), "header": {"User-Agent": "Mozilla/5.0"}}
+                return {"parse": 0, "jx": 0, "url": _proxy_url(self, "mp4", url), "header": {"User-Agent": "Mozilla/5.0"}}
+            except Exception:
+                pass
+        if url and ".m3u8" in url:
+            try:
+                return {"parse": 0, "jx": 0, "url": _proxy_url(self, "m3u8", url), "header": {"User-Agent": "Mozilla/5.0"}}
+            except Exception:
+                pass
+        return {"parse": 0, "jx": 0, "url": url, "header": {"User-Agent": "Mozilla/5.0"}}
+    def localProxy(self, params=None, *args, **kwargs):
+        try:
+            if isinstance(params, str):
+                params = dict(urllib.parse.parse_qsl(params))
+            elif not isinstance(params, dict):
+                params = {}
+            typ = str(params.get("type") or "")
+            url = str(params.get("url") or "")
+            if isinstance(params.get("url"), (list, tuple)):
+                url = str(params["url"][0])
+            if typ not in ("m3u8", "ts", "key", "mp4") or not url.startswith("http"):
+                return [404, "text/plain", "not found", {}]
+            if typ == "mp4":
+                rng = str(params.get("range") or params.get("Range") or "bytes=0-1048575")
+                status, ctype, crange, data = _mp4_range(url, rng)
+                hdrs = {"Accept-Ranges": "bytes"}
+                if crange:
+                    hdrs["Content-Range"] = crange
+                return [status, ctype, data, hdrs]
+            data, ctype = _fetch(url)
+            if typ == "m3u8":
+                text = data.decode("utf-8", "ignore")
+                if "#EXTM3U" not in text:
+                    return [404, "text/plain", "not found", {}]
+                out = []
+                for line in text.splitlines():
+                    line = line.strip()
+                    if 'URI="' in line:
+                        a, rest = line.split('URI="', 1)
+                        uri, b = rest.split('"', 1)
+                        full = urllib.parse.urljoin(url, uri)
+                        line = a + 'URI="' + _proxy_url(self, "key", full) + '"' + b
+                    elif line and not line.startswith("#"):
+                        full = urllib.parse.urljoin(url, line)
+                        if ".m3u8" in full:
+                            line = _proxy_url(self, "m3u8", full)
+                        else:
+                            line = _proxy_url(self, "ts", full)
+                    out.append(line)
+                return [200, "application/vnd.apple.mpegurl", "\n".join(out), {}]
+            return [200, "video/MP2T" if typ == "ts" else "application/octet-stream", data, {}]
+        except Exception:
+            return [404, "text/plain", "not found", {}]
+    def proxy(self, params=None, *args, **kwargs):
+        return self.localProxy(params)
+    def destroy(self, *args, **kwargs):
+        pass
+    def isVideoFormat(self, url="", *args, **kwargs):
+        return ".m3u8" in str(url) or ".mp4" in str(url)
+    def manualVideoCheck(self, *args, **kwargs):
+        return False
+    def getDependence(self, *args, **kwargs):
+        return []
+    def action(self, *args, **kwargs):
+        return {}
+    def liveContent(self, *args, **kwargs):
+        return {"list": []}
