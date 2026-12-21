@@ -1,6 +1,6 @@
 {
-  "updated_at": 1797839515,
-  "updated_at_text": "2026/12/21 15:51:55",
+  "updated_at": 1797839574,
+  "updated_at_text": "2026/12/21 15:52:54",
   "streamers": [
     {
       "web_rid": "52349692163",
@@ -86,19 +86,15 @@
       "web_rid": "902975719509",
       "name": "小东",
       "live": true,
-      "quality": "uhd",
+      "quality": "hd",
       "streams": [
         {
-          "quality": "uhd",
-          "url": "https://pull-hs-f5.flive.douyincdn.com/thirdgame/stream-120650584856724234_uhd/index.m3u8?expire=1798444300&sign=8c8c72857e5b6561a6ac034a37bb71e8&volcSecret=8c8c72857e5b6561a6ac034a37bb71e8&volcTime=1798444300&major_anchor_level=common&exp_hrchy=w1&rtm_expr_tag=reflow_room_info&arch_hrchy=c2&t_id=037-202612211551409550F3DC9A7ACE9A65CA-qkUNlM"
-        },
-        {
           "quality": "hd",
-          "url": "https://pull-hs-f5.flive.douyincdn.com/thirdgame/stream-120650584856724234_hd/index.m3u8?expire=1798444300&sign=fe84af51720c964e16085c59d9a1449a&volcSecret=fe84af51720c964e16085c59d9a1449a&volcTime=1798444300&major_anchor_level=common&arch_hrchy=c2&exp_hrchy=w1&rtm_expr_tag=reflow_room_info&t_id=037-202612211551409550F3DC9A7ACE9A65CA-qkUNlM"
+          "url": "https://pull-hs-f5.flive.douyincdn.com/thirdgame/stream-120650584856724234_hd/index.m3u8?expire=1798444359&sign=708b38903a5634c2976afa173bbd5881&volcSecret=708b38903a5634c2976afa173bbd5881&volcTime=1798444359&arch_hrchy=c2&exp_hrchy=w1&rtm_expr_tag=reflow_room_info&major_anchor_level=common&t_id=037-20261221155239FBF40267F3E4ADA8625D-p8E5Ju"
         },
         {
           "quality": "sd",
-          "url": "https://pull-hs-f5.flive.douyincdn.com/thirdgame/stream-120650584856724234_sd/index.m3u8?expire=1798444300&sign=7fe4cb27daa77457991a2444a5166c5a&volcSecret=7fe4cb27daa77457991a2444a5166c5a&volcTime=1798444300&arch_hrchy=c2&exp_hrchy=w1&rtm_expr_tag=reflow_room_info&major_anchor_level=common&t_id=037-202612211551409550F3DC9A7ACE9A65CA-qkUNlM"
+          "url": "https://pull-hs-f5.flive.douyincdn.com/thirdgame/stream-120650584856724234_sd/index.m3u8?expire=1798444359&sign=1f0cc7fe412fe8f80601dfc37b707919&volcSecret=1f0cc7fe412fe8f80601dfc37b707919&volcTime=1798444359&exp_hrchy=w1&rtm_expr_tag=reflow_room_info&major_anchor_level=common&arch_hrchy=c2&t_id=037-20261221155239FBF40267F3E4ADA8625D-p8E5Ju"
         }
       ],
       "room_id": "7721637383933922057"
