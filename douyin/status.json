@@ -1,6 +1,6 @@
 {
-  "updated_at": 1797855656,
-  "updated_at_text": "2026/12/21 20:20:56",
+  "updated_at": 1797855724,
+  "updated_at_text": "2026/12/21 20:22:04",
   "streamers": [
     {
       "web_rid": "52349692163",
@@ -42,15 +42,15 @@
       "streams": [
         {
           "quality": "uhd",
-          "url": "https://pull-x2-q5-hls.douyincdn.com/thirdgame/stream-120651387612955454_uhd/index.m3u8?expire=1798460422&sign=a99d691c6a4035e6190f80cc9c2f39d4&volcSecret=a99d691c6a4035e6190f80cc9c2f39d4&volcTime=1798460422&arch_hrchy=h1&exp_hrchy=h1&rtm_expr_tag=reflow_room_info&major_anchor_level=common&t_id=037-20261221202022174185241E2E32C60671-BfVe8G"
+          "url": "https://pull-x2-q5-hls.douyincdn.com/thirdgame/stream-120651387612955454_uhd/index.m3u8?expire=1798460482&sign=f0b06fbd591d47cb472a6c881bda7cda&volcSecret=f0b06fbd591d47cb472a6c881bda7cda&volcTime=1798460482&arch_hrchy=h1&major_anchor_level=common&exp_hrchy=h2&rtm_expr_tag=reflow_room_info&t_id=037-202612212021223302EAB35046F3A0A8B1-PZAHBB"
         },
         {
           "quality": "hd",
-          "url": "https://pull-x2-q5-hls.douyincdn.com/thirdgame/stream-120651387612955454_hd/index.m3u8?expire=1798460422&sign=c59c238d8c87bbc4b7c5765da101c925&volcSecret=c59c238d8c87bbc4b7c5765da101c925&volcTime=1798460422&rtm_expr_tag=reflow_room_info&arch_hrchy=h1&exp_hrchy=h1&major_anchor_level=common&t_id=037-20261221202022174185241E2E32C60671-BfVe8G"
+          "url": "https://pull-x2-q5-hls.douyincdn.com/thirdgame/stream-120651387612955454_hd/index.m3u8?expire=1798460482&sign=e6e4464aba148b6dcb97f2fa15de59dc&volcSecret=e6e4464aba148b6dcb97f2fa15de59dc&volcTime=1798460482&exp_hrchy=h2&rtm_expr_tag=reflow_room_info&major_anchor_level=common&arch_hrchy=h1&t_id=037-202612212021223302EAB35046F3A0A8B1-PZAHBB"
         },
         {
           "quality": "sd",
-          "url": "https://pull-x2-q5-hls.douyincdn.com/thirdgame/stream-120651387612955454_sd/index.m3u8?expire=1798460422&sign=da586a26fabd6de09a5f6d3e89e8a4ad&volcSecret=da586a26fabd6de09a5f6d3e89e8a4ad&volcTime=1798460422&rtm_expr_tag=reflow_room_info&major_anchor_level=common&arch_hrchy=h1&exp_hrchy=h1&t_id=037-20261221202022174185241E2E32C60671-BfVe8G"
+          "url": "https://pull-x2-q5-hls.douyincdn.com/thirdgame/stream-120651387612955454_sd/index.m3u8?expire=1798460482&sign=964e2d87fbb0c047f0ce12e58c586104&volcSecret=964e2d87fbb0c047f0ce12e58c586104&volcTime=1798460482&arch_hrchy=h1&exp_hrchy=h2&rtm_expr_tag=reflow_room_info&major_anchor_level=common&t_id=037-202612212021223302EAB35046F3A0A8B1-PZAHBB"
         }
       ],
       "room_id": "7721689174553692938"
@@ -74,10 +74,23 @@
     {
       "web_rid": "73542036368",
       "name": "王权富贵（巅峰第一蒙恬）",
-      "live": false,
-      "quality": "",
-      "streams": [],
-      "room_id": ""
+      "live": true,
+      "quality": "uhd",
+      "streams": [
+        {
+          "quality": "uhd",
+          "url": "https://pull-q5.douyincdn.com/thirdgame/stream-120652040519811902_uhd/index.m3u8?expire=1798460495&sign=ba9a51ea6ca264cb531d2b5e5d7d778c&volcSecret=ba9a51ea6ca264cb531d2b5e5d7d778c&volcTime=1798460495&arch_hrchy=h1&exp_hrchy=h2&rtm_expr_tag=reflow_room_info&major_anchor_level=common&t_id=037-20261221202135F48E2E9CECAEACB2DC8F-i11VYY"
+        },
+        {
+          "quality": "hd",
+          "url": "https://pull-q5.douyincdn.com/thirdgame/stream-120652040519811902_hd/index.m3u8?expire=1798460495&sign=082cbc9735aa7d930440115b0b409267&volcSecret=082cbc9735aa7d930440115b0b409267&volcTime=1798460495&rtm_expr_tag=reflow_room_info&arch_hrchy=h1&exp_hrchy=h2&major_anchor_level=common&t_id=037-20261221202135F48E2E9CECAEACB2DC8F-i11VYY"
+        },
+        {
+          "quality": "sd",
+          "url": "https://pull-q5.douyincdn.com/thirdgame/stream-120652040519811902_sd/index.m3u8?expire=1798460495&sign=fb315966d105c50130d2863aeb653b3a&volcSecret=fb315966d105c50130d2863aeb653b3a&volcTime=1798460495&major_anchor_level=common&rtm_expr_tag=reflow_room_info&arch_hrchy=h1&exp_hrchy=h2&t_id=037-20261221202135F48E2E9CECAEACB2DC8F-i11VYY"
+        }
+      ],
+      "room_id": "7721730580816988979"
     },
     {
       "web_rid": "856719312313",
