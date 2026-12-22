@@ -1,6 +1,6 @@
 {
-  "updated_at": 1797923038,
-  "updated_at_text": "2026/12/22 15:03:58",
+  "updated_at": 1797923104,
+  "updated_at_text": "2026/12/22 15:05:04",
   "streamers": [
     {
       "web_rid": "52349692163",
@@ -26,7 +26,7 @@
       "streams": [
         {
           "quality": "sd",
-          "url": "https://pull-q5.douyincdn.com/thirdgame/stream-120656183008953150_sd/index.m3u8?expire=1798527796&sign=5c06fa18d36f10140e2c9eb04b59cabd&volcSecret=5c06fa18d36f10140e2c9eb04b59cabd&volcTime=1798527796&exp_hrchy=h1&rtm_expr_tag=reflow_room_info&arch_hrchy=h1&major_anchor_level=common&t_id=037-2026122215031680FCDA3C12A71740117E-Ctl8DK"
+          "url": "https://pull-q5.douyincdn.com/thirdgame/stream-120656183008953150_sd/index.m3u8?expire=1798527857&sign=959238df27a70ef95904299628a7a27d&volcSecret=959238df27a70ef95904299628a7a27d&volcTime=1798527857&exp_hrchy=h2&rtm_expr_tag=reflow_room_info&major_anchor_level=common&arch_hrchy=h1&t_id=037-202612221504177B1B4254A7A560544010-4Q22DU"
         }
       ],
       "room_id": "7721995664711895859"
@@ -106,10 +106,23 @@
     {
       "web_rid": "305249978869",
       "name": "南荔",
-      "live": false,
-      "quality": "",
-      "streams": [],
-      "room_id": ""
+      "live": true,
+      "quality": "uhd",
+      "streams": [
+        {
+          "quality": "uhd",
+          "url": "https://pull-hls-t1.douyincdn.com/stage/stream-697117323739792183_uhd/playlist.m3u8?keeptime=00093a80&wsSecret=2432ce3071bc8a5d5d45f5c54a36635f&wsTime=6b2a2112&exp_hrchy=h1&rtm_expr_tag=reflow_room_info&arch_hrchy=h1&major_anchor_level=common&t_id=037-20261222150450F2E9FF93FD3FF23E7B9A-5wex4t"
+        },
+        {
+          "quality": "hd",
+          "url": "https://pull-hls-t1.douyincdn.com/stage/stream-697117323739792183_Stage0T000hd/playlist.m3u8?keeptime=00093a80&wsSecret=330de3c7f8800fc8336f02a80d4b9d13&wsTime=6b2a2112&arch_hrchy=h1&exp_hrchy=h1&major_anchor_level=common&rtm_expr_tag=reflow_room_info&t_id=037-20261222150450F2E9FF93FD3FF23E7B9A-5wex4t"
+        },
+        {
+          "quality": "sd",
+          "url": "https://pull-hls-t1.douyincdn.com/stage/stream-697117323739792183_sd/playlist.m3u8?keeptime=00093a80&wsSecret=a8de04c9b1d2e41b89de80ed975ee488&wsTime=6b2a2112&rtm_expr_tag=reflow_room_info&arch_hrchy=h1&major_anchor_level=common&exp_hrchy=h1&t_id=037-20261222150450F2E9FF93FD3FF23E7B9A-5wex4t"
+        }
+      ],
+      "room_id": "7722020539804044047"
     },
     {
       "web_rid": "116707531044",
