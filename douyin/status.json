@@ -1,6 +1,6 @@
 {
-  "updated_at": 1797970784,
-  "updated_at_text": "2026/12/23 04:19:44",
+  "updated_at": 1797970996,
+  "updated_at_text": "2026/12/23 04:23:16",
   "streamers": [
     {
       "web_rid": "52349692163",
@@ -77,23 +77,10 @@
     {
       "web_rid": "76085773947",
       "name": "小软日记（尊师陈伯）",
-      "live": true,
-      "quality": "uhd",
-      "streams": [
-        {
-          "quality": "uhd",
-          "url": "https://pull-hls-f6.douyinliving.com/third/stream-408888490292937523_uhd/index.m3u8?k=170326b4860a1172&t=1798575144&arch_hrchy=s2&rtm_expr_tag=reflow_room_info&exp_hrchy=s1&major_anchor_level=vip&s_anchor=1&t_id=037-20261223041224857CBD27C6C0D16208AB-qSci2g"
-        },
-        {
-          "quality": "hd",
-          "url": "https://pull-hls-f6.douyinliving.com/third/stream-408888490292937523_hd/index.m3u8?k=05d669608bdfd3fb&t=1798575144&rtm_expr_tag=reflow_room_info&exp_hrchy=s1&s_anchor=1&arch_hrchy=s2&major_anchor_level=vip&t_id=037-20261223041224857CBD27C6C0D16208AB-qSci2g"
-        },
-        {
-          "quality": "sd",
-          "url": "https://pull-hls-f6.douyinliving.com/third/stream-408888490292937523_sd/index.m3u8?k=e5779e3be02576e6&t=1798575144&rtm_expr_tag=reflow_room_info&exp_hrchy=s1&s_anchor=1&arch_hrchy=s2&major_anchor_level=vip&t_id=037-20261223041224857CBD27C6C0D16208AB-qSci2g"
-        }
-      ],
-      "room_id": "7722119292289829668"
+      "live": false,
+      "quality": "",
+      "streams": [],
+      "room_id": ""
     },
     {
       "web_rid": "902975719509",
