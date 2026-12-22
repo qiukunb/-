@@ -1,6 +1,6 @@
 {
-  "updated_at": 1797927537,
-  "updated_at_text": "2026/12/22 16:18:57",
+  "updated_at": 1797927603,
+  "updated_at_text": "2026/12/22 16:20:03",
   "streamers": [
     {
       "web_rid": "52349692163",
@@ -26,7 +26,7 @@
       "streams": [
         {
           "quality": "ld",
-          "url": "https://pull-q5.douyincdn.com/thirdgame/stream-120656183008953150_ld/index.m3u8?expire=1798532296&sign=b3b140e4927be40dadda823ea99dbb26&volcSecret=b3b140e4927be40dadda823ea99dbb26&volcTime=1798532296&rtm_expr_tag=reflow_room_info&arch_hrchy=h1&exp_hrchy=h1&major_anchor_level=common&t_id=037-2026122216181696721BCD32CBDF51C9E6-4qyTsT"
+          "url": "https://pull-q5.douyincdn.com/thirdgame/stream-120656183008953150_ld/index.m3u8?expire=1798532356&sign=0ec7d30c7ca69d49490aff8829ff9c11&volcSecret=0ec7d30c7ca69d49490aff8829ff9c11&volcTime=1798532356&rtm_expr_tag=reflow_room_info&arch_hrchy=h1&major_anchor_level=common&exp_hrchy=h1&t_id=037-20261222161916A161F7AD48FDC84BBBAC-OyQCIy"
         }
       ],
       "room_id": "7721995664711895859"
@@ -106,23 +106,10 @@
     {
       "web_rid": "305249978869",
       "name": "南荔",
-      "live": true,
-      "quality": "uhd",
-      "streams": [
-        {
-          "quality": "uhd",
-          "url": "https://pull-hls-t1.douyincdn.com/stage/stream-697117323739792183_uhd/playlist.m3u8?keeptime=00093a80&wsSecret=fe2473d36487f0bcb0f6236cff2d3fe6&wsTime=6b2a3265&rtm_expr_tag=reflow_room_info&arch_hrchy=h1&exp_hrchy=h1&major_anchor_level=common&t_id=037-2026122216184549E5D73BB1A8F116B000-qecugI"
-        },
-        {
-          "quality": "hd",
-          "url": "https://pull-hls-t1.douyincdn.com/stage/stream-697117323739792183_Stage0T000hd/playlist.m3u8?keeptime=00093a80&wsSecret=9d3a2246567460dadb92d3c7af68a361&wsTime=6b2a3265&arch_hrchy=h1&exp_hrchy=h1&rtm_expr_tag=reflow_room_info&major_anchor_level=common&t_id=037-2026122216184549E5D73BB1A8F116B000-qecugI"
-        },
-        {
-          "quality": "sd",
-          "url": "https://pull-hls-t1.douyincdn.com/stage/stream-697117323739792183_sd/playlist.m3u8?keeptime=00093a80&wsSecret=9fcef17ce553e0df6940e3ba9cd80596&wsTime=6b2a3265&exp_hrchy=h1&rtm_expr_tag=reflow_room_info&major_anchor_level=common&arch_hrchy=h1&t_id=037-2026122216184549E5D73BB1A8F116B000-qecugI"
-        }
-      ],
-      "room_id": "7722020539804044047"
+      "live": false,
+      "quality": "",
+      "streams": [],
+      "room_id": ""
     },
     {
       "web_rid": "116707531044",
