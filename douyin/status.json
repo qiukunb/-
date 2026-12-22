@@ -1,6 +1,6 @@
 {
-  "updated_at": 1797936661,
-  "updated_at_text": "2026/12/22 18:51:01",
+  "updated_at": 1797936720,
+  "updated_at_text": "2026/12/22 18:52:00",
   "streamers": [
     {
       "web_rid": "52349692163",
@@ -38,15 +38,19 @@
       "web_rid": "417767430437",
       "name": "可是X无解（打野英雄海）",
       "live": true,
-      "quality": "hd",
+      "quality": "uhd",
       "streams": [
         {
+          "quality": "uhd",
+          "url": "https://pull-hls-t1.douyincdn.com/thirdgame/stream-120657421969916731_uhd/playlist.m3u8?keeptime=00093a80&wsSecret=c395a17d09e7e8e00c806ca6b510a4c2&wsTime=6b2a562b&major_anchor_level=common&exp_hrchy=h1&rtm_expr_tag=reflow_room_info&arch_hrchy=h1&t_id=037-20261222185123E31BFBECB0596D6DE280-3NJySx"
+        },
+        {
           "quality": "hd",
-          "url": "https://pull-hls-t1.douyincdn.com/thirdgame/stream-120657421969916731_hd/playlist.m3u8?keeptime=00093a80&wsSecret=aa36d66af3e3b69c2c2009ce72190a2d&wsTime=6b2a55ed&arch_hrchy=h1&exp_hrchy=h2&rtm_expr_tag=reflow_room_info&major_anchor_level=common&t_id=037-2026122218502147E1C23050F59E5CFBC5-sh0gKs"
+          "url": "https://pull-hls-t1.douyincdn.com/thirdgame/stream-120657421969916731_hd/playlist.m3u8?keeptime=00093a80&wsSecret=815fbc79a4db9a8e925a94b4a37885a2&wsTime=6b2a562b&exp_hrchy=h1&rtm_expr_tag=reflow_room_info&arch_hrchy=h1&major_anchor_level=common&t_id=037-20261222185123E31BFBECB0596D6DE280-3NJySx"
         },
         {
           "quality": "sd",
-          "url": "https://pull-hls-t1.douyincdn.com/thirdgame/stream-120657421969916731_sd/playlist.m3u8?keeptime=00093a80&wsSecret=d0ec453975fa81e28b00ed2884466d5f&wsTime=6b2a55ed&arch_hrchy=h1&exp_hrchy=h2&rtm_expr_tag=reflow_room_info&major_anchor_level=common&t_id=037-2026122218502147E1C23050F59E5CFBC5-sh0gKs"
+          "url": "https://pull-hls-t1.douyincdn.com/thirdgame/stream-120657421969916731_sd/playlist.m3u8?keeptime=00093a80&wsSecret=0db2c908f0fef4efc1ff99606bcff71c&wsTime=6b2a562b&rtm_expr_tag=reflow_room_info&arch_hrchy=h1&exp_hrchy=h1&major_anchor_level=common&t_id=037-20261222185123E31BFBECB0596D6DE280-3NJySx"
         }
       ],
       "room_id": "7722074994892622618"
@@ -75,15 +79,15 @@
       "streams": [
         {
           "quality": "uhd",
-          "url": "https://pull-hls-t11.douyincdn.com/thirdgame/stream-120657272791630651_uhd.m3u8?expire=1798541432&sign=33b9b872d15e9385a92949fa52064354&arch_hrchy=h1&exp_hrchy=h2&rtm_expr_tag=reflow_room_info&major_anchor_level=common&t_id=037-202612221850323D9EFF4932FB0162BB32-V4GR8W"
+          "url": "https://pull-hls-t11.douyincdn.com/thirdgame/stream-120657272791630651_uhd.m3u8?expire=1798541493&sign=024c618a5a71c4301b1a781bda753ce8&exp_hrchy=h1&rtm_expr_tag=reflow_room_info&arch_hrchy=h1&major_anchor_level=common&t_id=037-20261222185133A64677B61E17512EB43B-zKZLEC"
         },
         {
           "quality": "hd",
-          "url": "https://pull-hls-t11.douyincdn.com/thirdgame/stream-120657272791630651_hd.m3u8?expire=1798541432&sign=696ccae8163ef725cde79c6daad93287&exp_hrchy=h2&rtm_expr_tag=reflow_room_info&arch_hrchy=h1&major_anchor_level=common&t_id=037-202612221850323D9EFF4932FB0162BB32-V4GR8W"
+          "url": "https://pull-hls-t11.douyincdn.com/thirdgame/stream-120657272791630651_hd.m3u8?expire=1798541493&sign=560c30cfe75c1a31156daaf6a6d516b8&exp_hrchy=h1&rtm_expr_tag=reflow_room_info&arch_hrchy=h1&major_anchor_level=common&t_id=037-20261222185133A64677B61E17512EB43B-zKZLEC"
         },
         {
           "quality": "sd",
-          "url": "https://pull-hls-t11.douyincdn.com/thirdgame/stream-120657272791630651_sd.m3u8?expire=1798541432&sign=670e43ee30fdf88820cb4170b1540628&major_anchor_level=common&exp_hrchy=h2&rtm_expr_tag=reflow_room_info&arch_hrchy=h1&t_id=037-202612221850323D9EFF4932FB0162BB32-V4GR8W"
+          "url": "https://pull-hls-t11.douyincdn.com/thirdgame/stream-120657272791630651_sd.m3u8?expire=1798541493&sign=eefd14e5595876ff5db03ba44f0be244&rtm_expr_tag=reflow_room_info&arch_hrchy=h1&major_anchor_level=common&exp_hrchy=h1&t_id=037-20261222185133A64677B61E17512EB43B-zKZLEC"
         }
       ],
       "room_id": "7722065417883437833"
@@ -136,15 +140,15 @@
       "streams": [
         {
           "quality": "uhd",
-          "url": "https://pull-hls-q13.douyincdn.com/thirdgame/stream-697117791494341438_uhd.m3u8?expire=1798541453&sign=11c8c8f629d86a46d2f0254f0042f21b&major_anchor_level=common&rtm_expr_tag=reflow_room_info&arch_hrchy=h1&exp_hrchy=h2&t_id=037-20261222185053085E670DCDA0432B8595-6QNxnp"
+          "url": "https://pull-hls-q13.douyincdn.com/thirdgame/stream-697117791494341438_uhd.m3u8?expire=1798541512&sign=b866a772b51e0e224e67eebf55ba092c&rtm_expr_tag=reflow_room_info&arch_hrchy=h1&exp_hrchy=h1&major_anchor_level=common&t_id=037-20261222185152E3BDC7966DFF6E3BE914-Iaq5NB"
         },
         {
           "quality": "hd",
-          "url": "https://pull-hls-q13.douyincdn.com/thirdgame/stream-697117791494341438_hd.m3u8?expire=1798541453&sign=82e1324e5ba0a31091ebff927d492b91&rtm_expr_tag=reflow_room_info&arch_hrchy=h1&exp_hrchy=h2&major_anchor_level=common&t_id=037-20261222185053085E670DCDA0432B8595-6QNxnp"
+          "url": "https://pull-hls-q13.douyincdn.com/thirdgame/stream-697117791494341438_hd.m3u8?expire=1798541512&sign=503e40795eb30229c902aaf1aaaac965&arch_hrchy=h1&exp_hrchy=h1&rtm_expr_tag=reflow_room_info&major_anchor_level=common&t_id=037-20261222185152E3BDC7966DFF6E3BE914-Iaq5NB"
         },
         {
           "quality": "sd",
-          "url": "https://pull-hls-q13.douyincdn.com/thirdgame/stream-697117791494341438_sd.m3u8?expire=1798541453&sign=193e363c8836a4a8f2b74a2e93a681ef&rtm_expr_tag=reflow_room_info&arch_hrchy=h1&exp_hrchy=h2&major_anchor_level=common&t_id=037-20261222185053085E670DCDA0432B8595-6QNxnp"
+          "url": "https://pull-hls-q13.douyincdn.com/thirdgame/stream-697117791494341438_sd.m3u8?expire=1798541512&sign=402b7596eb336d4fe00f5539eabaa9b8&arch_hrchy=h1&exp_hrchy=h1&rtm_expr_tag=reflow_room_info&major_anchor_level=common&t_id=037-20261222185152E3BDC7966DFF6E3BE914-Iaq5NB"
         }
       ],
       "room_id": "7722050461687204608"
