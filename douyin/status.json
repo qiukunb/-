@@ -1,6 +1,6 @@
 {
-  "updated_at": 1797917583,
-  "updated_at_text": "2026/12/22 13:33:03",
+  "updated_at": 1797917639,
+  "updated_at_text": "2026/12/22 13:33:59",
   "streamers": [
     {
       "web_rid": "52349692163",
@@ -26,7 +26,7 @@
       "streams": [
         {
           "quality": "ld",
-          "url": "https://pull-q5.douyincdn.com/thirdgame/stream-120656183008953150_ld/index.m3u8?expire=1798522337&sign=7e14f2f93960625c644411028d189c26&volcSecret=7e14f2f93960625c644411028d189c26&volcTime=1798522337&arch_hrchy=h1&exp_hrchy=h2&rtm_expr_tag=reflow_room_info&major_anchor_level=common&t_id=037-202612221332172550FD6D9D2DA80CA4E5-paLiZd"
+          "url": "https://pull-q5.douyincdn.com/thirdgame/stream-120656183008953150_ld/index.m3u8?expire=1798522396&sign=549b55971fe7f3460fca8a841469aaeb&volcSecret=549b55971fe7f3460fca8a841469aaeb&volcTime=1798522396&exp_hrchy=h1&rtm_expr_tag=reflow_room_info&arch_hrchy=h1&major_anchor_level=common&t_id=037-20261222133316EC732FFB5E7957278DAD-jXE6KV"
         }
       ],
       "room_id": "7721995664711895859"
@@ -98,23 +98,10 @@
     {
       "web_rid": "797971992813",
       "name": "王者荣耀孔乙己（游走万花筒）",
-      "live": true,
-      "quality": "uhd",
-      "streams": [
-        {
-          "quality": "uhd",
-          "url": "https://pull-hls-q95.douyincdn.com/thirdgame/stream-697116685800833854_uhd.m3u8?expire=1798522368&sign=a2da75cda7e37687c04f930c35d4c520&arch_hrchy=h1&exp_hrchy=h1&rtm_expr_tag=reflow_room_info&major_anchor_level=common&t_id=037-20261222133248DB03BCF16EEC7C17B03E-Nskqph"
-        },
-        {
-          "quality": "hd",
-          "url": "https://pull-hls-q95.douyincdn.com/thirdgame/stream-697116685800833854_hd.m3u8?expire=1798522368&sign=47c4d9c343bae336b564d19936b0597a&exp_hrchy=h1&rtm_expr_tag=reflow_room_info&major_anchor_level=common&arch_hrchy=h1&t_id=037-20261222133248DB03BCF16EEC7C17B03E-Nskqph"
-        },
-        {
-          "quality": "sd",
-          "url": "https://pull-hls-q95.douyincdn.com/thirdgame/stream-697116685800833854_sd.m3u8?expire=1798522368&sign=08c107876064317792f663fd078fa2fd&exp_hrchy=h1&rtm_expr_tag=reflow_room_info&arch_hrchy=h1&major_anchor_level=common&t_id=037-20261222133248DB03BCF16EEC7C17B03E-Nskqph"
-        }
-      ],
-      "room_id": "7721979724549245711"
+      "live": false,
+      "quality": "",
+      "streams": [],
+      "room_id": ""
     },
     {
       "web_rid": "305249978869",
