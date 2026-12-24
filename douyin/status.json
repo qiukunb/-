@@ -1,6 +1,6 @@
 {
-  "updated_at": 1798087214,
-  "updated_at_text": "2026/12/24 12:40:14",
+  "updated_at": 1798087269,
+  "updated_at_text": "2026/12/24 12:41:09",
   "streamers": [
     {
       "web_rid": "52349692163",
@@ -94,15 +94,19 @@
       "web_rid": "797971992813",
       "name": "王者荣耀孔乙己（游走万花筒）",
       "live": true,
-      "quality": "hd",
+      "quality": "uhd",
       "streams": [
         {
+          "quality": "uhd",
+          "url": "https://pull-hls-q96.douyincdn.com/thirdgame/stream-120667565552829246_uhd.m3u8?expire=1798692053&sign=88c02ff87450dfebd1ddd22d989c3b6f&rtm_expr_tag=reflow_room_info&arch_hrchy=h1&exp_hrchy=h1&major_anchor_level=common&t_id=037-20261224124053A576DF02B5742935144D-1wsq7M"
+        },
+        {
           "quality": "hd",
-          "url": "https://pull-hls-q96.douyincdn.com/thirdgame/stream-120667565552829246_hd.m3u8?expire=1798691886&sign=625c79f3cb0ac70f2eeea33ea0e10983&rtm_expr_tag=reflow_room_info&major_anchor_level=common&arch_hrchy=h1&exp_hrchy=h1&t_id=037-2026122412380678C991879514FF04DF40-dg3I18"
+          "url": "https://pull-hls-q96.douyincdn.com/thirdgame/stream-120667565552829246_hd.m3u8?expire=1798692053&sign=b9026dda4082c4dab384133fea6b8473&exp_hrchy=h1&rtm_expr_tag=reflow_room_info&major_anchor_level=common&arch_hrchy=h1&t_id=037-20261224124053A576DF02B5742935144D-1wsq7M"
         },
         {
           "quality": "sd",
-          "url": "https://pull-hls-q96.douyincdn.com/thirdgame/stream-120667565552829246_sd.m3u8?expire=1798691886&sign=3bf2b67872990b9e0af03cf831b47230&major_anchor_level=common&exp_hrchy=h1&rtm_expr_tag=reflow_room_info&arch_hrchy=h1&t_id=037-2026122412380678C991879514FF04DF40-dg3I18"
+          "url": "https://pull-hls-q96.douyincdn.com/thirdgame/stream-120667565552829246_sd.m3u8?expire=1798692053&sign=08ef3436556da17d9870457d951b3397&exp_hrchy=h1&rtm_expr_tag=reflow_room_info&major_anchor_level=common&arch_hrchy=h1&t_id=037-20261224124053A576DF02B5742935144D-1wsq7M"
         }
       ],
       "room_id": "7722724194425146162"
