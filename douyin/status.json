@@ -1,6 +1,6 @@
 {
-  "updated_at": 1798114519,
-  "updated_at_text": "2026/12/24 20:15:19",
+  "updated_at": 1798114626,
+  "updated_at_text": "2026/12/24 20:17:06",
   "streamers": [
     {
       "web_rid": "52349692163",
@@ -45,23 +45,10 @@
     {
       "web_rid": "163732685750",
       "name": "王者荣耀天梯",
-      "live": true,
-      "quality": "uhd",
-      "streams": [
-        {
-          "quality": "uhd",
-          "url": "https://pull-t3.douyincdn.com/thirdgame/stream-120668856054448955_uhd.m3u8?auth_key=1798717463-0-0-41251e2de7c11a7bec7a7c510a7e5c53&arch_hrchy=h1&exp_hrchy=h1&rtm_expr_tag=reflow_room_info&major_anchor_level=common&t_id=037-20261224201423D63B38D3C9C3054B43E8-Uwq3lh"
-        },
-        {
-          "quality": "hd",
-          "url": "https://pull-t3.douyincdn.com/thirdgame/stream-120668856054448955_hd.m3u8?auth_key=1798717463-0-0-4e08c0d60c02905139614e35825de67d&arch_hrchy=h1&exp_hrchy=h1&major_anchor_level=common&rtm_expr_tag=reflow_room_info&t_id=037-20261224201423D63B38D3C9C3054B43E8-Uwq3lh"
-        },
-        {
-          "quality": "sd",
-          "url": "https://pull-t3.douyincdn.com/thirdgame/stream-120668856054448955_sd.m3u8?auth_key=1798717463-0-0-e814abe01f52d09b566cac855d81a142&arch_hrchy=h1&exp_hrchy=h1&rtm_expr_tag=reflow_room_info&major_anchor_level=common&t_id=037-20261224201423D63B38D3C9C3054B43E8-Uwq3lh"
-        }
-      ],
-      "room_id": "7722806825598733082"
+      "live": false,
+      "quality": "",
+      "streams": [],
+      "room_id": ""
     },
     {
       "web_rid": "563679139359",
