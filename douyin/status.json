@@ -1,6 +1,6 @@
 {
-  "updated_at": 1798181976,
-  "updated_at_text": "2026/12/25 14:59:36",
+  "updated_at": 1798182086,
+  "updated_at_text": "2026/12/25 15:01:26",
   "streamers": [
     {
       "web_rid": "52349692163",
@@ -22,19 +22,15 @@
       "web_rid": "411617302681",
       "name": "予无",
       "live": true,
-      "quality": "uhd",
+      "quality": "hd",
       "streams": [
         {
-          "quality": "uhd",
-          "url": "https://pull-hls-q95.douyincdn.com/thirdgame/stream-697134164168934206_uhd.m3u8?expire=1798786681&sign=d75de04fa6c9f0bece2904549d3e9d0f&arch_hrchy=h1&exp_hrchy=h1&rtm_expr_tag=reflow_room_info&major_anchor_level=common&t_id=037-20261225145801535AC0F8F549CC637B0D-Kb0ytH"
-        },
-        {
           "quality": "hd",
-          "url": "https://pull-hls-q95.douyincdn.com/thirdgame/stream-697134164168934206_hd.m3u8?expire=1798786681&sign=58211213a0370e95c64b4d3b9a1a01d4&rtm_expr_tag=reflow_room_info&arch_hrchy=h1&exp_hrchy=h1&major_anchor_level=common&t_id=037-20261225145801535AC0F8F549CC637B0D-Kb0ytH"
+          "url": "https://pull-hls-q95.douyincdn.com/thirdgame/stream-697134164168934206_hd.m3u8?expire=1798786786&sign=5f5f36d9290053ea52ab09a974bc7e9e&exp_hrchy=h2&rtm_expr_tag=reflow_room_info&arch_hrchy=h1&major_anchor_level=common&t_id=037-202612251459467614D561BF3BC59CA03A-rrlW5h"
         },
         {
           "quality": "sd",
-          "url": "https://pull-hls-q95.douyincdn.com/thirdgame/stream-697134164168934206_sd.m3u8?expire=1798786681&sign=823ff7ea5365c15570c71d86bd891a40&rtm_expr_tag=reflow_room_info&major_anchor_level=common&arch_hrchy=h1&exp_hrchy=h1&t_id=037-20261225145801535AC0F8F549CC637B0D-Kb0ytH"
+          "url": "https://pull-hls-q95.douyincdn.com/thirdgame/stream-697134164168934206_sd.m3u8?expire=1798786786&sign=500658b9987d8222d668a4b5270aaed4&exp_hrchy=h2&rtm_expr_tag=reflow_room_info&arch_hrchy=h1&major_anchor_level=common&t_id=037-202612251459467614D561BF3BC59CA03A-rrlW5h"
         }
       ],
       "room_id": "7723098346479602466"
@@ -106,23 +102,10 @@
     {
       "web_rid": "797971992813",
       "name": "王者荣耀孔乙己（游走万花筒）",
-      "live": true,
-      "quality": "uhd",
-      "streams": [
-        {
-          "quality": "uhd",
-          "url": "https://pull-hls-q13.douyincdn.com/thirdgame/stream-120673368387093310_uhd.m3u8?expire=1798786545&sign=e78237aa5b781766f6af3888d2bd242b&arch_hrchy=h1&exp_hrchy=h1&rtm_expr_tag=reflow_room_info&major_anchor_level=common&t_id=037-202612251455455C5C6050749B137ECBFE-Jsm53I"
-        },
-        {
-          "quality": "hd",
-          "url": "https://pull-hls-q13.douyincdn.com/thirdgame/stream-120673368387093310_hd.m3u8?expire=1798786545&sign=58ee4f7b7ed2f98215727ed59479a2f1&arch_hrchy=h1&exp_hrchy=h1&rtm_expr_tag=reflow_room_info&major_anchor_level=common&t_id=037-202612251455455C5C6050749B137ECBFE-Jsm53I"
-        },
-        {
-          "quality": "sd",
-          "url": "https://pull-hls-q13.douyincdn.com/thirdgame/stream-120673368387093310_sd.m3u8?expire=1798786545&sign=9285955ff2fe34d10be4620c2d6fe8ba&arch_hrchy=h1&exp_hrchy=h1&rtm_expr_tag=reflow_room_info&major_anchor_level=common&t_id=037-202612251455455C5C6050749B137ECBFE-Jsm53I"
-        }
-      ],
-      "room_id": "7723095589994416905"
+      "live": false,
+      "quality": "",
+      "streams": [],
+      "room_id": ""
     },
     {
       "web_rid": "305249978869",
