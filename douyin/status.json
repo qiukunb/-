@@ -1,6 +1,6 @@
 {
-  "updated_at": 1798184975,
-  "updated_at_text": "2026/12/25 15:49:35",
+  "updated_at": 1798185048,
+  "updated_at_text": "2026/12/25 15:50:48",
   "streamers": [
     {
       "web_rid": "52349692163",
@@ -21,23 +21,10 @@
     {
       "web_rid": "411617302681",
       "name": "予无",
-      "live": true,
-      "quality": "uhd",
-      "streams": [
-        {
-          "quality": "uhd",
-          "url": "https://pull-hls-q95.douyincdn.com/thirdgame/stream-697134164168934206_uhd.m3u8?expire=1798789723&sign=a932d9020e385f0782f5e253fef27fe7&arch_hrchy=h1&exp_hrchy=h1&major_anchor_level=common&rtm_expr_tag=reflow_room_info&t_id=037-202612251548431928319FC6BC4968E9E3-9XScRW"
-        },
-        {
-          "quality": "hd",
-          "url": "https://pull-hls-q95.douyincdn.com/thirdgame/stream-697134164168934206_hd.m3u8?expire=1798789723&sign=625ad308c2ee1aa1544d2491df3a2d16&rtm_expr_tag=reflow_room_info&arch_hrchy=h1&exp_hrchy=h1&major_anchor_level=common&t_id=037-202612251548431928319FC6BC4968E9E3-9XScRW"
-        },
-        {
-          "quality": "sd",
-          "url": "https://pull-hls-q95.douyincdn.com/thirdgame/stream-697134164168934206_sd.m3u8?expire=1798789723&sign=1240570fb8b627cf3c73dbf077de6a54&exp_hrchy=h1&major_anchor_level=common&rtm_expr_tag=reflow_room_info&arch_hrchy=h1&t_id=037-202612251548431928319FC6BC4968E9E3-9XScRW"
-        }
-      ],
-      "room_id": "7723098346479602466"
+      "live": false,
+      "quality": "",
+      "streams": [],
+      "room_id": ""
     },
     {
       "web_rid": "725644733082",
