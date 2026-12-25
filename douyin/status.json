@@ -1,6 +1,6 @@
 {
-  "updated_at": 1798230723,
-  "updated_at_text": "2026/12/26 04:32:03",
+  "updated_at": 1798230826,
+  "updated_at_text": "2026/12/26 04:33:46",
   "streamers": [
     {
       "web_rid": "52349692163",
@@ -69,23 +69,10 @@
     {
       "web_rid": "856719312313",
       "name": "FC新疆AR九",
-      "live": true,
-      "quality": "uhd",
-      "streams": [
-        {
-          "quality": "uhd",
-          "url": "https://pull-hls-q11.douyincdn.com/thirdgame/stream-408906458480247614_uhd.m3u8?expire=1798835496&sign=e685787d2d159aa84a32f0f793d14dfa&rtm_expr_tag=reflow_room_info&arch_hrchy=h1&exp_hrchy=h1&major_anchor_level=common&t_id=037-20261226043136A33CE5E77A8CAEC95A0C-IhPMUu"
-        },
-        {
-          "quality": "hd",
-          "url": "https://pull-hls-q11.douyincdn.com/thirdgame/stream-408906458480247614_hd.m3u8?expire=1798835496&sign=778c47165fcfa2de26c879ee934f1ae8&exp_hrchy=h1&rtm_expr_tag=reflow_room_info&arch_hrchy=h1&major_anchor_level=common&t_id=037-20261226043136A33CE5E77A8CAEC95A0C-IhPMUu"
-        },
-        {
-          "quality": "sd",
-          "url": "https://pull-hls-q11.douyincdn.com/thirdgame/stream-408906458480247614_sd.m3u8?expire=1798835496&sign=a9d00ce766c444699e9e45ccc03c8602&arch_hrchy=h1&exp_hrchy=h1&rtm_expr_tag=reflow_room_info&major_anchor_level=common&t_id=037-20261226043136A33CE5E77A8CAEC95A0C-IhPMUu"
-        }
-      ],
-      "room_id": "7723269233030810410"
+      "live": false,
+      "quality": "",
+      "streams": [],
+      "room_id": ""
     },
     {
       "web_rid": "76085773947",
