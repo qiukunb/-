@@ -1,6 +1,6 @@
 {
-  "updated_at": 1798186679,
-  "updated_at_text": "2026/12/25 16:17:59",
+  "updated_at": 1798186739,
+  "updated_at_text": "2026/12/25 16:18:59",
   "streamers": [
     {
       "web_rid": "52349692163",
@@ -18,15 +18,15 @@
       "streams": [
         {
           "quality": "uhd",
-          "url": "https://pull-f3.douyinliving.com/thirdgame/stream-120674189804831553_uhd.m3u8?auth_key=1798789634-0-0-ccc900eac6ea858085025b97a2605be4&rtm_expr_tag=reflow_room_info&exp_hrchy=s1&s_anchor=1&arch_hrchy=s2&major_anchor_level=vip&t_id=037-202612251617145B8C86AE970A98832EBC-pmsfkr"
+          "url": "https://pull-hls-f1.douyinliving.com/thirdgame/stream-120674189804831553_uhd/playlist.m3u8?keeptime=00093a80&wsSecret=a0fecc6d83270969dc217539abdfb55f&wsTime=6b2e26c6&exp_hrchy=s1&s_anchor=1&arch_hrchy=s2&major_anchor_level=vip&rtm_expr_tag=reflow_room_info&t_id=037-202612251618130C2F45596F61DEDFC5D8-rmbw2k"
         },
         {
           "quality": "hd",
-          "url": "https://pull-f3.douyinliving.com/thirdgame/stream-120674189804831553_hd.m3u8?auth_key=1798789634-0-0-1ed055f2a75e1d8534dead20795ff733&exp_hrchy=s1&s_anchor=1&arch_hrchy=s2&rtm_expr_tag=reflow_room_info&major_anchor_level=vip&t_id=037-202612251617145B8C86AE970A98832EBC-pmsfkr"
+          "url": "https://pull-hls-f1.douyinliving.com/thirdgame/stream-120674189804831553_hd/playlist.m3u8?keeptime=00093a80&wsSecret=f4255037cf648673c451f525953e6e02&wsTime=6b2e26c6&s_anchor=1&arch_hrchy=s2&rtm_expr_tag=reflow_room_info&exp_hrchy=s1&major_anchor_level=vip&t_id=037-202612251618130C2F45596F61DEDFC5D8-rmbw2k"
         },
         {
           "quality": "sd",
-          "url": "https://pull-f3.douyinliving.com/thirdgame/stream-120674189804831553_sd.m3u8?auth_key=1798789634-0-0-2b5820ebf59078ebbe0a91e63e59d6a8&arch_hrchy=s2&rtm_expr_tag=reflow_room_info&exp_hrchy=s1&s_anchor=1&major_anchor_level=vip&t_id=037-202612251617145B8C86AE970A98832EBC-pmsfkr"
+          "url": "https://pull-hls-f1.douyinliving.com/thirdgame/stream-120674189804831553_sd/playlist.m3u8?keeptime=00093a80&wsSecret=e61d591a03b1ed035cb549c13dcb1659&wsTime=6b2e26c6&rtm_expr_tag=reflow_room_info&exp_hrchy=s1&s_anchor=1&arch_hrchy=s2&major_anchor_level=vip&t_id=037-202612251618130C2F45596F61DEDFC5D8-rmbw2k"
         }
       ],
       "room_id": "7723148127156325146"
