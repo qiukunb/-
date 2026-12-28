@@ -1,6 +1,6 @@
 {
-  "updated_at": 1798465939,
-  "updated_at_text": "2026/12/28 21:52:19",
+  "updated_at": 1798466034,
+  "updated_at_text": "2026/12/28 21:53:54",
   "streamers": [
     {
       "web_rid": "52349692163",
@@ -18,15 +18,15 @@
       "streams": [
         {
           "quality": "uhd",
-          "url": "https://pull-hls-f11.douyinliving.com/thirdgame/stream-120692912636822337_uhd.m3u8?expire=1799070676&sign=e0d630a9675727cfcb1ac7d69ea3fde0&rtm_expr_tag=reflow_room_info&major_anchor_level=vip&exp_hrchy=s1&s_anchor=1&arch_hrchy=s2&t_id=037-2026122821511627F53CC80E8E16773FD7-1zFLBQ"
+          "url": "https://pull-hls-f13.douyinliving.com/thirdgame/stream-120692912636822337_uhd.m3u8?expire=1799070749&sign=844cd149d115b4d84d73c4bdc4cd5c42&major_anchor_level=vip&exp_hrchy=s1&s_anchor=1&arch_hrchy=s2&rtm_expr_tag=reflow_room_info&t_id=037-20261228215228166C0243FF453A4459D2-DVaIrW"
         },
         {
           "quality": "hd",
-          "url": "https://pull-hls-f11.douyinliving.com/thirdgame/stream-120692912636822337_hd.m3u8?expire=1799070676&sign=417718472ae29eac177e2ff93ea49461&exp_hrchy=s1&s_anchor=1&arch_hrchy=s2&rtm_expr_tag=reflow_room_info&major_anchor_level=vip&t_id=037-2026122821511627F53CC80E8E16773FD7-1zFLBQ"
+          "url": "https://pull-hls-f13.douyinliving.com/thirdgame/stream-120692912636822337_hd.m3u8?expire=1799070749&sign=100759921821fed04844894f6012e913&exp_hrchy=s1&s_anchor=1&arch_hrchy=s2&rtm_expr_tag=reflow_room_info&major_anchor_level=vip&t_id=037-20261228215228166C0243FF453A4459D2-DVaIrW"
         },
         {
           "quality": "sd",
-          "url": "https://pull-hls-f11.douyinliving.com/thirdgame/stream-120692912636822337_sd.m3u8?expire=1799070676&sign=e23b4fe7363bee94489820b7651b0188&major_anchor_level=vip&exp_hrchy=s1&s_anchor=1&arch_hrchy=s2&rtm_expr_tag=reflow_room_info&t_id=037-2026122821511627F53CC80E8E16773FD7-1zFLBQ"
+          "url": "https://pull-hls-f13.douyinliving.com/thirdgame/stream-120692912636822337_sd.m3u8?expire=1799070749&sign=b59b849c8e06c5d36337a90dba426a74&arch_hrchy=s2&major_anchor_level=vip&rtm_expr_tag=reflow_room_info&exp_hrchy=s1&s_anchor=1&t_id=037-20261228215228166C0243FF453A4459D2-DVaIrW"
         }
       ],
       "room_id": "7724346370182220594"
@@ -42,10 +42,23 @@
     {
       "web_rid": "725644733082",
       "name": "成成大王（三角洲行动）",
-      "live": false,
-      "quality": "",
-      "streams": [],
-      "room_id": ""
+      "live": true,
+      "quality": "uhd",
+      "streams": [
+        {
+          "quality": "uhd",
+          "url": "https://pull-f3.douyinliving.com/thirdgame/stream-408923380992181057_uhd.m3u8?auth_key=1799068959-0-0-1603b34ffbefbcd89c581e97dcd3b541&s_anchor=1&arch_hrchy=s2&rtm_expr_tag=reflow_room_info&exp_hrchy=s1&major_anchor_level=vip&t_id=037-202612282152398C48E9DCDD5D1B12748A-gWcEsi"
+        },
+        {
+          "quality": "hd",
+          "url": "https://pull-f3.douyinliving.com/thirdgame/stream-408923380992181057_hd.m3u8?auth_key=1799068959-0-0-009e0f37776cf19073c073a8b99c9ed4&major_anchor_level=vip&rtm_expr_tag=reflow_room_info&exp_hrchy=s1&s_anchor=1&arch_hrchy=s2&t_id=037-202612282152398C48E9DCDD5D1B12748A-gWcEsi"
+        },
+        {
+          "quality": "sd",
+          "url": "https://pull-f3.douyinliving.com/thirdgame/stream-408923380992181057_sd.m3u8?auth_key=1799068959-0-0-1187cf0a53764adac8c2ad4d22b388ff&major_anchor_level=vip&rtm_expr_tag=reflow_room_info&exp_hrchy=s1&s_anchor=1&arch_hrchy=s2&t_id=037-202612282152398C48E9DCDD5D1B12748A-gWcEsi"
+        }
+      ],
+      "room_id": "7724352263699204900"
     },
     {
       "web_rid": "417767430437",
@@ -71,15 +84,15 @@
       "streams": [
         {
           "quality": "uhd",
-          "url": "https://pull-hls-q26.douyincdn.com/thirdgame/stream-408922500182049598_uhd.m3u8?expire=6b3ba3e9&sign=90dc998d20a2c7d2c8bd67bad183b0b8&exp_hrchy=s1&major_anchor_level=vip&s_anchor=1&arch_hrchy=s2&rtm_expr_tag=reflow_room_info&t_id=037-2026122821513720F0E7FE333B0B44C53D-67eeKC"
+          "url": "https://pull-hls-q26.douyincdn.com/thirdgame/stream-408922500182049598_uhd.m3u8?expire=6b3ba43b&sign=1324b4de6de8e2748d048bc157059975&major_anchor_level=vip&s_anchor=1&arch_hrchy=s2&rtm_expr_tag=reflow_room_info&exp_hrchy=s1&t_id=037-2026122821525995A4D1A366D9AB5D72B3-kFBaDo"
         },
         {
           "quality": "hd",
-          "url": "https://pull-hls-q26.douyincdn.com/thirdgame/stream-408922500182049598_hd.m3u8?expire=6b3ba3e9&sign=9edf108a441f01cb22b2373ed195ca51&s_anchor=1&arch_hrchy=s2&rtm_expr_tag=reflow_room_info&exp_hrchy=s1&major_anchor_level=vip&t_id=037-2026122821513720F0E7FE333B0B44C53D-67eeKC"
+          "url": "https://pull-hls-q26.douyincdn.com/thirdgame/stream-408922500182049598_hd.m3u8?expire=6b3ba43b&sign=118f2df0242b46d3612c86a5242ae297&major_anchor_level=vip&s_anchor=1&arch_hrchy=s2&rtm_expr_tag=reflow_room_info&exp_hrchy=s1&t_id=037-2026122821525995A4D1A366D9AB5D72B3-kFBaDo"
         },
         {
           "quality": "sd",
-          "url": "https://pull-hls-q26.douyincdn.com/thirdgame/stream-408922500182049598_sd.m3u8?expire=6b3ba3e9&sign=2d4c76cde1cb4977ccc226b57ecdaaab&s_anchor=1&arch_hrchy=s2&rtm_expr_tag=reflow_room_info&exp_hrchy=s1&major_anchor_level=vip&t_id=037-2026122821513720F0E7FE333B0B44C53D-67eeKC"
+          "url": "https://pull-hls-q26.douyincdn.com/thirdgame/stream-408922500182049598_sd.m3u8?expire=6b3ba43b&sign=4ba79ec3d2edbeeab0c783d48899c22b&exp_hrchy=s1&major_anchor_level=vip&s_anchor=1&arch_hrchy=s2&rtm_expr_tag=reflow_room_info&t_id=037-2026122821525995A4D1A366D9AB5D72B3-kFBaDo"
         }
       ],
       "room_id": "7724295928534371115"
@@ -92,15 +105,15 @@
       "streams": [
         {
           "quality": "uhd",
-          "url": "https://pull-hls-q26.douyincdn.com/thirdgame/stream-697153646011089726_uhd.m3u8?expire=6b3ba3f0&sign=7692750748c93665774fd4fc149ca5d5&exp_hrchy=h1&major_anchor_level=common&rtm_expr_tag=reflow_room_info&arch_hrchy=h1&t_id=037-202612282151430A4EFC3DA794AAB0BCAD-fSNGj6"
+          "url": "https://pull-hls-q26.douyincdn.com/thirdgame/stream-697153646011089726_uhd.m3u8?expire=6b3ba44e&sign=e0fc7ebd137cac3ca1a1d6fa0ae70c3d&arch_hrchy=h1&exp_hrchy=h1&rtm_expr_tag=reflow_room_info&major_anchor_level=common&t_id=037-2026122821531841D5E0A60E3E85EBA365-tTi1ZL"
         },
         {
           "quality": "hd",
-          "url": "https://pull-hls-q26.douyincdn.com/thirdgame/stream-697153646011089726_hd.m3u8?expire=6b3ba3f0&sign=853dcb55dabc22394558fcb235db3d56&rtm_expr_tag=reflow_room_info&arch_hrchy=h1&exp_hrchy=h1&major_anchor_level=common&t_id=037-202612282151430A4EFC3DA794AAB0BCAD-fSNGj6"
+          "url": "https://pull-hls-q26.douyincdn.com/thirdgame/stream-697153646011089726_hd.m3u8?expire=6b3ba44e&sign=3b24b2ae73e252caea97e21c17f9ffe2&exp_hrchy=h1&rtm_expr_tag=reflow_room_info&arch_hrchy=h1&major_anchor_level=common&t_id=037-2026122821531841D5E0A60E3E85EBA365-tTi1ZL"
         },
         {
           "quality": "sd",
-          "url": "https://pull-hls-q26.douyincdn.com/thirdgame/stream-697153646011089726_sd.m3u8?expire=6b3ba3f0&sign=0df5e9a32fd1b3624f9427d26c7fd675&arch_hrchy=h1&exp_hrchy=h1&rtm_expr_tag=reflow_room_info&major_anchor_level=common&t_id=037-202612282151430A4EFC3DA794AAB0BCAD-fSNGj6"
+          "url": "https://pull-hls-q26.douyincdn.com/thirdgame/stream-697153646011089726_sd.m3u8?expire=6b3ba44e&sign=02c1c24a497a1752875327c17414070e&arch_hrchy=h1&major_anchor_level=common&exp_hrchy=h1&rtm_expr_tag=reflow_room_info&t_id=037-2026122821531841D5E0A60E3E85EBA365-tTi1ZL"
         }
       ],
       "room_id": "7724345170655988515"
@@ -169,15 +182,15 @@
       "streams": [
         {
           "quality": "uhd",
-          "url": "https://pull-hls-f13.douyinliving.com/thirdgame/stream-120692795066024769_uhd.m3u8?expire=1799070735&sign=88b9deda15e8e736216504e089fb9d8b&s_anchor=1&arch_hrchy=s1&rtm_expr_tag=reflow_room_info&exp_hrchy=s1&major_anchor_level=svip&t_id=037-20261228215215A2483486122153B295DE-1GGVAr"
+          "url": "https://pull-x3-f5-hls.douyinliving.com/thirdgame/stream-120692795066024769_uhd/index.m3u8?expire=1799070829&sign=68d566fdfab59393e122b161062fec64&volcSecret=68d566fdfab59393e122b161062fec64&volcTime=1799070829&exp_hrchy=s1&s_anchor=1&major_anchor_level=svip&arch_hrchy=s1&rtm_expr_tag=reflow_room_info&t_id=037-202612282153493720E444807C03370227-m17wsg"
         },
         {
           "quality": "hd",
-          "url": "https://pull-hls-f13.douyinliving.com/thirdgame/stream-120692795066024769_hd.m3u8?expire=1799070735&sign=b181af0f035ed31a2a98fd3bf37ffa8a&s_anchor=1&arch_hrchy=s1&rtm_expr_tag=reflow_room_info&exp_hrchy=s1&major_anchor_level=svip&t_id=037-20261228215215A2483486122153B295DE-1GGVAr"
+          "url": "https://pull-x3-f5-hls.douyinliving.com/thirdgame/stream-120692795066024769_hd/index.m3u8?expire=1799070829&sign=28099121a128003fbe17dfcb4ab7a0a8&volcSecret=28099121a128003fbe17dfcb4ab7a0a8&volcTime=1799070829&s_anchor=1&arch_hrchy=s1&rtm_expr_tag=reflow_room_info&exp_hrchy=s1&major_anchor_level=svip&t_id=037-202612282153493720E444807C03370227-m17wsg"
         },
         {
           "quality": "sd",
-          "url": "https://pull-hls-f13.douyinliving.com/thirdgame/stream-120692795066024769_sd.m3u8?expire=1799070735&sign=c6cebe03f160b2deebf1370ebd91c56d&arch_hrchy=s1&rtm_expr_tag=reflow_room_info&exp_hrchy=s1&s_anchor=1&major_anchor_level=svip&t_id=037-20261228215215A2483486122153B295DE-1GGVAr"
+          "url": "https://pull-x3-f5-hls.douyinliving.com/thirdgame/stream-120692795066024769_sd/index.m3u8?expire=1799070829&sign=81172907766e89bac6803a627de745d3&volcSecret=81172907766e89bac6803a627de745d3&volcTime=1799070829&arch_hrchy=s1&rtm_expr_tag=reflow_room_info&exp_hrchy=s1&s_anchor=1&major_anchor_level=svip&t_id=037-202612282153493720E444807C03370227-m17wsg"
         }
       ],
       "room_id": "7724338862840580915"
