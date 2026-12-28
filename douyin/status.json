@@ -1,6 +1,6 @@
 {
-  "updated_at": 1798461724,
-  "updated_at_text": "2026/12/28 20:42:04",
+  "updated_at": 1798461793,
+  "updated_at_text": "2026/12/28 20:43:13",
   "streamers": [
     {
       "web_rid": "52349692163",
@@ -54,15 +54,19 @@
       "web_rid": "563679139359",
       "name": "无念（虎天帝集团）",
       "live": true,
-      "quality": "hd",
+      "quality": "uhd",
       "streams": [
         {
+          "quality": "uhd",
+          "url": "https://pull-hls-q13.douyincdn.com/thirdgame/stream-408922500182049598_uhd.m3u8?expire=1799066557&sign=0c49ef8e76d8b59fb28640e768cd7a8f&s_anchor=1&arch_hrchy=s2&rtm_expr_tag=reflow_room_info&exp_hrchy=s1&major_anchor_level=vip&t_id=037-20261228204237CEDB599D848B2418A06F-OcipmT"
+        },
+        {
           "quality": "hd",
-          "url": "https://pull-hls-q26.douyincdn.com/thirdgame/stream-408922500182049598_hd.m3u8?expire=6b3b9379&sign=151c4b65f9b4f775539e8cebd964957b&arch_hrchy=s2&rtm_expr_tag=reflow_room_info&exp_hrchy=s1&major_anchor_level=vip&s_anchor=1&t_id=037-20261228204129657A4FCD30CA6E359561-9Y7sN9"
+          "url": "https://pull-hls-q13.douyincdn.com/thirdgame/stream-408922500182049598_hd.m3u8?expire=1799066557&sign=a85d03ef18df2fe8b6755ba29a8384f6&arch_hrchy=s2&rtm_expr_tag=reflow_room_info&exp_hrchy=s1&major_anchor_level=vip&s_anchor=1&t_id=037-20261228204237CEDB599D848B2418A06F-OcipmT"
         },
         {
           "quality": "sd",
-          "url": "https://pull-hls-q26.douyincdn.com/thirdgame/stream-408922500182049598_sd.m3u8?expire=6b3b9379&sign=748a02eac03a42b679871d428773ca32&s_anchor=1&arch_hrchy=s2&rtm_expr_tag=reflow_room_info&exp_hrchy=s1&major_anchor_level=vip&t_id=037-20261228204129657A4FCD30CA6E359561-9Y7sN9"
+          "url": "https://pull-hls-q13.douyincdn.com/thirdgame/stream-408922500182049598_sd.m3u8?expire=1799066557&sign=10755ad15fe0bf11901e945ce45af674&arch_hrchy=s2&rtm_expr_tag=reflow_room_info&exp_hrchy=s1&major_anchor_level=vip&s_anchor=1&t_id=037-20261228204237CEDB599D848B2418A06F-OcipmT"
         }
       ],
       "room_id": "7724295928534371115"
