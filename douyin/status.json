@@ -1,6 +1,6 @@
 {
-  "updated_at": 1798440815,
-  "updated_at_text": "2026/12/28 14:53:35",
+  "updated_at": 1798440876,
+  "updated_at_text": "2026/12/28 14:54:36",
   "streamers": [
     {
       "web_rid": "52349692163",
@@ -38,15 +38,19 @@
       "web_rid": "417767430437",
       "name": "可是X无解（打野英雄海）",
       "live": true,
-      "quality": "hd",
+      "quality": "uhd",
       "streams": [
         {
+          "quality": "uhd",
+          "url": "https://pull-hls-t11.douyincdn.com/thirdgame/stream-697151574967059259_uhd.m3u8?expire=1799045634&sign=985f9869f44198639c9a37fd033d9663&rtm_expr_tag=reflow_room_info&arch_hrchy=h1&major_anchor_level=common&exp_hrchy=h2&t_id=037-20261228145354CF6973784C165E5FF489-tn8dKl"
+        },
+        {
           "quality": "hd",
-          "url": "https://pull-hls-t11.douyincdn.com/thirdgame/stream-697151574967059259_hd.m3u8?expire=1799045569&sign=23db928da8a52dc480dc7d2445517b06&exp_hrchy=h1&major_anchor_level=common&rtm_expr_tag=reflow_room_info&arch_hrchy=h1&t_id=037-20261228145249A1C4C4D0AC0E1C184B00-go8ROh"
+          "url": "https://pull-hls-t11.douyincdn.com/thirdgame/stream-697151574967059259_hd.m3u8?expire=1799045634&sign=80ef64612d052b14657dba6f5f872379&exp_hrchy=h2&rtm_expr_tag=reflow_room_info&arch_hrchy=h1&major_anchor_level=common&t_id=037-20261228145354CF6973784C165E5FF489-tn8dKl"
         },
         {
           "quality": "sd",
-          "url": "https://pull-hls-t11.douyincdn.com/thirdgame/stream-697151574967059259_sd.m3u8?expire=1799045569&sign=178734c40505f122017a6a0bc673b396&exp_hrchy=h1&rtm_expr_tag=reflow_room_info&arch_hrchy=h1&major_anchor_level=common&t_id=037-20261228145249A1C4C4D0AC0E1C184B00-go8ROh"
+          "url": "https://pull-hls-t11.douyincdn.com/thirdgame/stream-697151574967059259_sd.m3u8?expire=1799045634&sign=34f681ad2112f2a2ae2af5c4b954b4f6&exp_hrchy=h2&rtm_expr_tag=reflow_room_info&arch_hrchy=h1&major_anchor_level=common&t_id=037-20261228145354CF6973784C165E5FF489-tn8dKl"
         }
       ],
       "room_id": "7724212579426110208"
