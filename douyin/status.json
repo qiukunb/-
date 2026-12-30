@@ -1,6 +1,6 @@
 {
-  "updated_at": 1798652425,
-  "updated_at_text": "2026/12/31 01:40:25",
+  "updated_at": 1798652544,
+  "updated_at_text": "2026/12/31 01:42:24",
   "streamers": [
     {
       "web_rid": "52349692163",
@@ -61,23 +61,10 @@
     {
       "web_rid": "73542036368",
       "name": "王权富贵（巅峰第一蒙恬）",
-      "live": true,
-      "quality": "uhd",
-      "streams": [
-        {
-          "quality": "uhd",
-          "url": "https://pull-hls-t1.douyincdn.com/thirdgame/stream-697165093984797499_uhd/playlist.m3u8?keeptime=00093a80&wsSecret=1fbc1ed49ff8b0c14f11d2ec6aec9996&wsTime=6b3540aa&exp_hrchy=h1&major_anchor_level=common&rtm_expr_tag=reflow_room_info&arch_hrchy=h1&t_id=037-2026123101343431D8011C522D153D9DCE-T5rlsq"
-        },
-        {
-          "quality": "hd",
-          "url": "https://pull-hls-t1.douyincdn.com/thirdgame/stream-697165093984797499_hd/playlist.m3u8?keeptime=00093a80&wsSecret=af31d3ec30f183f1b7da16adbcbb5e68&wsTime=6b3540aa&exp_hrchy=h1&rtm_expr_tag=reflow_room_info&arch_hrchy=h1&major_anchor_level=common&t_id=037-2026123101343431D8011C522D153D9DCE-T5rlsq"
-        },
-        {
-          "quality": "sd",
-          "url": "https://pull-hls-t1.douyincdn.com/thirdgame/stream-697165093984797499_sd/playlist.m3u8?keeptime=00093a80&wsSecret=780c0d2c9423244711e875ab3b2e82c9&wsTime=6b3540aa&arch_hrchy=h1&exp_hrchy=h1&rtm_expr_tag=reflow_room_info&major_anchor_level=common&t_id=037-2026123101343431D8011C522D153D9DCE-T5rlsq"
-        }
-      ],
-      "room_id": "7725077861538843426"
+      "live": false,
+      "quality": "",
+      "streams": [],
+      "room_id": ""
     },
     {
       "web_rid": "856719312313",
