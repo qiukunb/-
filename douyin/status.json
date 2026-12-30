@@ -1,23 +1,14 @@
 {
-  "updated_at": 1798666454,
-  "updated_at_text": "2026/12/31 05:34:14",
+  "updated_at": 1798666523,
+  "updated_at_text": "2026/12/31 05:35:23",
   "streamers": [
     {
       "web_rid": "52349692163",
       "name": "王楚淇",
-      "live": true,
-      "quality": "hd",
-      "streams": [
-        {
-          "quality": "hd",
-          "url": "https://pull-x2-t5-hls.douyincdn.com/thirdgame/stream-120705889266303803_hd/index.m3u8?expire=1799271174&sign=84fc802e1ff47f1ee3534efc1b00d48b&volcSecret=84fc802e1ff47f1ee3534efc1b00d48b&volcTime=1799271174&rtm_expr_tag=reflow_room_info&arch_hrchy=h1&exp_hrchy=h1&major_anchor_level=common&t_id=037-202612310532544ACBE67FD3D27C8B3058-G0yAWd"
-        },
-        {
-          "quality": "sd",
-          "url": "https://pull-x2-t5-hls.douyincdn.com/thirdgame/stream-120705889266303803_sd/index.m3u8?expire=1799271174&sign=f139dda166f167820674d0d6c9f3b48a&volcSecret=f139dda166f167820674d0d6c9f3b48a&volcTime=1799271174&exp_hrchy=h1&rtm_expr_tag=reflow_room_info&arch_hrchy=h1&major_anchor_level=common&t_id=037-202612310532544ACBE67FD3D27C8B3058-G0yAWd"
-        }
-      ],
-      "room_id": "7725176918777006886"
+      "live": false,
+      "quality": "",
+      "streams": [],
+      "room_id": ""
     },
     {
       "web_rid": "504448096643",
