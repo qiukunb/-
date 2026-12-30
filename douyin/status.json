@@ -1,14 +1,27 @@
 {
-  "updated_at": 1798657979,
-  "updated_at_text": "2026/12/31 03:12:59",
+  "updated_at": 1798658054,
+  "updated_at_text": "2026/12/31 03:14:14",
   "streamers": [
     {
       "web_rid": "52349692163",
       "name": "王楚淇",
-      "live": false,
-      "quality": "",
-      "streams": [],
-      "room_id": ""
+      "live": true,
+      "quality": "uhd",
+      "streams": [
+        {
+          "quality": "uhd",
+          "url": "https://pull-x2-t5-hls.douyincdn.com/thirdgame/stream-120705889266303803_uhd/index.m3u8?expire=1799262789&sign=8047f0c4473eb8d5df0ab1234c51458c&volcSecret=8047f0c4473eb8d5df0ab1234c51458c&volcTime=1799262789&rtm_expr_tag=reflow_room_info&arch_hrchy=h1&exp_hrchy=h1&major_anchor_level=common&t_id=037-20261231031309B8BC3FBE26F8FE3F06FF-0KeU0P"
+        },
+        {
+          "quality": "hd",
+          "url": "https://pull-x2-t5-hls.douyincdn.com/thirdgame/stream-120705889266303803_hd/index.m3u8?expire=1799262789&sign=380627ba25c04b015b4ac5b3e6b2b96a&volcSecret=380627ba25c04b015b4ac5b3e6b2b96a&volcTime=1799262789&arch_hrchy=h1&exp_hrchy=h1&rtm_expr_tag=reflow_room_info&major_anchor_level=common&t_id=037-20261231031309B8BC3FBE26F8FE3F06FF-0KeU0P"
+        },
+        {
+          "quality": "sd",
+          "url": "https://pull-x2-t5-hls.douyincdn.com/thirdgame/stream-120705889266303803_sd/index.m3u8?expire=1799262789&sign=1b24b1223cb1f5983ffa73fff3a31d10&volcSecret=1b24b1223cb1f5983ffa73fff3a31d10&volcTime=1799262789&rtm_expr_tag=reflow_room_info&arch_hrchy=h1&major_anchor_level=common&exp_hrchy=h1&t_id=037-20261231031309B8BC3FBE26F8FE3F06FF-0KeU0P"
+        }
+      ],
+      "room_id": "7725176918777006886"
     },
     {
       "web_rid": "504448096643",
@@ -138,7 +151,7 @@
       "streams": [
         {
           "quality": "ld",
-          "url": "https://pull-hls-l1.douyincdn.com/stage/stream-120705605063933982_ld/playlist.m3u8?keeptime=00093a80&wsSecret=d1c7800f8ca3941c2152bd66ebb3568e&wsTime=6b3557b6&rtm_expr_tag=reflow_room_info&arch_hrchy=h1&major_anchor_level=common&exp_hrchy=h1&t_id=037-2026123103125446F007DD0E07FB7EBD61-tkpH4g"
+          "url": "https://pull-hls-l1.douyincdn.com/stage/stream-120705605063933982_ld/playlist.m3u8?keeptime=00093a80&wsSecret=c8fd6659b1dd5942b20f9938407cdbdc&wsTime=6b355801&arch_hrchy=h1&exp_hrchy=h1&major_anchor_level=common&rtm_expr_tag=reflow_room_info&t_id=037-202612310314096548D44040286520C305-vSM4px"
         }
       ],
       "room_id": "7725158654265002761"
