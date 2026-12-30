@@ -1,6 +1,6 @@
 {
-  "updated_at": 1798638650,
-  "updated_at_text": "2026/12/30 21:50:50",
+  "updated_at": 1798638714,
+  "updated_at_text": "2026/12/30 21:51:54",
   "streamers": [
     {
       "web_rid": "52349692163",
@@ -29,10 +29,23 @@
     {
       "web_rid": "725644733082",
       "name": "成成大王（三角洲行动）",
-      "live": false,
-      "quality": "",
-      "streams": [],
-      "room_id": ""
+      "live": true,
+      "quality": "uhd",
+      "streams": [
+        {
+          "quality": "uhd",
+          "url": "https://pull-hls-q11.douyincdn.com/thirdgame/stream-408934969881133886_uhd.m3u8?expire=1799243467&sign=9c9241886270cd208b695d3fc6036869&s_anchor=1&arch_hrchy=s2&rtm_expr_tag=reflow_room_info&exp_hrchy=s1&major_anchor_level=vip&t_id=037-20261230215107FBF2A5F9ED83293675B4-doCJzg"
+        },
+        {
+          "quality": "hd",
+          "url": "https://pull-hls-q11.douyincdn.com/thirdgame/stream-408934969881133886_hd.m3u8?expire=1799243467&sign=2b88fd52d59b78f29ab1266e089c8551&arch_hrchy=s2&rtm_expr_tag=reflow_room_info&exp_hrchy=s1&major_anchor_level=vip&s_anchor=1&t_id=037-20261230215107FBF2A5F9ED83293675B4-doCJzg"
+        },
+        {
+          "quality": "sd",
+          "url": "https://pull-hls-q11.douyincdn.com/thirdgame/stream-408934969881133886_sd.m3u8?expire=1799243467&sign=a1ea3e13aeb3b79e17b359965ec6494b&s_anchor=1&arch_hrchy=s2&rtm_expr_tag=reflow_room_info&exp_hrchy=s1&major_anchor_level=vip&t_id=037-20261230215107FBF2A5F9ED83293675B4-doCJzg"
+        }
+      ],
+      "room_id": "7725094029016402731"
     },
     {
       "web_rid": "417767430437",
@@ -66,11 +79,11 @@
       "streams": [
         {
           "quality": "hd",
-          "url": "https://pull-hls-t1.douyincdn.com/thirdgame/stream-697165093984797499_hd/playlist.m3u8?keeptime=00093a80&wsSecret=16ccf384679444ce9736fd4b437571f2&wsTime=6b350c1a&arch_hrchy=h1&exp_hrchy=h2&rtm_expr_tag=reflow_room_info&major_anchor_level=common&t_id=037-202612302150188551557B61FF78292D25-i2AJ79"
+          "url": "https://pull-hls-t1.douyincdn.com/thirdgame/stream-697165093984797499_hd/playlist.m3u8?keeptime=00093a80&wsSecret=d68214bd2a64e672bb2ae8b8dfad6d2e&wsTime=6b350c5a&arch_hrchy=h1&exp_hrchy=h1&rtm_expr_tag=reflow_room_info&major_anchor_level=common&t_id=037-202612302151228C305C48BD8B01EEDA26-B8IJsc"
         },
         {
           "quality": "sd",
-          "url": "https://pull-hls-t1.douyincdn.com/thirdgame/stream-697165093984797499_sd/playlist.m3u8?keeptime=00093a80&wsSecret=c3a117308f222580afecd33db2ae99d7&wsTime=6b350c1a&rtm_expr_tag=reflow_room_info&arch_hrchy=h1&major_anchor_level=common&exp_hrchy=h2&t_id=037-202612302150188551557B61FF78292D25-i2AJ79"
+          "url": "https://pull-hls-t1.douyincdn.com/thirdgame/stream-697165093984797499_sd/playlist.m3u8?keeptime=00093a80&wsSecret=9cd1d5e79ba30d31ed8c79a0582e3aa9&wsTime=6b350c5a&arch_hrchy=h1&exp_hrchy=h1&rtm_expr_tag=reflow_room_info&major_anchor_level=common&t_id=037-202612302151228C305C48BD8B01EEDA26-B8IJsc"
         }
       ],
       "room_id": "7725077861538843426"
