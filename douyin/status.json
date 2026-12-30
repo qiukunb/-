@@ -1,6 +1,6 @@
 {
-  "updated_at": 1798658443,
-  "updated_at_text": "2026/12/31 03:20:43",
+  "updated_at": 1798658530,
+  "updated_at_text": "2026/12/31 03:22:10",
   "streamers": [
     {
       "web_rid": "52349692163",
@@ -10,11 +10,11 @@
       "streams": [
         {
           "quality": "hd",
-          "url": "https://pull-x2-t5-hls.douyincdn.com/thirdgame/stream-120705889266303803_hd/index.m3u8?expire=1799263162&sign=4955a21321b5117b449d15f68f2aa8b5&volcSecret=4955a21321b5117b449d15f68f2aa8b5&volcTime=1799263162&exp_hrchy=h2&rtm_expr_tag=reflow_room_info&arch_hrchy=h1&major_anchor_level=common&t_id=037-20261231031922F7952771BC63A9968404-HaxtrX"
+          "url": "https://pull-x2-t5-hls.douyincdn.com/thirdgame/stream-120705889266303803_hd/index.m3u8?expire=1799263250&sign=62ce3423198e3a80a4da83c364af8192&volcSecret=62ce3423198e3a80a4da83c364af8192&volcTime=1799263250&arch_hrchy=h1&exp_hrchy=h1&rtm_expr_tag=reflow_room_info&major_anchor_level=common&t_id=037-202612310320506D6EAF89D84013DF9A0C-ncuwM4"
         },
         {
           "quality": "sd",
-          "url": "https://pull-x2-t5-hls.douyincdn.com/thirdgame/stream-120705889266303803_sd/index.m3u8?expire=1799263162&sign=fca71224168314e7290d2891cb294666&volcSecret=fca71224168314e7290d2891cb294666&volcTime=1799263162&rtm_expr_tag=reflow_room_info&major_anchor_level=common&arch_hrchy=h1&exp_hrchy=h2&t_id=037-20261231031922F7952771BC63A9968404-HaxtrX"
+          "url": "https://pull-x2-t5-hls.douyincdn.com/thirdgame/stream-120705889266303803_sd/index.m3u8?expire=1799263250&sign=ae54aec525d3bcf2f4d7c9254463e4cc&volcSecret=ae54aec525d3bcf2f4d7c9254463e4cc&volcTime=1799263250&arch_hrchy=h1&exp_hrchy=h1&rtm_expr_tag=reflow_room_info&major_anchor_level=common&t_id=037-202612310320506D6EAF89D84013DF9A0C-ncuwM4"
         }
       ],
       "room_id": "7725176918777006886"
@@ -142,15 +142,10 @@
     {
       "web_rid": "927543726133",
       "name": "汉青书半霍去病",
-      "live": true,
-      "quality": "ld",
-      "streams": [
-        {
-          "quality": "ld",
-          "url": "https://pull-hls-l1.douyincdn.com/stage/stream-120705605063933982_ld/playlist.m3u8?keeptime=00093a80&wsSecret=9963c9cfae57152f079fe55196df0dc9&wsTime=6b3558a4&rtm_expr_tag=reflow_room_info&arch_hrchy=h1&major_anchor_level=common&exp_hrchy=h1&t_id=037-20261231031652AB5D4139A7E3405756BB-nBRDb1"
-        }
-      ],
-      "room_id": "7725158654265002761"
+      "live": false,
+      "quality": "",
+      "streams": [],
+      "room_id": ""
     }
   ]
 }
