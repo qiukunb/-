@@ -1,6 +1,6 @@
 {
-  "updated_at": 1798638571,
-  "updated_at_text": "2026/12/30 21:49:31",
+  "updated_at": 1798638650,
+  "updated_at_text": "2026/12/30 21:50:50",
   "streamers": [
     {
       "web_rid": "52349692163",
@@ -62,19 +62,15 @@
       "web_rid": "73542036368",
       "name": "王权富贵（巅峰第一蒙恬）",
       "live": true,
-      "quality": "uhd",
+      "quality": "hd",
       "streams": [
         {
-          "quality": "uhd",
-          "url": "https://pull-hls-t1.douyincdn.com/thirdgame/stream-697165093984797499_uhd/playlist.m3u8?keeptime=00093a80&wsSecret=8fc5c793af16c33da2d48903d60c5ae4&wsTime=6b350bc9&arch_hrchy=h1&exp_hrchy=h1&rtm_expr_tag=reflow_room_info&major_anchor_level=common&t_id=037-20261230214857025D5F1C56C2D8F23479-oo7ILk"
-        },
-        {
           "quality": "hd",
-          "url": "https://pull-hls-t1.douyincdn.com/thirdgame/stream-697165093984797499_hd/playlist.m3u8?keeptime=00093a80&wsSecret=15fe71bf394ce3a51388fb6395fe202c&wsTime=6b350bc9&exp_hrchy=h1&rtm_expr_tag=reflow_room_info&major_anchor_level=common&arch_hrchy=h1&t_id=037-20261230214857025D5F1C56C2D8F23479-oo7ILk"
+          "url": "https://pull-hls-t1.douyincdn.com/thirdgame/stream-697165093984797499_hd/playlist.m3u8?keeptime=00093a80&wsSecret=16ccf384679444ce9736fd4b437571f2&wsTime=6b350c1a&arch_hrchy=h1&exp_hrchy=h2&rtm_expr_tag=reflow_room_info&major_anchor_level=common&t_id=037-202612302150188551557B61FF78292D25-i2AJ79"
         },
         {
           "quality": "sd",
-          "url": "https://pull-hls-t1.douyincdn.com/thirdgame/stream-697165093984797499_sd/playlist.m3u8?keeptime=00093a80&wsSecret=ec4d67ddf91dd3280966ee05ce766686&wsTime=6b350bc9&rtm_expr_tag=reflow_room_info&arch_hrchy=h1&exp_hrchy=h1&major_anchor_level=common&t_id=037-20261230214857025D5F1C56C2D8F23479-oo7ILk"
+          "url": "https://pull-hls-t1.douyincdn.com/thirdgame/stream-697165093984797499_sd/playlist.m3u8?keeptime=00093a80&wsSecret=c3a117308f222580afecd33db2ae99d7&wsTime=6b350c1a&rtm_expr_tag=reflow_room_info&arch_hrchy=h1&major_anchor_level=common&exp_hrchy=h2&t_id=037-202612302150188551557B61FF78292D25-i2AJ79"
         }
       ],
       "room_id": "7725077861538843426"
