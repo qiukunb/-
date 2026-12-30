@@ -1,6 +1,6 @@
 {
-  "updated_at": 1798612206,
-  "updated_at_text": "2026/12/30 14:30:06",
+  "updated_at": 1798612263,
+  "updated_at_text": "2026/12/30 14:31:03",
   "streamers": [
     {
       "web_rid": "52349692163",
@@ -86,15 +86,19 @@
       "web_rid": "902975719509",
       "name": "小东",
       "live": true,
-      "quality": "hd",
+      "quality": "uhd",
       "streams": [
         {
+          "quality": "uhd",
+          "url": "https://pull-x4-f5-hls.douyincdn.com/thirdgame/stream-697163216944628490_uhd/index.m3u8?expire=1799217043&sign=42652ff36c9c2d4c593608ae977a6bf6&volcSecret=42652ff36c9c2d4c593608ae977a6bf6&volcTime=1799217043&rtm_expr_tag=reflow_room_info&arch_hrchy=c2&exp_hrchy=w1&major_anchor_level=common&t_id=037-202612301430436085454B05D0EFD0A599-gWOyqQ"
+        },
+        {
           "quality": "hd",
-          "url": "https://pull-x4-f5-hls.douyincdn.com/thirdgame/stream-697163216944628490_hd/index.m3u8?expire=1799216985&sign=bc5f26cb8b7052fa4d6607518b866e83&volcSecret=bc5f26cb8b7052fa4d6607518b866e83&volcTime=1799216985&arch_hrchy=c2&exp_hrchy=w1&rtm_expr_tag=reflow_room_info&major_anchor_level=common&t_id=037-202612301429452884EB7659E9A3EE65B4-rLkUhz"
+          "url": "https://pull-x4-f5-hls.douyincdn.com/thirdgame/stream-697163216944628490_hd/index.m3u8?expire=1799217043&sign=0b3609286b56bf179646f825b8b66e67&volcSecret=0b3609286b56bf179646f825b8b66e67&volcTime=1799217043&exp_hrchy=w1&major_anchor_level=common&rtm_expr_tag=reflow_room_info&arch_hrchy=c2&t_id=037-202612301430436085454B05D0EFD0A599-gWOyqQ"
         },
         {
           "quality": "sd",
-          "url": "https://pull-x4-f5-hls.douyincdn.com/thirdgame/stream-697163216944628490_sd/index.m3u8?expire=1799216985&sign=ef1beb745e6151c76d71e442edee6083&volcSecret=ef1beb745e6151c76d71e442edee6083&volcTime=1799216985&exp_hrchy=w1&rtm_expr_tag=reflow_room_info&major_anchor_level=common&arch_hrchy=c2&t_id=037-202612301429452884EB7659E9A3EE65B4-rLkUhz"
+          "url": "https://pull-x4-f5-hls.douyincdn.com/thirdgame/stream-697163216944628490_sd/index.m3u8?expire=1799217043&sign=4c9639d7cee25edd681e6e633ac37b06&volcSecret=4c9639d7cee25edd681e6e633ac37b06&volcTime=1799217043&rtm_expr_tag=reflow_room_info&major_anchor_level=common&arch_hrchy=c2&exp_hrchy=w1&t_id=037-202612301430436085454B05D0EFD0A599-gWOyqQ"
         }
       ],
       "room_id": "7724957709002378018"
