@@ -1,6 +1,6 @@
 {
-  "updated_at": 1798746591,
-  "updated_at_text": "2027/1/1 03:49:51",
+  "updated_at": 1798746670,
+  "updated_at_text": "2027/1/1 03:51:10",
   "streamers": [
     {
       "web_rid": "52349692163",
@@ -85,23 +85,10 @@
     {
       "web_rid": "902975719509",
       "name": "小东",
-      "live": true,
-      "quality": "uhd",
-      "streams": [
-        {
-          "quality": "uhd",
-          "url": "https://pull-hls-d11.douyincdn.com/thirdgame/stream-697172125571613574_uhd.m3u8?expire=1799351363&sign=2afa7b1462d27c9187c1f62a2d2233c9&exp_hrchy=w1&rtm_expr_tag=reflow_room_info&major_anchor_level=common&arch_hrchy=c2&t_id=037-202701010349234D0D4A5B3C9E01F01FC1-UU62SA"
-        },
-        {
-          "quality": "hd",
-          "url": "https://pull-hls-d11.douyincdn.com/thirdgame/stream-697172125571613574_hd.m3u8?expire=1799351363&sign=c120543fd1798727b28bfb45b992e17d&major_anchor_level=common&rtm_expr_tag=reflow_room_info&arch_hrchy=c2&exp_hrchy=w1&t_id=037-202701010349234D0D4A5B3C9E01F01FC1-UU62SA"
-        },
-        {
-          "quality": "sd",
-          "url": "https://pull-hls-d11.douyincdn.com/thirdgame/stream-697172125571613574_sd.m3u8?expire=1799351363&sign=131c6d51611f734b1a2e66e4647facc6&rtm_expr_tag=reflow_room_info&arch_hrchy=c2&exp_hrchy=w1&major_anchor_level=common&t_id=037-202701010349234D0D4A5B3C9E01F01FC1-UU62SA"
-        }
-      ],
-      "room_id": "7725527812042197795"
+      "live": false,
+      "quality": "",
+      "streams": [],
+      "room_id": ""
     },
     {
       "web_rid": "797971992813",
