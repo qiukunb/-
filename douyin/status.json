@@ -1,6 +1,6 @@
 {
-  "updated_at": 1798745345,
-  "updated_at_text": "2027/1/1 03:29:05",
+  "updated_at": 1798745440,
+  "updated_at_text": "2027/1/1 03:30:40",
   "streamers": [
     {
       "web_rid": "52349692163",
@@ -77,19 +77,10 @@
     {
       "web_rid": "76085773947",
       "name": "小软日记（尊师陈伯）",
-      "live": true,
-      "quality": "uhd",
-      "streams": [
-        {
-          "quality": "uhd",
-          "url": "https://pull-f3.douyinliving.com/stage/stream-120710350399079218_uhd.m3u8?auth_key=1799348177-0-0-af0b4a204e67ad2914c114b3933139c0&arch_hrchy=s2&rtm_expr_tag=reflow_room_info&exp_hrchy=s1&s_anchor=1&major_anchor_level=vip&t_id=037-20270101032617CB88F74BBC60D807E92C-KBesw5"
-        },
-        {
-          "quality": "sd",
-          "url": "https://pull-f3.douyinliving.com/stage/stream-120710350399079218_sd.m3u8?auth_key=1799348177-0-0-e31576ced1d386771164de0bb469f50a&rtm_expr_tag=reflow_room_info&major_anchor_level=vip&exp_hrchy=s1&s_anchor=1&arch_hrchy=s2&t_id=037-20270101032617CB88F74BBC60D807E92C-KBesw5"
-        }
-      ],
-      "room_id": "7725462415760263986"
+      "live": false,
+      "quality": "",
+      "streams": [],
+      "room_id": ""
     },
     {
       "web_rid": "902975719509",
@@ -99,11 +90,11 @@
       "streams": [
         {
           "quality": "hd",
-          "url": "https://pull-hls-d11.douyincdn.com/thirdgame/stream-697172125571613574_hd.m3u8?expire=1799350120&sign=9ceaffb10041fcf78520fcc1a754cd7e&rtm_expr_tag=reflow_room_info&major_anchor_level=common&arch_hrchy=c2&exp_hrchy=w1&t_id=037-20270101032839E2A0C707F2C6CA92C748-DFrhPR"
+          "url": "https://pull-hls-d11.douyincdn.com/thirdgame/stream-697172125571613574_hd.m3u8?expire=1799350216&sign=1749825ee6cda39670555bba859cade5&rtm_expr_tag=reflow_room_info&arch_hrchy=c2&exp_hrchy=w1&major_anchor_level=common&t_id=037-20270101033016C9CC215EE33CF4F7E5D4-RaA1b6"
         },
         {
           "quality": "sd",
-          "url": "https://pull-hls-d11.douyincdn.com/thirdgame/stream-697172125571613574_sd.m3u8?expire=1799350120&sign=4195e420e6df1ef80080daa285884d57&rtm_expr_tag=reflow_room_info&arch_hrchy=c2&exp_hrchy=w1&major_anchor_level=common&t_id=037-20270101032839E2A0C707F2C6CA92C748-DFrhPR"
+          "url": "https://pull-hls-d11.douyincdn.com/thirdgame/stream-697172125571613574_sd.m3u8?expire=1799350216&sign=4bc7da10004ba8eb2b71b5c0675f98f1&exp_hrchy=w1&rtm_expr_tag=reflow_room_info&arch_hrchy=c2&major_anchor_level=common&t_id=037-20270101033016C9CC215EE33CF4F7E5D4-RaA1b6"
         }
       ],
       "room_id": "7725527812042197795"
