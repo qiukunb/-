@@ -1,6 +1,6 @@
 {
-  "updated_at": 1798835690,
-  "updated_at_text": "2027/1/2 04:34:50",
+  "updated_at": 1798835756,
+  "updated_at_text": "2027/1/2 04:35:56",
   "streamers": [
     {
       "web_rid": "52349692163",
@@ -69,23 +69,10 @@
     {
       "web_rid": "856719312313",
       "name": "FC新疆AR九",
-      "live": true,
-      "quality": "uhd",
-      "streams": [
-        {
-          "quality": "uhd",
-          "url": "https://pull-t5.douyincdn.com/thirdgame/stream-408947095852811067_uhd/index.m3u8?expire=1799440471&sign=8be857a7335c753d6710b0f6a5529329&volcSecret=8be857a7335c753d6710b0f6a5529329&volcTime=1799440471&arch_hrchy=h1&exp_hrchy=h2&rtm_expr_tag=reflow_room_info&major_anchor_level=common&t_id=037-20270102043431A196568C3F3B3E54F2D3-BL8MLI"
-        },
-        {
-          "quality": "hd",
-          "url": "https://pull-t5.douyincdn.com/thirdgame/stream-408947095852811067_hd/index.m3u8?expire=1799440471&sign=584ea12ba04cc0da2d6df71b3e190c49&volcSecret=584ea12ba04cc0da2d6df71b3e190c49&volcTime=1799440471&arch_hrchy=h1&exp_hrchy=h2&rtm_expr_tag=reflow_room_info&major_anchor_level=common&t_id=037-20270102043431A196568C3F3B3E54F2D3-BL8MLI"
-        },
-        {
-          "quality": "sd",
-          "url": "https://pull-t5.douyincdn.com/thirdgame/stream-408947095852811067_sd/index.m3u8?expire=1799440471&sign=ccc481fb4bbf18a66720f29a67a608ff&volcSecret=ccc481fb4bbf18a66720f29a67a608ff&volcTime=1799440471&exp_hrchy=h2&rtm_expr_tag=reflow_room_info&major_anchor_level=common&arch_hrchy=h1&t_id=037-20270102043431A196568C3F3B3E54F2D3-BL8MLI"
-        }
-      ],
-      "room_id": "7725870037747190564"
+      "live": false,
+      "quality": "",
+      "streams": [],
+      "room_id": ""
     },
     {
       "web_rid": "76085773947",
