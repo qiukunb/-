@@ -1,6 +1,6 @@
 {
-  "updated_at": 1798890956,
-  "updated_at_text": "2027/1/2 19:55:56",
+  "updated_at": 1798891006,
+  "updated_at_text": "2027/1/2 19:56:46",
   "streamers": [
     {
       "web_rid": "52349692163",
@@ -37,23 +37,10 @@
     {
       "web_rid": "417767430437",
       "name": "可是X无解（打野英雄海）",
-      "live": true,
-      "quality": "uhd",
-      "streams": [
-        {
-          "quality": "uhd",
-          "url": "https://pull-hls-t13.douyincdn.com/thirdgame/stream-697181928170193723_uhd.m3u8?expire=1799495627&sign=9a75a74fd870acc65cef81846e568365&arch_hrchy=h1&exp_hrchy=h2&rtm_expr_tag=reflow_room_info&major_anchor_level=common&t_id=037-202701021953475B7380AD9150F887163A-r8bhO2"
-        },
-        {
-          "quality": "hd",
-          "url": "https://pull-hls-t13.douyincdn.com/thirdgame/stream-697181928170193723_hd.m3u8?expire=1799495627&sign=38388dce749147a103c2f6f57f70b3a5&arch_hrchy=h1&exp_hrchy=h2&rtm_expr_tag=reflow_room_info&major_anchor_level=common&t_id=037-202701021953475B7380AD9150F887163A-r8bhO2"
-        },
-        {
-          "quality": "sd",
-          "url": "https://pull-hls-t13.douyincdn.com/thirdgame/stream-697181928170193723_sd.m3u8?expire=1799495627&sign=a9e64a28a5024c71188e2d0dd1c8d322&rtm_expr_tag=reflow_room_info&arch_hrchy=h1&major_anchor_level=common&exp_hrchy=h2&t_id=037-202701021953475B7380AD9150F887163A-r8bhO2"
-        }
-      ],
-      "room_id": "7726155244937530152"
+      "live": false,
+      "quality": "",
+      "streams": [],
+      "room_id": ""
     },
     {
       "web_rid": "163732685750",
@@ -103,15 +90,15 @@
       "streams": [
         {
           "quality": "uhd",
-          "url": "https://pull-hls-d11.douyincdn.com/thirdgame/stream-697181863272252294_uhd.m3u8?expire=1799495741&sign=7b0ee7f868a6ad879bacdccab8e19c2a&arch_hrchy=c2&exp_hrchy=w1&rtm_expr_tag=reflow_room_info&major_anchor_level=common&t_id=037-20270102195541174E9CA57AC104970EF8-0FFW9E"
+          "url": "https://pull-hls-d11.douyincdn.com/thirdgame/stream-697181863272252294_uhd.m3u8?expire=1799495791&sign=93cb1f1104a23f7f14c6f0a706c84f21&rtm_expr_tag=reflow_room_info&arch_hrchy=c2&exp_hrchy=w1&major_anchor_level=common&t_id=037-202701021956316D7030F4D776B698A28F-SkDvBe"
         },
         {
           "quality": "hd",
-          "url": "https://pull-hls-d11.douyincdn.com/thirdgame/stream-697181863272252294_hd.m3u8?expire=1799495741&sign=c1751d2e59a13bb7c4e189eda14f12da&arch_hrchy=c2&exp_hrchy=w1&rtm_expr_tag=reflow_room_info&major_anchor_level=common&t_id=037-20270102195541174E9CA57AC104970EF8-0FFW9E"
+          "url": "https://pull-hls-d11.douyincdn.com/thirdgame/stream-697181863272252294_hd.m3u8?expire=1799495791&sign=8d97f7eb025a575611150c2bad96bc26&exp_hrchy=w1&major_anchor_level=common&rtm_expr_tag=reflow_room_info&arch_hrchy=c2&t_id=037-202701021956316D7030F4D776B698A28F-SkDvBe"
         },
         {
           "quality": "sd",
-          "url": "https://pull-hls-d11.douyincdn.com/thirdgame/stream-697181863272252294_sd.m3u8?expire=1799495741&sign=243ca387722e2b72fc64abca7f51589f&exp_hrchy=w1&rtm_expr_tag=reflow_room_info&arch_hrchy=c2&major_anchor_level=common&t_id=037-20270102195541174E9CA57AC104970EF8-0FFW9E"
+          "url": "https://pull-hls-d11.douyincdn.com/thirdgame/stream-697181863272252294_sd.m3u8?expire=1799495791&sign=e0c39dd998e4d176b436ebc738e1c1a2&exp_hrchy=w1&rtm_expr_tag=reflow_room_info&arch_hrchy=c2&major_anchor_level=common&t_id=037-202701021956316D7030F4D776B698A28F-SkDvBe"
         }
       ],
       "room_id": "7726151075580873472"
